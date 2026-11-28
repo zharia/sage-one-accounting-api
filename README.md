@@ -94,6 +94,28 @@ The API documentation itself is not uniformly complete: the coverage catalogue r
 
 **Explore:** [Detailed API coverage matrix](./docs/api/coverage-matrix.md) · [Known API limitations](./docs/api/known-limitations.md)
 
+## Install
+
+~~~bash
+# Node.js >= 24 required — the package is ESM-only
+npm install @bytemoney/sage-one-accounting-api
+# or
+pnpm add @bytemoney/sage-one-accounting-api
+# or
+yarn add @bytemoney/sage-one-accounting-api
+~~~
+
+Current release: **`0.2.0-next.0`** (npm prerelease, dist-tag `next`).
+Pin the exact version for production:
+
+~~~bash
+npm install @bytemoney/sage-one-accounting-api@0.2.0-next.0
+~~~
+
+Stable `1.0.0` arrives with the release milestone. Full walkthrough:
+[quick start](./docs/integration/quick-start.md) ·
+[guide](./docs/guide/README.md).
+
 ## Quick example
 
 The public client is designed around domain services and typed OData queries.
@@ -122,13 +144,14 @@ Credentials and API keys should be supplied through your application's secret-ma
 
 ### Package availability
 
-The project is currently in beta and progressing through its production-readiness milestone. The package is published on npm as a prerelease: `npm install @bytemoney/sage-one-accounting-api`. Pin the exact version in production; stable `1.0.0` arrives with the release milestone.
+The project is currently in beta and progressing through its production-readiness milestone. The package is published on npm as a prerelease — see [Install](#install) above. Pin the exact version in production; stable `1.0.0` arrives with the release milestone.
 
 ## Requirements
 
-- Node.js **24 or later**
-- pnpm, pinned through the project's package manager configuration
-- Nix is recommended for the reproducible development environment
+- Node.js **24 or later** (ESM-only — no CommonJS `require`)
+- Nothing else to *use* the SDK: `pino` and `zod` install as its dependencies
+
+For *developing* the repository: pnpm (pinned via `packageManager`), with Nix recommended for the reproducible environment — see [Development](#development).
 
 ## Development
 
