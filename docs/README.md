@@ -9,7 +9,7 @@ Documentation is a deliverable (spec §19). Structure:
 | [api/](./api/README.md) | Endpoint catalogue, coverage matrix, contract sources, auth/pagination/OData/attachment notes, known limitations |
 | [development/](./development/environment-setup.md) | Environment, Nix, toolchain, build, testing, debugging, releasing, troubleshooting |
 | [integration/](./integration/quick-start.md) | Consumer guides: setup, auth, workflows, errors, production |
-| [reference/](./reference/types.md) | Generated/hand-maintained API reference (TypeDoc wiring lands M003) |
+| [reference/](./reference/types.md) | Curated API reference (hand-maintained tables; TypeDoc generation deferred — TD-003) |
 | [agents/](./agents/implementation-guide.md) | Instructions for AI agents extending the SDK |
 | [decisions/](./decisions/decision-index.md) | ADR index |
 

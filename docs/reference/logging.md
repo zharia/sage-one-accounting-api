@@ -2,7 +2,7 @@
 
 Consumer guide: `docs/architecture/logging.md` · ADR-008.
 
-## Interface (planned)
+## Interface
 
 ```typescript
 interface SageLogger {

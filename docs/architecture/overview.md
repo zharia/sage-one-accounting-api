@@ -61,7 +61,7 @@ Sage One Accounting API
 
 - [Design principles](./design-principles.md)
 - [Module boundaries](./module-boundaries.md)
-- [Authentication](./authentication.md) — provisional, discovery pending (M002)
+- [Authentication](./authentication.md) — verified in M002 (Basic + `apikey` + `CompanyId`; live confirmation pending WP008.4)
 - [Transport](./transport.md), [Error handling](./error-handling.md), [Logging](./logging.md)
 - [Configuration](./configuration.md), [Domain model](./domain-model.md), [Runtime validation](./runtime-validation.md)
 - [ADRs](./adr/)

@@ -58,7 +58,7 @@ pnpm verify          # full verification (spec §17.7)
 | Raw API contract / endpoint catalogue | `contracts/` — never mixed with generated or hand-written SDK code |
 | Tests | `tests/{unit,integration,contract,type-tests,property,e2e,live,fixtures,mocks}` |
 | Docs | `docs/` (architecture, api, development, integration, reference, agents, decisions) |
-| Plan / progress | `milestones/` (roadmap, M001–M007, sprints, technical debt) |
+| Plan / progress | `milestones/` (roadmap, M001–M008, sprints, technical debt) |
 | Discovery / release / verification scripts | `scripts/` |
 | Examples | `examples/` — must compile against the public SDK |
 
@@ -74,5 +74,5 @@ pnpm verify          # full verification (spec §17.7)
 
 ## Milestones
 
-M001 foundation → M002 API discovery → M003 core SDK → M004 accounting domains → M005 commercial transactions → M006 banking/reporting/advanced → M007 production release.
+M001 foundation → M002 API discovery → M003 core SDK → M004 accounting domains → M005 commercial transactions → M006 banking/reporting/advanced → M008 quality and production assurance → M007 production release (1.0).
 Do not start a milestone before its prerequisites land. Do not overwrite completed milestone specs; append amendments and completion reports.

@@ -19,8 +19,14 @@ Numbered ADRs per spec §21. Index below; files live in `../architecture/adr/`.
 | [013](../architecture/adr/ADR-013-testing-architecture.md) | Testing architecture | accepted |
 | [014](../architecture/adr/ADR-014-build-release-tooling.md) | Build and release tooling | accepted |
 | [015](../architecture/adr/ADR-015-api-versioning-compatibility.md) | API versioning and compatibility | accepted |
+| [016](../architecture/adr/ADR-016-generator-schema-fidelity.md) | Generator schema fidelity | accepted |
+| [017](../architecture/adr/ADR-017-central-request-scheduler.md) | Central request scheduler | accepted (amended by WP008.2R, 2026-11-25) |
+| [018](../architecture/adr/ADR-018-vite-plus-evaluation.md) | Vite+ evaluation — retain the discrete toolchain | accepted |
 
-All 15 initial ADRs are **accepted** following M002 contract discovery and M003 core SDK implementation.
+All ADRs above are **accepted**. ADRs 001–015 followed M002 contract
+discovery and M003 core SDK implementation; 016–017 landed during M008
+(WP008.1, WP008.2R); 018 discharges the ADR-014 Vite+ evaluation gate
+(WP008.6).
 
 ## ADR format
 

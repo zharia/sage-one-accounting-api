@@ -1,7 +1,7 @@
 # M007 — Production readiness
 
-- **Status:** not started
-- **Prerequisites:** M006 accepted
+- **Status:** not started (gated on M008 — quality and production assurance runs first; see `M008-production-quality-control.md`)
+- **Prerequisites:** M008 accepted (itself preceded by M006)
 
 ## Objective
 

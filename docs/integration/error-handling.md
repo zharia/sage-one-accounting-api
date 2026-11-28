@@ -2,7 +2,7 @@
 
 Design: `docs/architecture/error-handling.md` · Hierarchy: ADR-009.
 
-## The hierarchy (planned)
+## The hierarchy
 
 ```typescript
 import {

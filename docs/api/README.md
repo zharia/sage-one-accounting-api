@@ -7,7 +7,7 @@ Everything about the Sage One Accounting API surface as consumed by this SDK.
 | [coverage-matrix.md](./coverage-matrix.md) | Per-endpoint progress across 8 dimensions (spec §24) |
 | [endpoint-inventory.md](./endpoint-inventory.md) | Catalogued services and operations |
 | [contract-sources.md](./contract-sources.md) | Where contract data comes from, discovery dates |
-| [authentication.md](./authentication.md) | Verified authentication behaviour (pending M002) |
+| [authentication.md](./authentication.md) | Verified authentication behaviour (M002; live confirmation pending WP008.4) |
 | [pagination.md](./pagination.md) | Paging envelopes and iterator support per endpoint |
 | [odata.md](./odata.md) | OData options and per-endpoint compatibility |
 | [attachments.md](./attachments.md) | File upload/download operations |

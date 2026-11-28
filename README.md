@@ -30,7 +30,7 @@
 ---
 
 > [!IMPORTANT]
-> **Beta software — not yet a 1.0 production release.** The implementation currently covers all 622 discovered API operations across 162 services. M007, the production-readiness and 1.0 release milestone, is the next project phase. Review the [roadmap](./milestones/roadmap.md) and [known limitations](./docs/api/known-limitations.md) before adopting it for critical workloads.
+> **Beta software — not yet a 1.0 production release.** The implementation currently covers all 622 discovered API operations across 162 services. M008 (quality and production assurance) is in progress, followed by M007, the 1.0 release milestone. Review the [roadmap](./milestones/roadmap.md) and [known limitations](./docs/api/known-limitations.md) before adopting it for critical workloads.
 
 ## What is it?
 
@@ -195,7 +195,8 @@ CI runs the verification workflow on pushes and pull requests to `main`. It vali
 The project has completed its foundation, API discovery, core infrastructure, foundational accounting and commercial transaction milestones:
 
 - **M001–M006:** accepted; full discovered endpoint implementation completed.
-- **M007:** next — production readiness, documentation and package verification, release automation and the 1.0 release.
+- **M008:** in progress — quality and production assurance (schema fidelity, scheduler, release automation, live verification, docs/governance).
+- **M007:** next after M008 — the 1.0 release.
 
 See the [milestone roadmap](./milestones/roadmap.md) for dependencies, scope and current status.
 

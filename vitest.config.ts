@@ -7,6 +7,7 @@ export default defineConfig({
       "tests/integration/**/*.test.ts",
       "tests/contract/**/*.test.ts",
       "tests/property/**/*.test.ts",
+      "tests/e2e/**/*.test.ts",
     ],
     exclude: ["tests/live/**", "node_modules/**", "dist/**"],
     environment: "node",

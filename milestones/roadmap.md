@@ -24,7 +24,13 @@ M006 Banking, reporting, advanced domains
 (accepted 2026-11-21 — 79 services, 286 ops; 100% of 162 services / 622 endpoints complete)
             │
             ▼
-M007 Production readiness        (100% coverage, docs, package verification, release automation, 1.0) ← next
+M008 Quality and production assurance
+(in progress — schema fidelity, scheduler, release automation,
+ live verification, docs/governance reconciliation; WP008.1–008.3,
+ WP008.2R, WP008.5 complete)
+            │
+            ▼
+M007 Production readiness        (100% coverage, docs, package verification, release automation, 1.0) ← next after M008
 ```
 
 ## Release progression
@@ -45,7 +51,8 @@ M007 Production readiness        (100% coverage, docs, package verification, rel
 - **M004 (Foundational accounting domains): accepted (2026-11-21)**
 - **M005 (Commercial transactions): accepted (2026-11-21)**
 - **M006 (Banking, reporting, and advanced domains): accepted (2026-11-21)**
-- M007: next
+- **M008 (Quality and production assurance): in progress (WP008.1–008.3, WP008.2R, WP008.5 complete; WP008.4 live verification and WP008.6 docs/governance pending)** — runs ahead of M007 as its successor
+- M007: next after M008
 
 ## Risk register (top)
 

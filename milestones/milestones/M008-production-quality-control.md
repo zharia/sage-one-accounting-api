@@ -3,7 +3,7 @@
 **Project:** Sage One Accounting API — TypeScript SDK  
 **Repository:** `zharia/sage-one-accounting-api`  
 **Milestone:** M008  
-**Status:** In progress (WP008.1 complete — 2026-11-24; WP008.2 complete — 2026-11-25; WP008.3 complete — 2026-11-25; WP008.2R complete — 2026-11-25; **WP008.5 complete — 2026-11-27**: release pipeline recovered + prerelease `@bytemoney/sage-one-accounting-api@0.2.0-next.0` published, run #24 https://github.com/zharia/sage-one-accounting-api/actions/runs/45947095967; WP008.4 and WP008.6 pending)  
+**Status:** In progress (WP008.1 complete — 2026-11-24; WP008.2 complete — 2026-11-25; WP008.3 complete — 2026-11-25; WP008.2R complete — 2026-11-25; WP008.5 complete — 2026-11-27: release pipeline recovered + prerelease `@bytemoney/sage-one-accounting-api@0.2.0-next.0` published, run #24; **WP008.6 complete — 2026-11-28**: docs/coverage/governance reconciliation, ADR-018 Vite+ decision, TypeDoc deferral decision, packed-package e2e suite; WP008.4 live verification pending — gated on owner sandbox credentials, TD-006)
 **Priority:** Critical  
 **Predecessor:** M006 — API Coverage and SDK Implementation  
 **Successor:** M007 — Production Release  
@@ -995,15 +995,15 @@ The project should make it easy to determine:
 
 ### 5.6.7 Acceptance criteria
 
-- [ ] Stale documentation is corrected.
-- [ ] API coverage figures are reconciled.
-- [ ] Known limitations reflect actual implementation.
-- [ ] Vite+ decision is documented in an ADR.
-- [ ] End-to-end consumer verification exists.
-- [ ] TypeDoc decision is documented.
-- [ ] Repository metadata is consistent.
-- [ ] Agent and contributor instructions are current.
-- [ ] Technical-debt records are reconciled.
+- [x] Stale documentation is corrected. — known-limitations M005/M006-pending row replaced; endpoint-inventory "Scheduled M005–M006" → Implemented; M002-era "pending/unverified/planned" claims fixed across integration/reference/architecture docs; roadmap + README now show M008 in sequence; 5 stale "(planned)" headings removed
+- [x] API coverage figures are reconciled. — `tests/unit/coverage-reconciliation.test.ts` extended: catalogue ↔ generated modules (162 service classes) ↔ client wiring ↔ coverage-matrix figures, 7/7 pass; inventory totals 24+138 services / 89+533 ops = 162/622 verified; no figure silently adjusted
+- [x] Known limitations reflect actual implementation. — SDK-level table now records live-verification pending (WP008.4/TD-006) and unresolved-ref fallback instead of M005/M006-pending; Vite+ row updated to the ADR-018 outcome
+- [x] Vite+ decision is documented in an ADR. — `docs/architecture/adr/ADR-018-vite-plus-evaluation.md` evaluates all six required considerations (advantage, Nix/pnpm, reproducibility, CI, test runner, migration cost), amends ADR-014, closes TD-005, with explicit re-evaluation condition
+- [x] End-to-end consumer verification exists. — `tests/e2e/packed-consumer.test.ts` + `consumer/consumer.mjs`: build → `pnpm pack` → install tarball in throwaway project → import as package; auth injection, representative service, model/request/response validation, 401/404/500 error propagation, mutation-no-retry, secret-leak check, shutdown — wired into `pnpm test` (vitest include), green in 11s; distinct from `tests/live/`
+- [x] TypeDoc decision is documented. — deferred with reason + acceptance condition in `docs/development/toolchain.md` §TypeDoc (doc coverage 17/837 exports ≈ 2%; hosting belongs to the 1.0 pipeline) and reaffirmed in TD-003: wire TypeDoc at M007 (script + CI + ≥95% TSDoc + published HTML) or close as wontfix
+- [x] Repository metadata is consistent. — decision index now lists ADR-016/017/018; package identity `@bytemoney/sage-one-accounting-api` consistent repo-wide (WP008.5); roadmap/README/M008 status agree on M008→M007 sequencing; testing + verification-levels docs list the new e2e suite
+- [x] Agent and contributor instructions are current. — AGENTS.md: M001–M008 list + milestone chain with M008; CONTRIBUTING: tests list includes `tests/e2e/`; tests/e2e/README.md defines the layer and its boundary vs contract/live tests
+- [x] Technical-debt records are reconciled. — TD-002 (M007 note + vp hooks cross-ref), TD-003 (deferral reaffirmed with condition), TD-005 closed via ADR-018, TD-006 retargeted to M008/WP008.4, TD-011 closed (WP008.5)
 
 **Deliverable:** Reconciled documentation, updated governance records, toolchain ADR and consumer-level end-to-end tests.
 

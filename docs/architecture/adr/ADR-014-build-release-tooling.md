@@ -37,6 +37,7 @@ Option 1 for M001, with an explicit Vite+ evaluation gate before M007:
 ## Consequences
 
 - Vite+ evaluation is an explicit M007 task: if stable and capable (esp. unified commands, lib build, lint/format parity), migration is a tooling-only change documented here.
+  - **Discharged by [ADR-018](./ADR-018-vite-plus-evaluation.md) (M008 WP008.6, 2026-11-27):** Vite+ 1.0 evaluated against all six considerations; discrete toolchain retained with an explicit re-evaluation condition.
 - Verification command (`scripts/verification/verify.sh`) abstracts tool choice — it survives a migration.
 - Release notes and changelog come from Changesets; `NPM_TOKEN` secret required before first publish.
 

@@ -2,13 +2,13 @@
 
 Reference: `docs/architecture/configuration.md` (design) · Planned type: `SageOneConfig`.
 
-## Options (planned)
+## Options
 
 | Option | Default | Purpose |
 |---|---|---|
 | `baseUrl` | Sage production URL | Override for tests/proxies |
 | `credentials` | — | Username/password (application-supplied) |
-| `companyId` | — | Company context (conveyance pending auth discovery) |
+| `companyId` | `number` | — | Default `CompanyId` query parameter for company-scoped requests (`src/auth/`) |
 | `timeout` | sensible finite value | Client-wide request timeout (ms) |
 | `retry` | mutations off, GET conservative | Retry policy (spec §10.1) |
 | `logging` | minimal/off | Level + enable flag |

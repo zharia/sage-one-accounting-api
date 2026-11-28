@@ -35,6 +35,9 @@ Do not mix npm, Yarn and pnpm. Commit `pnpm-lock.yaml`.
 - Contract tests: `tests/contract/`
 - Type tests: `tests/type-tests/`
 - Property tests: `tests/property/`
+- Consumer end-to-end tests: `tests/e2e/` — pack the SDK, install the tarball
+  into a throwaway project, import it as a package against a mock transport
+  (runs in ordinary CI; see `tests/e2e/README.md`)
 - Live API tests: `tests/live/` — opt-in only, never in ordinary CI
 
 New endpoints require contract fixtures traceable to Sage documentation or verified live observations.

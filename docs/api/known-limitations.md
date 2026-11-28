@@ -6,8 +6,9 @@ Record every gap honestly (spec §6.1, §24). Nothing is removed from this file 
 
 | Limitation | Status | Notes |
 |---|---|---|
-| M005 (Commercial transactions) and M006 (Banking/reporting/advanced) services pending | by design | 24 services (89 endpoints) implemented in M003–M004; remaining 138 services (533 endpoints) catalogued for M005–M006 |
-| Vite+ toolchain not adopted | deliberate | Evaluated at M007 (ADR-014); discrete tools (`tsc`, `vitest`, `eslint`, `prettier`) used meanwhile |
+| Live verification against the real Sage API not yet performed | pending (WP008.4) | All 162 services / 622 endpoints are implemented, typed, schema-validated and contract-tested against recorded fixtures (M003–M006 complete). Contract tests prove request/response fidelity to captured fixtures, not to the live service — live-verified status awaits WP008.4 (tracked as TD-006: sandbox credentials). Status model: [verification-levels.md](../architecture/verification-levels.md) |
+| Unresolved model references keep a `z.record(z.string(), z.unknown())` fallback | by design (never guessed) | 51 references at WP008.1 close (see API-level table below); regenerate via `pnpm discover:models` when the help site allows |
+| Vite+ toolchain not adopted | deliberate — evaluated, retained current toolchain | Evaluated against spec §4.4's six considerations in M008 WP008.6; decision + re-evaluation condition in [ADR-018](../architecture/adr/ADR-018-vite-plus-evaluation.md) (Vite+ 1.0 stable since 2026-09-28, MIT). Discrete tools (`tsc`, `vitest`, `eslint`, `prettier`) retained inside the Nix shell |
 | Git hooks (Lefthook) absent | deferred | Tracked in `milestones/technical-debt.md` (TD-002) |
 
 ## API-level (Sage One Accounting API `2.0.0` — Discovered in M002)

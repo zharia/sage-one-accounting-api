@@ -37,6 +37,7 @@ compatibility (V5) until the live stage has run.
 | M003/M004 contract suite | `tests/contract/m004-contracts.test.ts` | **V3** over **V4** | Fixtures drive requests; responses served by injected `fetch` harness |
 | Full 622-endpoint contract suite | `tests/contract/all-endpoints-contract.test.ts` | **V3** over **V4** | Every `contracts/fixtures/**` operation: method, route, query, body, response-schema validation |
 | MSW integration flows | `tests/integration/msw-integration.test.ts` | **V4** | Multi-component flows (auth → pagination → errors) over MSW-simulated responses |
+| Packed-package consumer E2E | `tests/e2e/packed-consumer.test.ts` (+ `tests/e2e/consumer/consumer.mjs`) | **V3** over **V4** on the *packed artefact* | Build → `pnpm pack` → install tarball into a throwaway project → import as a package; auth injection, model/request/response validation, typed error propagation, mutation-no-retry, shutdown — mock transport, no network (WP008.6 §5.6.4) |
 | Live smoke | `tests/live/live-smoke.test.ts` | **V5** | Read-only auth + company list against real Sage; separate stage (below) |
 
 **V2 note:** generated contract evidence is the schema/type layer itself —

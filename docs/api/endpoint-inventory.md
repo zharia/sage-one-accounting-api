@@ -18,7 +18,7 @@
 
 ## Discovered Services Summary (162 Services)
 
-| Service ID | Title | Operations | Auth Required | M004 Implemented |
+| Service ID | Title | Operations | Auth Required | Implemented |
 |---|---|---:|---|---|
 | `Account` | Account | 9 | Yes | Yes (`sage.accounts`) |
 | `AccountCategory` | Account Category | 2 | Yes | Yes (`sage.accountCategories`) |
@@ -44,6 +44,6 @@
 | `ItemOpeningBalance` | Item Opening Balance | 4 | Yes | Yes (`sage.itemOpeningBalances`) |
 | `ItemNote` | Item Note | 4 | Yes | Yes (`sage.itemNotes`) |
 | `Login` | Login | 1 | No | Yes (`sage.login`) |
-| _Remaining 138 services_ | _Catalogued in `endpoint-catalogue.json`_ | _533_ | _130 Yes / 8 No_ | _Scheduled M005–M006_ |
+| _Remaining 138 services_ | _Catalogued in `endpoint-catalogue.json`_ | _533_ | _130 Yes / 8 No_ | _Implemented (M005–M006)_ |
 
 See [`contracts/sage-api/endpoint-catalogue.json`](../../contracts/sage-api/endpoint-catalogue.json) for the full 622-record machine-readable inventory.

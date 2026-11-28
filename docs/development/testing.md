@@ -20,7 +20,7 @@ pnpm exec vitest run --typecheck.enabled --typecheck.only tests/type-tests   # t
 | Contract | `tests/contract` | vitest + injected fetch | V3 over V4 | always |
 | Type | `tests/type-tests` (`*.test-d.ts`) | vitest typecheck | V0 | always |
 | Property | `tests/property` | fast-check | V1 | always |
-| E2E | `tests/e2e` | vitest | V3/V4 | pre-release (reserved, empty) |
+| E2E (consumer) | `tests/e2e` | vitest + pnpm pack/install (mock transport, no network) | V3/V4 on the packed artefact | always (in `pnpm test`; WP008.6 §5.6.4) |
 | Live | `tests/live` | vitest (`vitest.live.config.ts`) | V5 | `pnpm test:live` only, never ordinary CI |
 
 The default `pnpm test` run (and `pnpm verify`, and CI) **cannot** reach the

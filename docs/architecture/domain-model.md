@@ -8,7 +8,7 @@ Status: strategy fixed (ADR-004); concrete types grow with M002/M004.
 - **Branded types** constructed only through validated parsing or explicit safe constructors.
 - Identifier type per resource is **confirmed from the contract**, never assumed numeric (spec §7.1).
 
-## Shared domain types (planned)
+## Shared domain types
 
 | Group | Types |
 |---|---|

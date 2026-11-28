@@ -5,6 +5,7 @@
  * - endpoint catalogue totals and documentation-completeness split;
  * - per-service operation counts;
  * - one fixture per catalogue operation (no missing, no orphans);
+ * - generated domain services and client wiring agree with the catalogue;
  * - coverage matrix reports the same figures and keeps implemented and
  *   verified statuses distinct (no single collapsed percentage).
  */
@@ -92,6 +93,38 @@ describe("API operation coverage reconciliation (WP008.3 5.3.4)", () => {
       expect(endpoint.typeStatus, endpoint.id).toBe("Complete");
       expect(endpoint.schemaStatus, endpoint.id).toBe("Complete");
     }
+  });
+
+  it("generated modules and client wiring agree with the catalogue (162 services)", () => {
+    // 5.6.2: the operation catalogue, generated modules and coverage matrix
+    // must agree. Generated domain services (src/domains/**) and the public
+    // client surface are counted here so a drift in either fails the suite.
+    const domainsRoot = resolve(process.cwd(), "src/domains");
+    const domainFiles: string[] = [];
+    const walk = (dir: string): void => {
+      for (const entry of readdirSync(dir)) {
+        const full = resolve(dir, entry);
+        if (statSync(full).isDirectory()) walk(full);
+        else if (entry.endsWith(".ts")) domainFiles.push(full);
+      }
+    };
+    walk(domainsRoot);
+
+    const generatedServices = domainFiles.flatMap((file) =>
+      [...readFileSync(file, "utf8").matchAll(/^export class (\w+)Service\b/gm)].map((m) => m[1]),
+    );
+    expect(generatedServices.length).toBe(catalogue.totalServices);
+
+    const clientSource = readFileSync(resolve(process.cwd(), "src/client/index.ts"), "utf8");
+    // Field *types* are reconciled, not field count: the client also exposes
+    // convenience aliases (e.g. `invoices` -> `TaxInvoiceService`).
+    const clientServices = new Set(
+      [...clientSource.matchAll(/^ {2}public readonly \w+: (\w+)Service;$/gm)].map((m) => m[1]),
+    );
+    expect(clientServices.size).toBe(catalogue.totalServices);
+
+    // Generated modules and the public client expose exactly the same set.
+    expect([...clientServices].sort()).toEqual([...generatedServices].sort());
   });
 
   it("coverage matrix repeats the same figures and keeps implemented vs verified distinct", () => {

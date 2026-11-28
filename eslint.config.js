@@ -53,4 +53,17 @@ export default tseslint.config(
       "@typescript-eslint/no-non-null-assertion": "off",
     },
   },
+  {
+    // The packed-package consumer program runs under plain Node (no bundler
+    // injects globals) — declare exactly the hosts it uses.
+    files: ["tests/e2e/consumer/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        console: "readonly",
+        URL: "readonly",
+        Headers: "readonly",
+        Response: "readonly",
+      },
+    },
+  },
 );
