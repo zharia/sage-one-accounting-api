@@ -1,0 +1,48 @@
+{
+  "name": "@bytemoney/sage-one-accounting-mcp",
+  "version": "0.1.0",
+  "description": "MCP (Model Context Protocol) server exposing curated Sage One Accounting capabilities over the @bytemoney/sage-one-accounting-api SDK",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zharia/sage-one-accounting-api.git",
+    "directory": "packages/mcp-server"
+  },
+  "homepage": "https://github.com/zharia/sage-one-accounting-api/tree/main/packages/mcp-server",
+  "bugs": {
+    "url": "https://github.com/zharia/sage-one-accounting-api/issues"
+  },
+  "bin": {
+    "sage-one-accounting-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist *.tsbuildinfo",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm run build && vitest run",
+    "test:watch": "vitest",
+    "verify": "pnpm run typecheck && pnpm run build && vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0"
+  }
+}
