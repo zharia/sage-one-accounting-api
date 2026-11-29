@@ -21,6 +21,10 @@ pnpm typecheck
 
 step "4/10 Unit, integration and contract tests"
 pnpm test
+# MCP workspace package (ADR-019): package-scoped typecheck + build +
+# protocol tests, folded into this step so CI covers packages/* while the
+# 10-step structure and numbering stay intact.
+pnpm verify:mcp
 
 step "5/10 Type tests"
 pnpm exec vitest run --typecheck.enabled --typecheck.only tests/type-tests

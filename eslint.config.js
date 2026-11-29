@@ -5,8 +5,10 @@ import tseslint from "typescript-eslint";
 export default tseslint.config(
   {
     ignores: [
-      "dist/**",
-      "coverage/**",
+      // Build output in any workspace package (root `dist/` plus
+      // `packages/*/dist/` — ADR-019 added the workspace packages).
+      "**/dist/**",
+      "**/coverage/**",
       "node_modules/**",
       "pnpm-lock.yaml",
       "contracts/**",
