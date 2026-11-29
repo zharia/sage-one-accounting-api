@@ -4,7 +4,7 @@ Sprints split milestones into shippable slices (spec §22).
 
 ## Rules
 
-- IDs: `M00X-S0Y` (e.g. `M001-S01`). Stable, never reused.
+- IDs: M00X-S0Y (e.g. M001-S01). Stable, never reused.
 - A sprint belongs to exactly one milestone and cannot outlive its acceptance.
 - Every sprint has: objective, included tasks, task dependencies, Definition of Done, verification requirements, completion report.
 - Do not overwrite completed sprint specs — append amendments.
@@ -12,10 +12,14 @@ Sprints split milestones into shippable slices (spec §22).
 
 ## Template
 
-Use [`sprint-template.md`](./sprint-template.md).
+Use [sprint-template.md](./sprint-template.md).
 
 ## Active
 
 | Sprint | Milestone | State |
 |---|---|---|
-| — | — | none defined yet; M001 runs as a single sprint unless it needs splitting |
+| [M009-S01](./M009-S01-mcp-foundation.md) | M009 | planned |
+| [M009-S02](./M009-S02-read-only-capabilities.md) | M009 | planned |
+| [M009-S03](./M009-S03-security-isolation.md) | M009 | planned |
+| [M009-S04](./M009-S04-controlled-mutations.md) | M009 | planned |
+| [M009-S05](./M009-S05-remote-release.md) | M009 | planned |
