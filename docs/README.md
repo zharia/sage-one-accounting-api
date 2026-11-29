@@ -8,7 +8,8 @@ Documentation is a deliverable (spec §19). Structure:
 | [architecture/](./architecture/overview.md) | Layer model, boundaries, auth, transport, errors, logging, config, domain model, validation, ADRs |
 | [api/](./api/README.md) | Endpoint catalogue, coverage matrix, contract sources, auth/pagination/OData/attachment notes, known limitations |
 | [development/](./development/environment-setup.md) | Environment, Nix, toolchain, build, testing, debugging, releasing, troubleshooting |
-| [integration/](./integration/quick-start.md) | Consumer guides: setup, auth, workflows, errors, production |
+| [integration/](./integration/quick-start.md) | SDK consumer guides: setup, auth, workflows, errors, production |
+| [mcp/](./mcp/README.md) | MCP server architecture, capability catalogue, security, local and remote integration (introduced by M009) |
 | [reference/](./reference/types.md) | Curated API reference (hand-maintained tables; TypeDoc generation deferred — TD-003) |
 | [agents/](./agents/implementation-guide.md) | Instructions for AI agents extending the SDK |
 | [decisions/](./decisions/decision-index.md) | ADR index |
@@ -17,4 +18,5 @@ Documentation is a deliverable (spec §19). Structure:
 
 - Every implemented service/operation gets documented request models, response models, query parameters, auth, pagination and limitations (spec §19.3).
 - Examples in `docs/integration/` and `examples/` must compile against the actual public SDK.
+- MCP documentation belongs under `docs/mcp/`; keep SDK consumer documentation distinct from MCP operator/deployment documentation.
 - Docs update in the same change as the code they describe.
