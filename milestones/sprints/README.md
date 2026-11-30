@@ -23,3 +23,7 @@ Use [sprint-template.md](./sprint-template.md).
 | [M009-S03](./M009-S03-security-isolation.md) | M009 | planned |
 | [M009-S04](./M009-S04-controlled-mutations.md) | M009 | planned |
 | [M009-S05](./M009-S05-remote-release.md) | M009 | planned |
+| [M010-S01](./M010-S01-enforced-quality-gates.md) | M010 | planned |
+| [M010-S02](./M010-S02-generator-reproducibility.md) | M010 | planned |
+| [M010-S03](./M010-S03-documentation-truth-and-coverage.md) | M010 | planned |
+| [M010-S04](./M010-S04-integrated-assurance-and-closeout.md) | M010 | planned |
