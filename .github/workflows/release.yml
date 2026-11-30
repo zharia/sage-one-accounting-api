@@ -19,7 +19,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
 
       - name: Configure and verify npm authentication
         # changesets/action passes NPM_TOKEN only as an env var, which npm
