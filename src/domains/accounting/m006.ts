@@ -557,9 +557,6 @@ export const TakeOnAccountGroupSchema = z
   .passthrough();
 export type TakeOnAccountGroup = z.infer<typeof TakeOnAccountGroupSchema>;
 
-export const TakeOnBalanceAccountTypeSchema = z.record(z.string(), z.unknown());
-export type TakeOnBalanceAccountType = z.infer<typeof TakeOnBalanceAccountTypeSchema>;
-
 const TaxInvoiceSchema = z
   .object({
     ID: z.number().int().optional(),

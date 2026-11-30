@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "apiVersion": "2.0.0",
   "note": "Additive discovery output (WP008.1): ResourceModel help pages for model references missing from resource-models.json. Property tables become model definitions, 'Possible enumeration values' tables become enum definitions, everything else is reported as unresolved rather than guessed.",
-  "generatedAt": "2026-11-23T10:16:53.789Z",
+  "generatedAt": "2026-11-29T16:59:04.959Z",
   "models": {
     "AccountBalance": [
       {
@@ -2891,6 +2891,446 @@
         "description": ""
       }
     ],
+    "SecretarialShareClass": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ShareClass",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": true,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "Required",
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "QuantityOfShares",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": true,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "Required"
+        ],
+        "description": ""
+      },
+      {
+        "name": "NominalValue",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": true,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "Required"
+        ],
+        "description": ""
+      },
+      {
+        "name": "ValueOfShares",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "SecretarialShareholder": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": true,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "Required",
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "IDNumber",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": true,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "Required",
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "DateOfBirth",
+        "type": "nullable date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": true,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Nationality",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "TaxNumber",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "HasOwnership",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "OwnershipAppointmentDate",
+        "type": "nullable date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": true,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "OwnershipResignationDate",
+        "type": "nullable date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": true,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "OwnershipHoldingAmount",
+        "type": "nullable integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": true,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Active",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "IsPerson",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": "Gets or sets a value indicating whether this Stakeholder is person or business entity."
+      },
+      {
+        "name": "PostalAddress01",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "PostalAddress02",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "PostalAddress03",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "PostalAddress04",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "PostalAddress05",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "PhysicalAddress01",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "PhysicalAddress02",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "PhysicalAddress03",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "PhysicalAddress04",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "PhysicalAddress05",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "BusinessAddress01",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "BusinessAddress02",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "BusinessAddress03",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "BusinessAddress04",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "BusinessAddress05",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 100"
+        ],
+        "description": ""
+      },
+      {
+        "name": "Telephone",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 30"
+        ],
+        "description": ""
+      },
+      {
+        "name": "Mobile",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [
+          "String length: inclusive between 0 and 30"
+        ],
+        "description": ""
+      },
+      {
+        "name": "Email",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
     "TakeOnAccountBalance": [
       {
         "name": "ID",
@@ -3217,6 +3657,16 @@
       "url": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=Schedule",
       "retrievedAt": "2026-11-22T04:37:02.812Z",
       "sha256": "fe84cee40977ded089e30bdf75baf7805504339eb903bee44499a55ef28d9643"
+    },
+    "SecretarialShareClass": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=SecretarialShareClass",
+      "retrievedAt": "2026-11-29T15:10:06.135Z",
+      "sha256": "686339db89d1633f9a6af23d8d559d7bcc00c4db7fd7cedabe84941b0435b800"
+    },
+    "SecretarialShareholder": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=SecretarialShareholder",
+      "retrievedAt": "2026-11-29T14:07:49.797Z",
+      "sha256": "44067e009e2ce6d8d6586d14c0b384c24759f3dc09bdf3ec019451542d426816"
     },
     "TakeOnAccountBalance": {
       "url": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TakeOnAccountBalance",
@@ -3925,6 +4375,32 @@
         "sha256": "c60ed251bd32bdd2fb7c1f51f1ca500516364ef7c2a5673da925bc77e2a2db6b"
       }
     },
+    "TakeOnBalanceAccountType": {
+      "modelName": "TakeOnBalanceAccountType",
+      "displayName": "Take On Balance Account Type",
+      "values": [
+        {
+          "name": "Account",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "SystemAccount",
+          "value": 2,
+          "description": ""
+        },
+        {
+          "name": "BankAccount",
+          "value": 3,
+          "description": ""
+        }
+      ],
+      "source": {
+        "url": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TakeOnBalanceAccountType",
+        "retrievedAt": "2026-11-29T14:12:58.503Z",
+        "sha256": "eebbf84fc80694e44e4afe430f3dfd1fdbaf8565e6df1ad3435908a2c372c70f"
+      }
+    },
     "TaxAdjustmentAccountType": {
       "modelName": "TaxAdjustmentAccountType",
       "displayName": "Tax Adjustment Account Type",
@@ -4103,7 +4579,7 @@
     "AllocatedCustomerDocument": "help site returned error/offline pages after retries (rate limited)",
     "AllocatedSupplierDocument": "help site returned error/offline pages after retries (rate limited)",
     "BalanceSheetReportingLevel": "help site returned error/offline pages after retries (rate limited)",
-    "BankAccountTransactionListing": "help site returned error/offline pages after retries (rate limited)",
+    "BankAccountTransactionListing": "fetch failed: fetch failed",
     "BankAccountTransactionListingDetail": "help site returned error/offline pages after retries (rate limited)",
     "BankStatementTransaction": "help site returned error/offline pages after retries (rate limited)",
     "BudgetAccountBalance": "help site returned error/offline pages after retries (rate limited)",
@@ -4117,6 +4593,7 @@
     "EmailTemplatePlaceHolder": "help site returned error/offline pages after retries (rate limited)",
     "ExchangeRateResponse": "help site returned error/offline pages after retries (rate limited)",
     "HttpContent": "help site returned error/offline pages after retries (rate limited)",
+    "HttpMethod": "help site returned error/offline pages after retries (rate limited)",
     "IncomeVsExpensesPeriodGrouping": "help site returned error/offline pages after retries (rate limited)",
     "ItemMovement": "help site returned error/offline pages after retries (rate limited)",
     "OutstandingCustomerDocument": "help site returned error/offline pages after retries (rate limited)",
@@ -4127,8 +4604,6 @@
     "ReportingGroup": "help site returned error/offline pages after retries (rate limited)",
     "SalesByItem": "help site returned error/offline pages after retries (rate limited)",
     "ScheduleFrequency": "help site returned error/offline pages after retries (rate limited)",
-    "SecretarialShareClass": "help site returned error/offline pages after retries (rate limited)",
-    "SecretarialShareholder": "help site returned error/offline pages after retries (rate limited)",
     "SecretarialStakeHolder": "help site returned error/offline pages after retries (rate limited)",
     "SupplierPurchaseHistory": "help site returned error/offline pages after retries (rate limited)",
     "SupplierStatement": "help site returned error/offline pages after retries (rate limited)",

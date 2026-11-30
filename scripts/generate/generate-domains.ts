@@ -1200,7 +1200,7 @@ async function generateClientFile(): Promise<void> {
   lines.push("  RedactingLogger,");
   lines.push("  type SageLogger,");
   lines.push('} from "../logging/index.js";');
-  lines.push('import { SageTransport } from "../transport/index.js";');
+  lines.push('import { SageTransport, type SchedulerSnapshot } from "../transport/index.js";');
   lines.push("");
   lines.push("export interface SageOneClientConfig extends SageOneConfigInput {");
   lines.push("  readonly authenticator?: SageAuthenticator | undefined;");
@@ -1292,6 +1292,24 @@ async function generateClientFile(): Promise<void> {
   lines.push("      fetch: this.config.fetch,");
   lines.push("      signal: options?.signal,");
   lines.push("    });");
+  lines.push("  }");
+  lines.push("");
+  lines.push("  /**");
+  lines.push("   * Observable central-scheduler queue state (M008 WP008.2 §5.2.3):");
+  lines.push("   * active/pending counts and per-company lane suspension — no credentials,");
+  lines.push("   * headers or payloads.");
+  lines.push("   */");
+  lines.push("  public schedulerSnapshot(): SchedulerSnapshot {");
+  lines.push("    return this.transport.schedulerSnapshot();");
+  lines.push("  }");
+  lines.push("");
+  lines.push("  /**");
+  lines.push("   * Graceful shutdown (M008 WP008.2 §5.2.3): stop admitting new requests");
+  lines.push("   * (they reject with `SAGE_SCHEDULER_SHUTDOWN`), let queued and in-flight");
+  lines.push("   * requests finish. In-flight requests remain cancellable via their signals.");
+  lines.push("   */");
+  lines.push("  public shutdown(): Promise<void> {");
+  lines.push("    return this.transport.shutdown();");
   lines.push("  }");
   lines.push("}");
 
