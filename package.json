@@ -22,7 +22,7 @@
     "type": "git",
     "url": "git+https://github.com/zharia/sage-one-accounting-api.git"
   },
-  "homepage": "https://github.com/zharia/sage-one-accounting-api#readme",
+  "homepage": "https://zharia.github.io/sage-one-accounting-api/",
   "bugs": {
     "url": "https://github.com/zharia/sage-one-accounting-api/issues"
   },
@@ -80,4 +80,4 @@
     "typescript-eslint": "8.73.0",
     "vitest": "5.1.1"
   }
-}
+}\n
