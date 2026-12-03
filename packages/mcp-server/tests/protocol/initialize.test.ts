@@ -21,7 +21,10 @@ describe("initialize handshake", () => {
 
     expect(init.protocolVersion).toBe("2025-11-25");
     expect(init.serverInfo).toEqual({ name: MCP_SERVER_NAME, version: MCP_SERVER_VERSION });
-    expect(init.capabilities).toEqual({});
+    expect(init.capabilities).toEqual({
+      tools: { listChanged: true },
+      resources: { listChanged: true },
+    });
   });
 
   it("keeps the session usable after notifications/initialized", async () => {

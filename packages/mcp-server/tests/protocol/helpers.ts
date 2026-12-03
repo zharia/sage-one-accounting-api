@@ -73,7 +73,13 @@ export class StdioServerUnderTest {
   readonly unsolicitedResponses: WireResponse[] = [];
 
   constructor() {
-    this.child = spawn(process.execPath, [CLI_PATH], { stdio: "pipe" });
+    // Strip every SAGE_* variable so spawned servers always run in the
+    // unconfigured state regardless of the developer shell: deterministic
+    // NOT_CONFIGURED behaviour, no credentials anywhere in test processes.
+    const env = Object.fromEntries(
+      Object.entries(process.env).filter(([key]) => !key.startsWith("SAGE_")),
+    );
+    this.child = spawn(process.execPath, [CLI_PATH], { stdio: "pipe", env });
     const streams = requirePipes(this.child);
     this.stdin = streams.stdin;
     this.stdout = streams.stdout;

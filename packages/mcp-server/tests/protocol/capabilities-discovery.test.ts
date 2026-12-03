@@ -1,13 +1,17 @@
 /**
- * Protocol test: approved-empty capability discovery (M009-S01).
+ * Protocol test: read-only capability discovery (M009-S02).
  *
- * The S01 server registers no tools/resources/prompts, so initialization
- * must advertise an empty capability set and the discovery methods for
- * undeclared capabilities must be unavailable (-32601 Method not found).
- * Offline; spawns the built CLI; no secrets.
+ * The server registers the curated catalogue documented in
+ * `docs/mcp/capabilities.md`: initialization advertises the `tools` and
+ * `resources` capabilities, `tools/list` returns exactly the 10 registered
+ * read-only tools with read-only annotations and input/output schemas,
+ * `resources/list` returns exactly the 5 static JSON resources, and
+ * `prompts/list` stays unavailable (no prompts capability). Offline;
+ * spawns the built CLI; no secrets (SAGE_* stripped).
  */
 import { afterEach, describe, expect, it } from "vitest";
-import { initializeAndAcknowledge, StdioServerUnderTest } from "./helpers.js";
+import { SAGE_MCP_RESOURCE_URIS, SAGE_MCP_TOOL_NAMES } from "../../src/index.js";
+import { initializeAndAcknowledge, StdioServerUnderTest, type WireResponse } from "./helpers.js";
 
 let client: StdioServerUnderTest | undefined;
 
@@ -16,28 +20,89 @@ afterEach(async () => {
   client = undefined;
 });
 
-async function expectMethodNotFound(method: string): Promise<void> {
-  if (client === undefined) throw new Error("client not started");
-  const response = await client.request(method, {});
-  expect(response.result).toBeUndefined();
-  expect(response.error).toBeDefined();
-  expect(response.error?.code).toBe(-32601);
+interface ToolListing {
+  readonly name: string;
+  readonly title?: string;
+  readonly description?: string;
+  readonly inputSchema?: Record<string, unknown>;
+  readonly outputSchema?: Record<string, unknown>;
+  readonly annotations?: Record<string, unknown>;
 }
 
-describe("empty capability discovery", () => {
-  it("advertises an empty capabilities object in initialize", async () => {
+async function listTools(): Promise<ToolListing[]> {
+  if (client === undefined) throw new Error("client not started");
+  const response = await client.request("tools/list", {});
+  if (response.error !== undefined) throw new Error(`tools/list failed: ${response.error.message}`);
+  const tools = response.result?.["tools"];
+  if (!Array.isArray(tools)) throw new Error("tools/list returned no tools array");
+  return tools as ToolListing[];
+}
+
+async function listResources(): Promise<Array<Record<string, unknown>>> {
+  if (client === undefined) throw new Error("client not started");
+  const response = await client.request("resources/list", {});
+  if (response.error !== undefined) {
+    throw new Error(`resources/list failed: ${response.error.message}`);
+  }
+  const resources = response.result?.["resources"];
+  if (!Array.isArray(resources)) throw new Error("resources/list returned no resources array");
+  return resources as Array<Record<string, unknown>>;
+}
+
+describe("read-only capability discovery", () => {
+  it("advertises the tools and resources capabilities in initialize", async () => {
     client = new StdioServerUnderTest();
     const init = await initializeAndAcknowledge(client);
-    expect(init.capabilities).toEqual({});
+    expect(init.capabilities).toEqual({
+      tools: { listChanged: true },
+      resources: { listChanged: true },
+    });
+    // Prompts are explicitly out of scope for M009-S02.
+    expect(init.capabilities).not.toHaveProperty("prompts");
   });
 
-  it("does not offer tools, resources or prompts discovery", async () => {
+  it("lists exactly the 10 registered tools with read-only annotations and schemas", async () => {
     client = new StdioServerUnderTest();
     await initializeAndAcknowledge(client);
 
-    await expectMethodNotFound("tools/list");
-    await expectMethodNotFound("resources/list");
-    await expectMethodNotFound("prompts/list");
+    const tools = await listTools();
+    expect(tools.map((tool) => tool.name).sort()).toEqual([...SAGE_MCP_TOOL_NAMES].sort());
+    expect(tools).toHaveLength(10);
+
+    for (const tool of tools) {
+      expect(tool.description, `${tool.name} must document itself`).toBeTruthy();
+      expect(tool.inputSchema, `${tool.name} must have an input schema`).toBeDefined();
+      expect(tool.outputSchema, `${tool.name} must have an output schema`).toBeDefined();
+      expect(tool.annotations, `${tool.name} must carry annotations`).toMatchObject({
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+      });
+    }
+  });
+
+  it("lists exactly the 5 registered static JSON resources", async () => {
+    client = new StdioServerUnderTest();
+    await initializeAndAcknowledge(client);
+
+    const resources = await listResources();
+    expect(resources).toHaveLength(5);
+    expect(resources.map((resource) => resource["uri"]).sort()).toEqual(
+      Object.values(SAGE_MCP_RESOURCE_URIS).sort(),
+    );
+    for (const resource of resources) {
+      expect(resource["mimeType"], `${String(resource["uri"])} mimeType`).toBe("application/json");
+      expect(typeof resource["name"]).toBe("string");
+    }
+  });
+
+  it("keeps prompts/list unavailable (-32601 Method not found)", async () => {
+    client = new StdioServerUnderTest();
+    await initializeAndAcknowledge(client);
+
+    const response: WireResponse = await client.request("prompts/list", {});
+    expect(response.result).toBeUndefined();
+    expect(response.error?.code).toBe(-32601);
   });
 
   it("rejects unknown methods with -32601 Method not found", async () => {
