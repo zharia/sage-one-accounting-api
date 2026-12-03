@@ -25,13 +25,13 @@ The MCP server is a separately packaged adapter over the Sage One Accounting SDK
 | [`architecture.md`](architecture.md) | Package boundary, server lifecycle, capability registration and SDK integration |
 | [`capabilities.md`](capabilities.md) | Tool/resource catalogue, SDK-operation evidence matrix, exclusions and error codes |
 | [`local-development.md`](local-development.md) | Local stdio startup, build/test commands and client configuration |
+| [`security.md`](security.md) | Threat model, trusted context, permissions, credentials, audit, limits and remote-mode prohibition |
 | [Package README](../../packages/mcp-server/README.md) | Package-scoped status, layout and commands |
 
 ## Planned documentation
 
 | Document | Purpose |
 |---|---|
-| `security.md` | Principal, tenant/company isolation, permissions, credentials and audit |
 | `remote-deployment.md` | Streamable HTTP, authentication, TLS, origin validation, sessions and operations |
 | `testing.md` | Protocol, integration, security, consumer and live verification |
 

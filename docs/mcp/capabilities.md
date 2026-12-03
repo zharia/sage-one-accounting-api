@@ -13,8 +13,10 @@ is listed with its SDK method, wire route, schemas, pagination bounds,
 evidence and known limitations. Candidates that were evaluated and **excluded**
 are listed with reasons.
 
-Scope boundary: **read-only only.** Mutations, security/principal context and
-the remote (Streamable HTTP) transport belong to M009-S03/S04/S05.
+Scope boundary: **read-only only.** Mutations belong to M009-S04 and the
+remote (Streamable HTTP) transport to M009-S05; identity/authorization
+context wrapping every call is implemented (M009-S03,
+[`security.md`](security.md)).
 
 ## Conventions (apply to every capability)
 
@@ -43,11 +45,21 @@ the remote (Streamable HTTP) transport belong to M009-S03/S04/S05.
 | `UPSTREAM_ERROR` | SDK `SageApiError`/`SageConflictError`/`SageResponseError`/`SageNetworkError`, or an upstream response that failed response-projection | yes / no respectively |
 | `TIMEOUT` | SDK `SageTimeoutError` | yes |
 | `CANCELLED` | reserved for request cancellation (no cancellation wiring in S02) | no |
-| `NOT_CONFIGURED` | the server was started without Sage credentials (no client) | no |
+| `NOT_CONFIGURED` | the server was started without Sage credentials (no client), or no trusted security context was resolved | no |
+| `OUTPUT_TOO_LARGE` | the serialised result exceeded `maxOutputBytes` (default 1 000 000) | no |
 | `INTERNAL_ERROR` | configuration or unknown failures (generic message only; never a stack or raw payload) | no |
 
-All messages pass through the SDK's `sanitizeErrorMessage` (credentials,
-tokens, Authorization headers removed); stacks are never included.
+Tool results additionally carry guard-side denials raised **before** any
+upstream call: `AUTHENTICATION_ERROR` (expired security context),
+`AUTHORIZATION_ERROR` (unregistered capability, scope not granted, company
+binding mismatch) and `RATE_LIMITED` (request window exhausted, with
+`retryAfterSeconds`) — see [`security.md`](security.md) for the precheck
+order and audit reasons.
+
+All messages pass through the SDK's `sanitizeErrorMessage` plus bare
+`key=value` secret-pair redaction (`password=`, `token=`, `apikey=` …);
+stacks are never included, and resource errors are re-thrown without a
+`cause` so no unsanitised upstream data can be logged from a cause chain.
 
 **Resource reads have no `isError` channel in MCP** (it exists only for tool
 results): a failed `resources/read` surfaces as a JSON-RPC error whose message

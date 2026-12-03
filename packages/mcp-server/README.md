@@ -4,17 +4,21 @@ MCP (Model Context Protocol) server exposing a curated set of Sage One
 Accounting capabilities to MCP-compatible clients, built on the
 [`@bytemoney/sage-one-accounting-api`](../../README.md) SDK.
 
-> **Status:** pre-release / **private** — M009-S01 + M009-S02.
+> **Status:** pre-release / **private** — M009-S01 + M009-S02 + M009-S03.
 > This package starts an MCP server over **stdio** with a curated
 > **read-only** capability set: 10 tools and 5 resources (see
 > [`docs/mcp/capabilities.md`](../../docs/mcp/capabilities.md)),
 > registered through a narrow `SageReadOnlyClient` slice of the
 > [`@bytemoney/sage-one-accounting-api`](../../README.md) SDK.
 > Initialization, capability discovery, invocation, error envelopes and
-> clean shutdown are protocol-tested. Nothing here is published to npm,
-> and **no capability has been verified against the live Sage API**
-> (evidence: `fixture-verified`). Prompts, mutations, security context
-> and the remote transport are not implemented yet. See
+> clean shutdown are protocol-tested. Every capability invocation runs
+> through a fail-closed guard enforcing a trusted security context,
+> capability permissions, company binding, request limits and audit
+> events (see [`docs/mcp/security.md`](../../docs/mcp/security.md)).
+> Nothing here is published to npm, and **no capability has been
+> verified against the live Sage API** (evidence: `fixture-verified`).
+> Prompts and mutations are not implemented yet, and the remote
+> transport stays disabled until M009-S05. See
 > [ADR-019](../../docs/architecture/adr/ADR-019-mcp-package-boundary.md)
 > for the package boundary and SDK pinning decisions.
 
@@ -50,8 +54,12 @@ SIGINT/SIGTERM (the Sage client is shut down first).
 Configuration is read once from the environment at startup —
 `SAGE_COMPANY_ID` plus either `SAGE_API_KEY` or
 `SAGE_USERNAME`/`SAGE_PASSWORD`, optionally `SAGE_BASE_URL` (variable
-**names** only in messages, never values). Without them the server
-still starts and every capability answers with the stable
+**names** only in messages, never values). Local security context
+variables: `SAGE_MCP_PRINCIPAL_ID` (default `local-operator`),
+`SAGE_MCP_SCOPES` (subset of `read,write`; default `read`) and
+`SAGE_MCP_CONTEXT_TTL_SECONDS` (optional context expiry) — see
+[`docs/mcp/security.md`](../../docs/mcp/security.md). Without them the
+server still starts and every capability answers with the stable
 `NOT_CONFIGURED` error; no network I/O is attempted.
 
 Example MCP client wiring (not exercised or live-verified in this
