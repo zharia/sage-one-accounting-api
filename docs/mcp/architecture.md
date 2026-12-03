@@ -37,16 +37,22 @@ Rules that hold today:
 ```text
 src/cli.ts                    executable entry (bin: sage-one-accounting-mcp)
   └── runStdioServer()        src/server/run-stdio.ts
+        ├── createLocalSecurityContext()  ← SAGE_COMPANY_ID / SAGE_MCP_* env (resolved FIRST)
+        │     └── problems → stderr (names only); no context → all capabilities deny
+        │        NOT_CONFIGURED (fail closed, never a degraded context)
         ├── createSageOneClientFromEnv()   ← SAGE_* env (names only, never values)
         │     └── undefined + problems on stderr when unconfigured
+        ├── createStderrAuditSink()        ← redacting stderr JSON lines (S03)
         ├── serveStdio(factory, { onerror })   ← @modelcontextprotocol/server/stdio
         ├── SIGINT/SIGTERM → client.shutdown() → handle.close() → exit 0
         │     (handlers installed before the stderr readiness marker)
         └── stderr readiness + diagnostics     (stdout = JSON-RPC only)
               │
-              └── factory: () => createSageMcpServer({ client })   src/server/create-server.ts
+              └── factory: () => createSageMcpServer({ client, security, audit })
+                                            src/server/create-server.ts
                     ├── new McpServer({ name, version })
-                    └── registerCapabilities(server, { client })   src/server/register-capabilities.ts
+                    └── registerCapabilities(server, deps)
+                          └── createCapabilityGuard({ client, security, audit, limits, clock })
 ```
 
 Key properties:
@@ -75,13 +81,15 @@ the read-only SDK client; when it is absent, every handler answers with
 the stable `NOT_CONFIGURED` error instead of throwing.
 
 ```text
-createSageMcpServer({ client? })      src/server/create-server.ts
-  └── registerCapabilities(server, { client })   src/server/register-capabilities.ts
-        ├── registerTools(server, deps)          src/capabilities/tools.ts
-        │     └── runTool(operation, run)        src/capabilities/handler.ts
-        │           └── operations.ts            one SDK read → Zod projection
-        └── registerResources(server, deps)      src/capabilities/resources.ts
-              └── readResourceJson(uri, run)     src/capabilities/handler.ts
+createSageMcpServer({ client?, security?, audit?, limits?, clock? })
+                                            src/server/create-server.ts
+  └── registerCapabilities(server, deps)   src/server/register-capabilities.ts
+        ├── createCapabilityGuard(deps)    src/capabilities/handler.ts   (one per server)
+        ├── registerTools(server, deps)    src/capabilities/tools.ts
+        │     └── guard.runTool(op, run)   precheck → timeout → audit → SDK
+        │           └── operations.ts      one SDK read → Zod projection
+        └── registerResources(server, deps) src/capabilities/resources.ts
+              └── guard.readResource(uri, run)
 ```
 
 Key properties:
@@ -114,8 +122,39 @@ Observable behaviour is locked in by `packages/mcp-server/tests/`:
 - malformed input never corrupts the session; clean shutdown on
   EOF/SIGINT.
 
-Prompts, mutations and security context are out of scope here
-(M009-S03/S04).
+Prompts and mutations are out of scope here (M009-S04); the security
+guard wrapping every call above is documented in
+[`security.md`](security.md) (M009-S03).
+
+## Capability guard (implemented in M009-S03)
+
+Every tool and resource invocation runs through one
+`createCapabilityGuard(deps)` per server, created inside
+`registerCapabilities`:
+
+```text
+guard.runTool / guard.readResource
+  └── #precheck (fail-closed, first failure wins)
+        security missing → expired → unknown capability → scope →
+        rate limit → client missing → company binding mismatch
+  └── withTimeout(run, invocationTimeoutMs) → serialised ≤ maxOutputBytes
+  └── audit event (one per attempt: allowed | denied | error)
+  └── error → toMcpErrorPayload (sanitised, no cause chain for resources)
+```
+
+- `deps = { client?, security?, audit?, limits?, clock? }` — all injected;
+  the guard itself holds no secrets and constructs no HTTP client.
+- The trusted `SecurityContext` (principal/tenant/company binding/scopes)
+  is resolved **before** the SDK client in `run-stdio.ts`; a model-provided
+  company ID is never an authorization source.
+- Denials reuse the stable error codes in [`capabilities.md`](capabilities.md)
+  and are audited with a machine-readable `reason`
+  (`security_context_missing`, `security_context_expired`,
+  `unknown_capability`, `permission_denied`, `rate_limited`,
+  `client_missing`, `company_binding_mismatch`).
+- The old free `runTool`/`readResourceJson` exports were removed: calling a
+  capability without going through the guard is no longer possible from
+  package code.
 
 ## SDK integration (implemented for reads in M009-S02)
 

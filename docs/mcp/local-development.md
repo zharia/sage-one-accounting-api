@@ -107,9 +107,12 @@ environment, not in this file):
 
 ## What is deliberately absent
 
-- Prompts, security/tenant context, audit — M009-S03.
+- Prompts — M009-S04.
 - Mutations — M009-S04.
 - Streamable HTTP, deployment, publishing — M009-S05.
+
+Security/tenant context, permissions and audit are implemented — see
+[`security.md`](security.md) (M009-S03).
 
 See the [M009 milestone spec](../../milestones/milestones/M009-sage-accounting-mcp.md)
 and [ADR-019](../architecture/adr/ADR-019-mcp-package-boundary.md).
