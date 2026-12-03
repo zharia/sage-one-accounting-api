@@ -1,25 +1,49 @@
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import { createStderrAuditSink } from "../audit/index.js";
 import { createSageOneClientFromEnv } from "./client-from-env.js";
 import { createSageMcpServer } from "./create-server.js";
+import { createLocalSecurityContext } from "../security/from-env.js";
 
 /**
  * Starts the MCP server over the stdio transport (M009-S01's only transport;
  * Streamable HTTP arrives in M009-S05 reusing {@link createSageMcpServer}).
  *
- * Lifecycle:
- * - The read-only Sage client is resolved once from the environment
- *   (`SAGE_COMPANY_ID` + `SAGE_API_KEY` or `SAGE_USERNAME`/`SAGE_PASSWORD`,
- *   optional `SAGE_BASE_URL`; names only — values are never logged). Without
- *   it, every capability answers with the stable `NOT_CONFIGURED` error.
- * - `serveStdio` owns the transport. On stdin EOF it closes the connection
- *   and the process exits naturally (no keep-alive handles are held).
- * - SIGINT/SIGTERM are handled explicitly: in-flight reads are abandoned,
- *   the client is shut down, the connection is closed and the process
- *   exits with code 0.
+ * Lifecycle (M009-S03 ordering — trusted context **before** client
+ * construction):
+ * 1. The trusted security context is resolved first from the environment
+ *    (`SAGE_COMPANY_ID` + optional `SAGE_MCP_*`; names only — values are
+ *    never logged). Without it every capability is denied with the stable
+ *    `NOT_CONFIGURED` error (fail closed).
+ * 2. The read-only Sage client is resolved next from the environment
+ *    (`SAGE_COMPANY_ID` + `SAGE_API_KEY` or `SAGE_USERNAME`/`SAGE_PASSWORD`,
+ *    optional `SAGE_BASE_URL`). Without it capabilities also answer
+ *    `NOT_CONFIGURED`. The capability guard re-checks that the client's
+ *    bound company matches the trusted context on every call.
+ * 3. `serveStdio` owns the transport. On stdin EOF it closes the
+ *    connection and the process exits naturally (no keep-alive handles
+ *    are held).
+ * 4. SIGINT/SIGTERM are handled explicitly: in-flight reads are abandoned,
+ *    the client is shut down, the connection is closed and the process
+ *    exits with code 0.
  *
- * stdout carries JSON-RPC only; diagnostics go to stderr.
+ * stdout carries JSON-RPC only; configuration diagnostics and redacted
+ * audit events (`mcp.audit`, single-line JSON) go to stderr.
  */
 export function runStdioServer(): void {
+  // 1. Trusted context first: identity/company authorization must exist
+  //    before any SDK client is constructed (M009 §8).
+  const securityResult = createLocalSecurityContext();
+  for (const problem of securityResult.problems) {
+    // Environment variable names and rules only — never values.
+    console.error(`[sage-one-accounting-mcp] security: ${problem}`);
+  }
+  if (securityResult.context === undefined) {
+    console.error(
+      "[sage-one-accounting-mcp] no trusted security context resolved; capabilities deny with NOT_CONFIGURED",
+    );
+  }
+
+  // 2. Then the read-only client (credentials stay server-side).
   const { client, problems } = createSageOneClientFromEnv();
   for (const problem of problems) {
     // Environment variable names and rules only — never values.
@@ -31,11 +55,21 @@ export function runStdioServer(): void {
     );
   }
 
-  const handle = serveStdio(() => createSageMcpServer({ client }), {
-    onerror: (error: Error) => {
-      console.error(`[sage-one-accounting-mcp] transport error: ${error.message}`);
+  const security = securityResult.context;
+  const audit = createStderrAuditSink();
+  const handle = serveStdio(
+    () =>
+      createSageMcpServer({
+        client,
+        ...(security !== undefined ? { security } : {}),
+        audit,
+      }),
+    {
+      onerror: (error: Error) => {
+        console.error(`[sage-one-accounting-mcp] transport error: ${error.message}`);
+      },
     },
-  });
+  );
 
   const shutdown = (signal: NodeJS.Signals): void => {
     console.error(`[sage-one-accounting-mcp] received ${signal}; shutting down`);

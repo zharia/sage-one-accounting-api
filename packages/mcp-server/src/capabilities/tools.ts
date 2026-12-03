@@ -1,7 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 
-import type { CapabilityDeps } from "./handler.js";
-import { requireClient, runTool } from "./handler.js";
+import type { CapabilityGuard } from "./handler.js";
 import {
   getAccount,
   getCompanyProfile,
@@ -86,15 +85,18 @@ const InvoiceListOutputSchema = createListOutputSchema(
  * Registers the curated read-only tool set on the server.
  *
  * One registration site for every tool so stdio (and later Streamable
- * HTTP) share the same registry. Handlers never throw: they delegate to
- * `runTool`, which maps failures (including `NOT_CONFIGURED`) to stable
- * error envelopes.
+ * HTTP) share the same registry. Every handler runs through the
+ * {@link CapabilityGuard}: permission check, company binding, rate
+ * limit, timeout and output bound are enforced server-side before the
+ * operation executes. Handlers never throw: failures (including
+ * `NOT_CONFIGURED` and authorization denials) become stable error
+ * envelopes.
  *
  * @param server - The MCP server to register on.
- * @param deps - Capability dependencies (the read-only client, if configured).
+ * @param guard - The per-server capability guard (authorization + limits).
  * @public
  */
-export function registerTools(server: McpServer, deps: CapabilityDeps): void {
+export function registerTools(server: McpServer, guard: CapabilityGuard): void {
   server.registerTool(
     "company.get_current",
     {
@@ -106,8 +108,8 @@ export function registerTools(server: McpServer, deps: CapabilityDeps): void {
       annotations: READ_ONLY_ANNOTATIONS,
     },
     () =>
-      runTool("company.get_current", async () => {
-        return getCompanyProfile(requireClient(deps, "company.get_current"));
+      guard.runTool("company.get_current", async () => {
+        return getCompanyProfile(guard.requireClient("company.get_current"));
       }),
   );
 
@@ -122,8 +124,8 @@ export function registerTools(server: McpServer, deps: CapabilityDeps): void {
       annotations: READ_ONLY_ANNOTATIONS,
     },
     (args) =>
-      runTool("accounts.list", async () => {
-        return listAccounts(requireClient(deps, "accounts.list"), args);
+      guard.runTool("accounts.list", async () => {
+        return listAccounts(guard.requireClient("accounts.list"), args);
       }),
   );
 
@@ -137,8 +139,8 @@ export function registerTools(server: McpServer, deps: CapabilityDeps): void {
       annotations: READ_ONLY_ANNOTATIONS,
     },
     (args) =>
-      runTool("accounts.get", async () => {
-        return getAccount(requireClient(deps, "accounts.get"), args);
+      guard.runTool("accounts.get", async () => {
+        return getAccount(guard.requireClient("accounts.get"), args);
       }),
   );
 
@@ -153,8 +155,8 @@ export function registerTools(server: McpServer, deps: CapabilityDeps): void {
       annotations: READ_ONLY_ANNOTATIONS,
     },
     (args) =>
-      runTool("customers.list", async () => {
-        return listCustomers(requireClient(deps, "customers.list"), args);
+      guard.runTool("customers.list", async () => {
+        return listCustomers(guard.requireClient("customers.list"), args);
       }),
   );
 
@@ -168,8 +170,8 @@ export function registerTools(server: McpServer, deps: CapabilityDeps): void {
       annotations: READ_ONLY_ANNOTATIONS,
     },
     (args) =>
-      runTool("customers.get", async () => {
-        return getCustomer(requireClient(deps, "customers.get"), args);
+      guard.runTool("customers.get", async () => {
+        return getCustomer(guard.requireClient("customers.get"), args);
       }),
   );
 
@@ -184,8 +186,8 @@ export function registerTools(server: McpServer, deps: CapabilityDeps): void {
       annotations: READ_ONLY_ANNOTATIONS,
     },
     (args) =>
-      runTool("suppliers.list", async () => {
-        return listSuppliers(requireClient(deps, "suppliers.list"), args);
+      guard.runTool("suppliers.list", async () => {
+        return listSuppliers(guard.requireClient("suppliers.list"), args);
       }),
   );
 
@@ -199,8 +201,8 @@ export function registerTools(server: McpServer, deps: CapabilityDeps): void {
       annotations: READ_ONLY_ANNOTATIONS,
     },
     (args) =>
-      runTool("suppliers.get", async () => {
-        return getSupplier(requireClient(deps, "suppliers.get"), args);
+      guard.runTool("suppliers.get", async () => {
+        return getSupplier(guard.requireClient("suppliers.get"), args);
       }),
   );
 
@@ -215,8 +217,8 @@ export function registerTools(server: McpServer, deps: CapabilityDeps): void {
       annotations: READ_ONLY_ANNOTATIONS,
     },
     (args) =>
-      runTool("invoices.list", async () => {
-        return listInvoices(requireClient(deps, "invoices.list"), args);
+      guard.runTool("invoices.list", async () => {
+        return listInvoices(guard.requireClient("invoices.list"), args);
       }),
   );
 
@@ -231,8 +233,8 @@ export function registerTools(server: McpServer, deps: CapabilityDeps): void {
       annotations: READ_ONLY_ANNOTATIONS,
     },
     (args) =>
-      runTool("invoices.get", async () => {
-        return getInvoice(requireClient(deps, "invoices.get"), args);
+      guard.runTool("invoices.get", async () => {
+        return getInvoice(guard.requireClient("invoices.get"), args);
       }),
   );
 
@@ -247,8 +249,8 @@ export function registerTools(server: McpServer, deps: CapabilityDeps): void {
       annotations: READ_ONLY_ANNOTATIONS,
     },
     (args) =>
-      runTool("reports.profit_and_loss", async () => {
-        return getProfitAndLoss(requireClient(deps, "reports.profit_and_loss"), args);
+      guard.runTool("reports.profit_and_loss", async () => {
+        return getProfitAndLoss(guard.requireClient("reports.profit_and_loss"), args);
       }),
   );
 }

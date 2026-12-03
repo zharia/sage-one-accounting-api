@@ -115,6 +115,7 @@ export const ErrorEnvelopeSchema = z.object({
       "TIMEOUT",
       "CANCELLED",
       "NOT_CONFIGURED",
+      "OUTPUT_TOO_LARGE",
       "INTERNAL_ERROR",
     ]),
     message: z.string(),

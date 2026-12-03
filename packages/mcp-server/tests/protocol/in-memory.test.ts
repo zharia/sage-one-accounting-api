@@ -14,6 +14,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createSageMcpServer, SAGE_MCP_RESOURCE_URIS } from "../../src/index.js";
 import { createFakeSageClient } from "../helpers/fake-sage-client.js";
 import { InMemorySession, type WireResponse } from "../helpers/in-memory-session.js";
+import { testSecurityContext } from "../helpers/security.js";
 
 let session: InMemorySession | undefined;
 
@@ -55,7 +56,9 @@ async function readResource(active: InMemorySession, uri: string): Promise<unkno
 describe("in-memory capability invocation with a configured client", () => {
   it("invokes every read-only tool successfully", async () => {
     const fake = createFakeSageClient();
-    session = await InMemorySession.connect(createSageMcpServer({ client: fake.client }));
+    session = await InMemorySession.connect(
+      createSageMcpServer({ client: fake.client, security: testSecurityContext() }),
+    );
 
     const cases = [
       ["company.get_current", {}],
@@ -85,7 +88,9 @@ describe("in-memory capability invocation with a configured client", () => {
 
   it("sends bounded pagination and the Active exact-match filter to Sage", async () => {
     const fake = createFakeSageClient();
-    session = await InMemorySession.connect(createSageMcpServer({ client: fake.client }));
+    session = await InMemorySession.connect(
+      createSageMcpServer({ client: fake.client, security: testSecurityContext() }),
+    );
 
     await callTool(session, "customers.list", { top: 25, skip: 50, active: true });
 
@@ -97,7 +102,9 @@ describe("in-memory capability invocation with a configured client", () => {
 
   it("applies the default page size of 100 when pagination is omitted", async () => {
     const fake = createFakeSageClient();
-    session = await InMemorySession.connect(createSageMcpServer({ client: fake.client }));
+    session = await InMemorySession.connect(
+      createSageMcpServer({ client: fake.client, security: testSecurityContext() }),
+    );
 
     await callTool(session, "accounts.list", {});
 
@@ -108,7 +115,9 @@ describe("in-memory capability invocation with a configured client", () => {
 
   it("maps camelCase report input onto the wire request without defaults", async () => {
     const fake = createFakeSageClient();
-    session = await InMemorySession.connect(createSageMcpServer({ client: fake.client }));
+    session = await InMemorySession.connect(
+      createSageMcpServer({ client: fake.client, security: testSecurityContext() }),
+    );
 
     await callTool(session, "reports.profit_and_loss", {
       fromDate: "2026-01-01",
@@ -130,7 +139,9 @@ describe("in-memory capability invocation with a configured client", () => {
 
   it("reads every registered resource as application/json", async () => {
     const fake = createFakeSageClient();
-    session = await InMemorySession.connect(createSageMcpServer({ client: fake.client }));
+    session = await InMemorySession.connect(
+      createSageMcpServer({ client: fake.client, security: testSecurityContext() }),
+    );
 
     const company = (await readResource(session, SAGE_MCP_RESOURCE_URIS.companyCurrent)) as {
       Name?: unknown;
@@ -182,7 +193,9 @@ describe("in-memory capability invocation with a configured client", () => {
       "accounts.get",
       new SageNotFoundError("Account 999 not found", { responseBody: null }),
     );
-    session = await InMemorySession.connect(createSageMcpServer({ client: fake.client }));
+    session = await InMemorySession.connect(
+      createSageMcpServer({ client: fake.client, security: testSecurityContext() }),
+    );
 
     const response = await session.request("tools/call", {
       name: "accounts.get",
@@ -207,7 +220,9 @@ describe("in-memory capability invocation with a configured client", () => {
     const fake = createFakeSageClient();
     const { SageAuthenticationError } = await import("@bytemoney/sage-one-accounting-api");
     fake.fail("currencies.list", new SageAuthenticationError("invalid api key"));
-    session = await InMemorySession.connect(createSageMcpServer({ client: fake.client }));
+    session = await InMemorySession.connect(
+      createSageMcpServer({ client: fake.client, security: testSecurityContext() }),
+    );
 
     const response = await session.request("resources/read", {
       uri: SAGE_MCP_RESOURCE_URIS.currencies,

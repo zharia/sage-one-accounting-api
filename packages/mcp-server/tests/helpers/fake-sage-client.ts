@@ -45,6 +45,12 @@ export interface FakeSageClient {
   argsOf(key: string): readonly unknown[] | undefined;
 }
 
+/** Options for {@link createFakeSageClient}. */
+export interface FakeSageClientOptions {
+  /** Company id reported by `client.config.companyId` (default 1). */
+  readonly companyId?: number | undefined;
+}
+
 /** Builds a Sage paged envelope around `results`. */
 export function sagePage<T>(results: readonly T[], totalResults = results.length): SagePage<T> {
   return { TotalResults: totalResults, ReturnedResults: results.length, Results: results };
@@ -163,9 +169,13 @@ function defaults(): Record<string, unknown> {
  * the capability registry may call.
  *
  * @param initial - Optional response overrides keyed by `service.method`.
+ * @param options - Company binding reported through `client.config`.
  * @returns The client plus recording/fault-injection controls.
  */
-export function createFakeSageClient(initial: Record<string, unknown> = {}): FakeSageClient {
+export function createFakeSageClient(
+  initial: Record<string, unknown> = {},
+  options: FakeSageClientOptions = {},
+): FakeSageClient {
   const calls: RecordedCall[] = [];
   const faults = new Map<string, Error>();
   const overrides = new Map<string, unknown>(Object.entries(initial));
@@ -181,6 +191,7 @@ export function createFakeSageClient(initial: Record<string, unknown> = {}): Fak
   };
 
   const client: SageReadOnlyClient = {
+    config: { companyId: options.companyId ?? 1 },
     company: {
       current: async (options?: RequestOptions) => invoke<Company>("company.current", [options]),
     },

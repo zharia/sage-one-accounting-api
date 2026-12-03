@@ -1,5 +1,8 @@
 import { McpServer } from "@modelcontextprotocol/server";
+import type { AuditSink } from "../audit/index.js";
 import type { SageReadOnlyClient } from "../capabilities/client.js";
+import type { CapabilityDeps } from "../capabilities/handler.js";
+import type { RequestLimits, SecurityContext } from "../security/index.js";
 import { registerCapabilities } from "./register-capabilities.js";
 
 /** MCP `serverInfo.name` advertised during the initialize handshake. */
@@ -23,25 +26,49 @@ export interface SageMcpServerOptions {
    * tests and by stdio startup without `SAGE_*` configuration).
    */
   readonly client?: SageReadOnlyClient | undefined;
+  /**
+   * Trusted, server-resolved security context every capability is
+   * authorized against (M009-S03). When absent every tool/resource is
+   * denied with the stable `NOT_CONFIGURED` error — fail closed: no
+   * context, no execution. Resolve it with `createLocalSecurityContext`
+   * (or `resolveSecurityContext` for tests) **before** this call.
+   */
+  readonly security?: SecurityContext | undefined;
+  /** Audit sink; defaults to a no-op (production wiring uses stderr). */
+  readonly audit?: AuditSink | undefined;
+  /** Server-side request-limit overrides (rate, timeout, output bound). */
+  readonly limits?: Partial<RequestLimits> | undefined;
+  /** Injectable clock for expiry/rate/timestamps (tests use fake clocks). */
+  readonly clock?: (() => number) | undefined;
 }
 
 /**
  * Builds a configured, not-yet-connected {@link McpServer}.
  *
- * This is the single server-construction path for every transport (stdio now,
- * Streamable HTTP later — ADR-019): capability registration happens here and
- * nowhere else, so both transports share one capability registry. The caller
- * owns transport startup.
+ * This is the single server-construction path for every transport (stdio
+ * now, Streamable HTTP later — ADR-019): capability registration happens
+ * here and nowhere else, so both transports share one capability
+ * registry. The caller owns transport startup.
  *
  * M009-S02 registers the curated read-only tool/resource catalogue
- * (`docs/mcp/capabilities.md`); registering before connecting is safe —
- * the MCP SDK only requires registration to precede `connect`.
+ * (`docs/mcp/capabilities.md`); M009-S03 adds the security context,
+ * audit sink and request limits that the shared
+ * {@link registerCapabilities} guard enforces on every call. Registering
+ * before connecting is safe — the MCP SDK only requires registration to
+ * precede `connect`.
  */
 export function createSageMcpServer(options: SageMcpServerOptions = {}): McpServer {
   const server = new McpServer({
     name: options.name ?? MCP_SERVER_NAME,
     version: options.version ?? MCP_SERVER_VERSION,
   });
-  registerCapabilities(server, { client: options.client });
+  const deps: CapabilityDeps = {
+    ...(options.client !== undefined ? { client: options.client } : {}),
+    ...(options.security !== undefined ? { security: options.security } : {}),
+    ...(options.audit !== undefined ? { audit: options.audit } : {}),
+    ...(options.limits !== undefined ? { limits: options.limits } : {}),
+    ...(options.clock !== undefined ? { clock: options.clock } : {}),
+  };
+  registerCapabilities(server, deps);
   return server;
 }

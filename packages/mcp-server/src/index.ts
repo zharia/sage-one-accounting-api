@@ -8,8 +8,8 @@ export { registerCapabilities } from "./server/register-capabilities.js";
 export { runStdioServer } from "./server/run-stdio.js";
 export { createSageOneClientFromEnv, type EnvClientResult } from "./server/client-from-env.js";
 
-export type { CapabilityDeps } from "./capabilities/handler.js";
-export { readResourceJson, runTool } from "./capabilities/handler.js";
+export type { CapabilityDeps, CapabilityGuard } from "./capabilities/handler.js";
+export { createCapabilityGuard } from "./capabilities/handler.js";
 export type { SageReadOnlyClient } from "./capabilities/client.js";
 export { SAGE_MCP_TOOL_NAMES } from "./capabilities/tools.js";
 export { SAGE_MCP_RESOURCE_URIS } from "./capabilities/resources.js";
@@ -17,14 +17,68 @@ export * as capabilityOperations from "./capabilities/operations.js";
 
 export {
   MCP_ERROR_CODES,
+  AuthorizationDeniedError,
   CapabilityInputError,
+  ContextExpiredError,
+  InvocationTimeoutError,
   NotConfiguredError,
   NOT_CONFIGURED_MESSAGE,
+  OutputTooLargeError,
+  RateLimitedError,
   toMcpErrorPayload,
+  type AuthorizationDenialReason,
   type McpErrorCode,
   type McpErrorPayload,
   type ToMcpErrorPayloadOptions,
 } from "./errors/index.js";
+
+export {
+  CAPABILITY_PERMISSIONS,
+  CREDENTIAL_MATERIAL_REDACTED,
+  checkCapabilityPermission,
+  contextAllowsCompany,
+  createLocalSecurityContext,
+  CredentialMaterial,
+  DEFAULT_LOCAL_PRINCIPAL_ID,
+  DEFAULT_REQUEST_LIMITS,
+  isSecurityContextExpired,
+  LocalSingleOperatorCredentialProvider,
+  LOCAL_CREDENTIAL_PROVIDER_ID,
+  LOCAL_TENANT_ID,
+  lookupCapabilityPermission,
+  resolveSecurityContext,
+  SecurityConfigurationError,
+  SlidingWindowRateLimiter,
+  type CapabilityPermission,
+  type CompanyBinding,
+  type CompanyBindingSource,
+  type CredentialProvider,
+  type CredentialResolution,
+  type LocalSecurityContextResult,
+  type PermissionCheck,
+  type PermissionDenialReason,
+  type PermissionScope,
+  type Principal,
+  type RateLimitDecision,
+  type RequestLimits,
+  type ResolvedCredentials,
+  type SecurityContext,
+  type SecurityContextConfig,
+  type SecurityMode,
+  type Tenant,
+} from "./security/index.js";
+
+export {
+  createLoggerAuditSink,
+  createStderrAuditSink,
+  NOOP_AUDIT_SINK,
+  UNRESOLVED_AUDIT_ID,
+  type AuditCapabilityKind,
+  type AuditEvent,
+  type AuditOutcome,
+  type AuditReason,
+  type AuditSink,
+} from "./audit/index.js";
 
 export {
   AccountSchema,
