@@ -35,14 +35,17 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "sdk:build": "pnpm --dir ../.. run build",
+    "build": "pnpm run sdk:build && tsc -p tsconfig.build.json",
     "clean": "rm -rf dist *.tsbuildinfo",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "pnpm run sdk:build && tsc -p tsconfig.json --noEmit",
     "test": "pnpm run build && vitest run",
     "test:watch": "vitest",
     "verify": "pnpm run typecheck && pnpm run build && vitest run"
   },
   "dependencies": {
-    "@modelcontextprotocol/server": "2.4.0"
+    "@bytemoney/sage-one-accounting-api": "workspace:*",
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
   }
 }

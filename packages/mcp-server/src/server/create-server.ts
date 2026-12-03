@@ -1,4 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/server";
+import type { SageReadOnlyClient } from "../capabilities/client.js";
 import { registerCapabilities } from "./register-capabilities.js";
 
 /** MCP `serverInfo.name` advertised during the initialize handshake. */
@@ -16,6 +17,12 @@ export interface SageMcpServerOptions {
   readonly name?: string;
   /** Overrides {@link MCP_SERVER_VERSION}; primarily for tests. */
   readonly version?: string;
+  /**
+   * Read-only Sage client the capability handlers call. When absent every
+   * tool/resource fails with the stable `NOT_CONFIGURED` error (used by
+   * tests and by stdio startup without `SAGE_*` configuration).
+   */
+  readonly client?: SageReadOnlyClient | undefined;
 }
 
 /**
@@ -26,14 +33,15 @@ export interface SageMcpServerOptions {
  * nowhere else, so both transports share one capability registry. The caller
  * owns transport startup.
  *
- * M009-S01: no capabilities are registered yet (approved-empty registry);
- * tools/resources/prompts arrive in later M009 sprints.
+ * M009-S02 registers the curated read-only tool/resource catalogue
+ * (`docs/mcp/capabilities.md`); registering before connecting is safe —
+ * the MCP SDK only requires registration to precede `connect`.
  */
 export function createSageMcpServer(options: SageMcpServerOptions = {}): McpServer {
   const server = new McpServer({
     name: options.name ?? MCP_SERVER_NAME,
     version: options.version ?? MCP_SERVER_VERSION,
   });
-  registerCapabilities(server);
+  registerCapabilities(server, { client: options.client });
   return server;
 }
