@@ -1,10 +1,13 @@
 # MCP architecture
 
-> **Status:** reflects M009-S01 (package and protocol foundation) only.
-> Sections marked *planned* describe target design from the
+> **Status:** reflects M009-S01 (package and protocol foundation) and
+> M009-S02 (read-only capabilities). Sections marked *planned* describe
+> target design from the
 > [M009 milestone spec](../../milestones/milestones/M009-sage-accounting-mcp.md)
 > and are not implemented yet. Authoritative decisions live in
-> [ADR-019](../architecture/adr/ADR-019-mcp-package-boundary.md).
+> [ADR-019](../architecture/adr/ADR-019-mcp-package-boundary.md);
+> the capability catalogue lives in
+> [`capabilities.md`](capabilities.md).
 
 ## Package boundary
 
@@ -20,26 +23,30 @@ Rules that hold today:
 
 - The root SDK keeps its location, `name`, `exports`, `files`, scripts
   and Changesets release flow. MCP code never moves into `src/`.
-- MCP dependencies (currently only `@modelcontextprotocol/server`, exact
-  pinned) live in the MCP package's `package.json` only.
+- MCP dependencies (`@modelcontextprotocol/server`, exact pinned;
+  `zod`, exact pinned; and the Sage SDK as a `workspace:*` dependency)
+  live in the MCP package's `package.json` only.
 - Each package owns its own `tsconfig.json` (strict, standalone — the
   root tsconfig is untouched) and test configuration.
-- When capability work starts (M009-S02), the MCP package consumes the
-  SDK as a workspace dependency; all Sage HTTP execution stays inside
-  the SDK (milestone spec §2).
+- Since M009-S02 the MCP package consumes the SDK as a workspace
+  dependency; all Sage HTTP execution stays inside the SDK
+  (milestone spec §2) — the MCP layer only calls SDK service methods.
 
 ## Server lifecycle (implemented)
 
 ```text
 src/cli.ts                    executable entry (bin: sage-one-accounting-mcp)
   └── runStdioServer()        src/server/run-stdio.ts
+        ├── createSageOneClientFromEnv()   ← SAGE_* env (names only, never values)
+        │     └── undefined + problems on stderr when unconfigured
         ├── serveStdio(factory, { onerror })   ← @modelcontextprotocol/server/stdio
-        ├── stderr readiness + diagnostics     (stdout = JSON-RPC only)
-        └── SIGINT/SIGTERM → handle.close() → exit 0
+        ├── SIGINT/SIGTERM → client.shutdown() → handle.close() → exit 0
+        │     (handlers installed before the stderr readiness marker)
+        └── stderr readiness + diagnostics     (stdout = JSON-RPC only)
               │
-              └── factory: () => createSageMcpServer()   src/server/create-server.ts
+              └── factory: () => createSageMcpServer({ client })   src/server/create-server.ts
                     ├── new McpServer({ name, version })
-                    └── registerCapabilities(server)     src/server/register-capabilities.ts
+                    └── registerCapabilities(server, { client })   src/server/register-capabilities.ts
 ```
 
 Key properties:
@@ -52,34 +59,79 @@ Key properties:
   each connection (and for its discovery probe), so the factory returns
   a new `McpServer` every call.
 - **Shutdown**: stdin EOF closes the stdio connection and the process
-  exits naturally (MCP stdio guidance); SIGINT/SIGTERM close the handle
-  explicitly and exit 0. Both paths are protocol-tested.
+  exits naturally (MCP stdio guidance); SIGINT/SIGTERM shut the Sage
+  client down, close the handle explicitly and exit 0. Signal handlers
+  are installed **before** the stderr readiness marker so the marker
+  always implies "safe to signal". Both paths are protocol-tested.
 - **stdio hygiene**: nothing is written to stdout except JSON-RPC;
   diagnostics go to stderr (official SDK guidance).
 
-## Capability registry (implemented as empty)
+## Capability registry (implemented in M009-S02)
 
-`registerCapabilities(server)` is intentionally empty in M009-S01 —
-capability handlers are out of scope for this sprint. Observable
-behaviour (locked in by `packages/mcp-server/tests/protocol/`):
+`registerCapabilities(server, deps)` attaches the curated read-only
+catalogue documented in [`capabilities.md`](capabilities.md): **10 tools
+and 5 static JSON resources**. `createSageMcpServer({ client })` accepts
+the read-only SDK client; when it is absent, every handler answers with
+the stable `NOT_CONFIGURED` error instead of throwing.
 
-- `initialize` succeeds and advertises `capabilities: {}`;
-- `tools/list`, `resources/list`, `prompts/list` are undeclared and
-  answer `-32601 Method not found`;
-- malformed input never corrupts the session;
-- clean shutdown on EOF/SIGINT.
+```text
+createSageMcpServer({ client? })      src/server/create-server.ts
+  └── registerCapabilities(server, { client })   src/server/register-capabilities.ts
+        ├── registerTools(server, deps)          src/capabilities/tools.ts
+        │     └── runTool(operation, run)        src/capabilities/handler.ts
+        │           └── operations.ts            one SDK read → Zod projection
+        └── registerResources(server, deps)      src/capabilities/resources.ts
+              └── readResourceJson(uri, run)     src/capabilities/handler.ts
+```
 
-M009-S02 registers the curated read-only catalogue (spec §7.1) here;
-each capability must be checked against verified SDK surface before
-registration.
+Key properties:
 
-## SDK integration *(planned — M009-S02+)*
+- **One registration site** for every transport (spec §5); tools and
+  resources share the same operations and error mapping.
+- **Handlers never throw across the protocol boundary**: failures become
+  `isError: true` tool results with `{ ok: false, error: { code, … } }`
+  `structuredContent`; resource failures surface as JSON-RPC errors with
+  the same sanitised message (MCP has no `isError` channel for resources).
+- **Narrow read-only client slice** (`SageReadOnlyClient`,
+  `src/capabilities/client.ts`): only the 13 read methods the registry
+  calls are on the interface, so capability code cannot reach mutation
+  services even accidentally — enforced at runtime by
+  `tests/integration/read-only-reachability.test.ts` and at compile time
+  by `tests/unit/types.test.ts`.
+- **Inputs are strict Zod schemas**, outputs are allowlist projections:
+  unknown input fields fail before any upstream request; unknown wire
+  fields are stripped from every response.
+
+Observable behaviour is locked in by `packages/mcp-server/tests/`:
+
+- `initialize` advertises `capabilities: { tools: { listChanged: true },
+  resources: { listChanged: true } }` (no `prompts`);
+- `tools/list` returns exactly the 10 registered names with read-only
+  annotations; `resources/list` returns exactly the 5 URIs;
+- `prompts/list` answers `-32601 Method not found`;
+- invalid input fails as a tool error (never a JSON-RPC error), unknown
+  tool/resource names as `-32602`, resource failures as `-32603`;
+- malformed input never corrupts the session; clean shutdown on
+  EOF/SIGINT.
+
+Prompts, mutations and security context are out of scope here
+(M009-S03/S04).
+
+## SDK integration (implemented for reads in M009-S02)
 
 ```text
 MCP capability handler  →  @bytemoney/sage-one-accounting-api (SDK)  →  Sage API
-   (this package)              workspace dependency (not yet added)
+   (this package)              workspace dependency (workspace:*)        (via SDK transport)
 ```
 
+- The MCP package never builds its own HTTP client, never touches
+  credentials and never logs tokens: the CLI resolves one read-only
+  client from the `SAGE_*` environment at startup
+  (`src/server/client-from-env.ts`; variable **names** only in messages)
+  and calls SDK service methods through the narrow interface.
+- Evidence for every registered operation is `fixture-verified`
+  (contract fixtures + documented routes); **live verification is 0**
+  until WP008.4.
 - Identity/tenant/company resolution and authorization are enforced
   server-side before any SDK client is constructed (spec §8, M009-S03).
 - Mutations follow prepare → validate → authorize → commit → verify
