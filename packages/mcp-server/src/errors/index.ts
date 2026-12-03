@@ -9,4 +9,12 @@ export type { McpErrorCode, McpErrorPayload, ToMcpErrorPayloadOptions } from "./
 export { MCP_ERROR_CODES } from "./types.js";
 export { CapabilityInputError } from "./input-error.js";
 export { NotConfiguredError, NOT_CONFIGURED_MESSAGE } from "./not-configured.js";
+export {
+  AuthorizationDeniedError,
+  ContextExpiredError,
+  InvocationTimeoutError,
+  OutputTooLargeError,
+  RateLimitedError,
+  type AuthorizationDenialReason,
+} from "./security.js";
 export { toMcpErrorPayload } from "./sage-error.js";

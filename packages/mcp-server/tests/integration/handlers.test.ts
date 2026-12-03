@@ -1,7 +1,8 @@
 /**
  * Integration test: capability operations + handler error mapping (M009-S02).
  *
- * Exercises `runTool`/`readResourceJson` around the exported operations with
+ * Exercises the capability guard (`guard.runTool`/`guard.readResource`)
+ * around the exported operations with
  * a fake Sage client: successful projection, pagination math (including
  * empty pages), unknown-wire-field stripping, the camelCase → wire request
  * mapping for the profit-and-loss report, `omittedChildren` accounting, and
@@ -24,7 +25,6 @@ import {
   readCurrencies,
   readFinancialYears,
 } from "../../src/capabilities/operations.js";
-import { readResourceJson, runTool } from "../../src/capabilities/handler.js";
 import {
   CapabilityInputError,
   MCP_ERROR_CODES,
@@ -34,6 +34,13 @@ import {
 } from "../../src/errors/index.js";
 import { ProfitAndLossOutputSchema } from "../../src/schemas/index.js";
 import { createFakeSageClient, sagePage } from "../helpers/fake-sage-client.js";
+import { createTestGuard } from "../helpers/security.js";
+
+// Shared guard for handler-level tests: trusted read-scoped context
+// (company 1) + a fake client bound to the same company, so the
+// authorization prechecks pass and these tests exercise execution and
+// error mapping (M009-S03).
+const { guard } = createTestGuard({ client: createFakeSageClient().client });
 
 interface ErrorEnvelopeShape {
   readonly ok: false;
@@ -198,7 +205,7 @@ describe("operations: profit-and-loss mapping", () => {
 
   it("maps a non-object top-level row to UPSTREAM_ERROR (malformed response)", async () => {
     const fake = createFakeSageClient({ "profitAndLoss.get": ["not-an-object-row"] });
-    const result = (await runTool("reports.profit_and_loss", () =>
+    const result = (await guard.runTool("reports.profit_and_loss", () =>
       getProfitAndLoss(fake.client, { fromDate: "2026-01-01", toDate: "2026-03-31" }),
     )) as { isError?: boolean; structuredContent?: { error?: { code?: string } } };
     expect(result.isError).toBe(true);
@@ -217,7 +224,7 @@ describe("runTool: error mapping", () => {
 
     for (const [cause, code, retryable] of cases) {
       const envelope = await expectToolError(
-        runTool("accounts.get", async () => Promise.reject(cause)),
+        guard.runTool("accounts.get", async () => Promise.reject(cause)),
       );
       expect(envelope.error.code).toBe(code);
       expect(envelope.error.retryable).toBe(retryable);
@@ -228,7 +235,7 @@ describe("runTool: error mapping", () => {
   it("maps rate limits to RATE_LIMITED with retryAfterSeconds", async () => {
     const { SageRateLimitError } = await import("@bytemoney/sage-one-accounting-api");
     const envelope = await expectToolError(
-      runTool("accounts.list", async () =>
+      guard.runTool("accounts.list", async () =>
         Promise.reject(
           new SageRateLimitError("slow down", { responseBody: null, retryAfterSeconds: 30 }),
         ),
@@ -246,7 +253,7 @@ describe("runTool: error mapping", () => {
   it("maps timeouts to a retryable TIMEOUT code", async () => {
     const { SageTimeoutError } = await import("@bytemoney/sage-one-accounting-api");
     const envelope = await expectToolError(
-      runTool("accounts.list", async () =>
+      guard.runTool("accounts.list", async () =>
         Promise.reject(new SageTimeoutError("deadline exceeded")),
       ),
     );
@@ -264,7 +271,7 @@ describe("runTool: error mapping", () => {
     }
     expect(zodError).toBeDefined();
     const envelope = await expectToolError(
-      runTool("accounts.get", async () => Promise.reject(zodError)),
+      guard.runTool("accounts.get", async () => Promise.reject(zodError)),
     );
     expect(envelope.error.code).toBe("UPSTREAM_ERROR");
     expect(envelope.error.retryable).toBe(false);
@@ -273,7 +280,7 @@ describe("runTool: error mapping", () => {
 
   it("maps NOT_CONFIGURED and VALIDATION failures without leaking internals", async () => {
     const notConfigured = await expectToolError(
-      runTool("accounts.list", async () =>
+      guard.runTool("accounts.list", async () =>
         Promise.reject(
           new NotConfiguredError(`${NOT_CONFIGURED_MESSAGE} (operation: accounts.list)`),
         ),
@@ -283,7 +290,7 @@ describe("runTool: error mapping", () => {
     expect(notConfigured.error.message).toContain("SAGE_COMPANY_ID");
 
     const validation = await expectToolError(
-      runTool("accounts.list", async () =>
+      guard.runTool("accounts.list", async () =>
         Promise.reject(new CapabilityInputError("unsupported field: select")),
       ),
     );
@@ -293,7 +300,7 @@ describe("runTool: error mapping", () => {
 
   it("never forwards the message of an unknown throwable", async () => {
     const envelope = await expectToolError(
-      runTool("accounts.list", async () =>
+      guard.runTool("accounts.list", async () =>
         Promise.reject(new Error("internal detail with Authorization: Bearer super-secret")),
       ),
     );
@@ -304,7 +311,7 @@ describe("runTool: error mapping", () => {
 
   it("sanitises secrets out of surfaced SDK messages", async () => {
     const envelope = await expectToolError(
-      runTool("accounts.list", async () =>
+      guard.runTool("accounts.list", async () =>
         Promise.reject(
           new SageAuthenticationError("401 from https://api.example/Account?apikey=super-secret"),
         ),
@@ -317,7 +324,9 @@ describe("runTool: error mapping", () => {
 
   it("returns success envelopes that parse as JSON text", async () => {
     const fake = createFakeSageClient();
-    const result = (await runTool("accounts.get", () => getAccount(fake.client, { id: 10 }))) as {
+    const result = (await guard.runTool("accounts.get", () =>
+      getAccount(fake.client, { id: 10 }),
+    )) as {
       isError?: boolean;
       structuredContent?: Record<string, unknown>;
       content?: Array<Record<string, unknown>>;
@@ -331,7 +340,7 @@ describe("runTool: error mapping", () => {
 describe("readResourceJson", () => {
   it("returns application/json contents for a successful read", async () => {
     const fake = createFakeSageClient();
-    const result = await readResourceJson("sage-one://accounting/currencies", () =>
+    const result = await guard.readResource("sage-one://accounting/currencies", () =>
       readCurrencies(fake.client),
     );
     expect(result.contents).toHaveLength(1);
@@ -346,7 +355,7 @@ describe("readResourceJson", () => {
   });
 
   it("throws only the sanitised message (no stack, no secrets)", async () => {
-    const promise = readResourceJson("sage-one://accounting/financial-years", () =>
+    const promise = guard.readResource("sage-one://accounting/financial-years", () =>
       Promise.reject(new SageAuthenticationError("401 with Authorization: Bearer top-secret")),
     );
     const error = await promise.catch((cause: unknown) => cause as Error);
@@ -378,7 +387,7 @@ describe("error payload contract", () => {
   it("resource reads reuse the same mapping with resource context", async () => {
     const fake = createFakeSageClient();
     fake.fail("financialYears.list", new SageNotFoundError("gone", { responseBody: null }));
-    const promise = readResourceJson("sage-one://accounting/financial-years", () =>
+    const promise = guard.readResource("sage-one://accounting/financial-years", () =>
       readFinancialYears(fake.client),
     );
     await expect(promise).rejects.toThrow("gone");

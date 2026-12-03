@@ -32,9 +32,17 @@ import type {
  * compile-time assertion in `tests/unit/types.test.ts` and at every
  * `createSageMcpServer({ client })` call site).
  *
+ * `config` exposes only the resolved `companyId` at type level: the
+ * capability guard reads it as the server-side **company binding** to
+ * compare against the trusted security context (M009-S03). Credential
+ * fields on the concrete `ResolvedSageOneConfig` are not part of this
+ * interface and must never be read or logged by capability code.
+ *
  * @public
  */
 export interface SageReadOnlyClient {
+  /** Resolved client configuration (only `companyId` is used, for binding). */
+  readonly config: { readonly companyId: number | undefined };
   /** `GET /Company/Current` — current company profile. */
   readonly company: {
     current(options?: RequestOptions): Promise<Company>;

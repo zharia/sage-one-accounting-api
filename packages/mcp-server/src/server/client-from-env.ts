@@ -1,5 +1,10 @@
 import { SageConfigurationError, SageOneClient } from "@bytemoney/sage-one-accounting-api";
 
+import {
+  LocalSingleOperatorCredentialProvider,
+  type CredentialResolution,
+} from "../security/credentials.js";
+
 /**
  * Result of {@link createSageOneClientFromEnv}.
  *
@@ -22,48 +27,36 @@ export type EnvClientResult =
  * Builds the real {@link SageOneClient} from the repository-standard
  * environment variables, or reports why it could not be built.
  *
- * Reads (names only, values never logged or returned):
+ * Credential resolution is delegated to the server-side
+ * {@link LocalSingleOperatorCredentialProvider} (M009-S03, task 3): it
+ * reads (names only, values never logged or returned):
  *
- * - `SAGE_COMPANY_ID` — required, positive integer; the client is bound to
- *   exactly one company (M009 §8: no model-supplied company switching).
+ * - `SAGE_COMPANY_ID` — required, positive integer; the client is bound
+ *   to exactly one company (M009 §8: no model-supplied company switching).
  * - `SAGE_API_KEY` **or** `SAGE_USERNAME` + `SAGE_PASSWORD` — required
  *   authentication (one of the two schemes).
- * - `SAGE_BASE_URL` — optional endpoint override.
  *
- * The SDK's own configuration reader never touches `process.env`; this is
- * the only environment-to-config mapping in the MCP package.
+ * This function additionally validates `SAGE_BASE_URL` (optional
+ * endpoint override) and constructs the client from the resolved
+ * credential material — the material itself never leaves this call.
+ *
+ * The SDK's own configuration reader never touches `process.env`; the
+ * environment-to-config mapping lives in the credential provider plus
+ * this function only.
  *
  * @param env - Environment map (injectable for tests; defaults to `process.env`).
  * @returns The configured client, or `undefined` with safe problem descriptions.
  * @public
  */
 export function createSageOneClientFromEnv(env: NodeJS.ProcessEnv = process.env): EnvClientResult {
+  const resolution: CredentialResolution = new LocalSingleOperatorCredentialProvider(env).resolve();
+  if (!resolution.ok) {
+    return { client: undefined, problems: resolution.problems };
+  }
   const problems: string[] = [];
 
-  const companyIdRaw = env["SAGE_COMPANY_ID"];
-  let companyId: number | undefined;
-  if (companyIdRaw === undefined || companyIdRaw.trim() === "") {
-    problems.push("SAGE_COMPANY_ID is not set");
-  } else if (!/^\d+$/.test(companyIdRaw.trim()) || Number(companyIdRaw.trim()) <= 0) {
-    problems.push("SAGE_COMPANY_ID is not a positive integer");
-  } else {
-    companyId = Number(companyIdRaw.trim());
-  }
-
-  const apiKey = env["SAGE_API_KEY"];
-  const username = env["SAGE_USERNAME"];
-  const password = env["SAGE_PASSWORD"];
-  const hasApiKey = apiKey !== undefined && apiKey !== "";
-  const hasUserPass =
-    username !== undefined && username !== "" && password !== undefined && password !== "";
-  if (!hasApiKey && !hasUserPass) {
-    problems.push(
-      "SAGE_API_KEY or both SAGE_USERNAME and SAGE_PASSWORD must be set for authentication",
-    );
-  }
-
   const baseUrl = env["SAGE_BASE_URL"];
-  if (baseUrl !== undefined && baseUrl.trim() !== "" && problems.length === 0) {
+  if (baseUrl !== undefined && baseUrl.trim() !== "") {
     // Validate eagerly so an unusable URL is reported by name, not by a
     // thrown config error carrying the raw value.
     if (tryParseUrl(baseUrl.trim()) === undefined) {
@@ -71,15 +64,14 @@ export function createSageOneClientFromEnv(env: NodeJS.ProcessEnv = process.env)
     }
   }
 
-  if (problems.length > 0 || companyId === undefined) {
+  if (problems.length > 0) {
     return { client: undefined, problems };
   }
 
   try {
     const client = new SageOneClient({
-      companyId,
-      ...(hasApiKey ? { apiKey } : {}),
-      ...(hasUserPass ? { credentials: { username, password } } : {}),
+      companyId: resolution.companyId,
+      ...resolution.material.toClientAuth(),
       ...(baseUrl !== undefined && baseUrl.trim() !== "" ? { baseUrl: baseUrl.trim() } : {}),
     });
     return { client, problems: [] };

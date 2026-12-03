@@ -2,6 +2,13 @@ import { sanitizeErrorMessage } from "@bytemoney/sage-one-accounting-api";
 
 import { CapabilityInputError } from "./input-error.js";
 import { NotConfiguredError } from "./not-configured.js";
+import {
+  AuthorizationDeniedError,
+  ContextExpiredError,
+  InvocationTimeoutError,
+  OutputTooLargeError,
+  RateLimitedError,
+} from "./security.js";
 import type { McpErrorPayload, ToMcpErrorPayloadOptions } from "./types.js";
 
 /**
@@ -44,6 +51,57 @@ export function toMcpErrorPayload(
       code: "NOT_CONFIGURED",
       retryable: false,
       message: cause.message,
+      ...context,
+    };
+  }
+
+  if (cause instanceof ContextExpiredError) {
+    // Guard-raised; message authored here (no upstream data).
+    return {
+      code: "AUTHENTICATION_ERROR",
+      retryable: false,
+      message: sanitizeErrorMessage(cause.message),
+      ...context,
+    };
+  }
+
+  if (cause instanceof AuthorizationDeniedError) {
+    // Guard-raised; capability name + reason only (both non-secret).
+    return {
+      code: "AUTHORIZATION_ERROR",
+      retryable: false,
+      message: sanitizeErrorMessage(cause.message),
+      ...context,
+    };
+  }
+
+  if (cause instanceof RateLimitedError) {
+    // Server-side rate limiter; retryAfterSeconds is derived from the window.
+    return {
+      code: "RATE_LIMITED",
+      retryable: true,
+      message: sanitizeErrorMessage(cause.message),
+      retryAfterSeconds: cause.retryAfterSeconds,
+      ...context,
+    };
+  }
+
+  if (cause instanceof InvocationTimeoutError) {
+    // Server-side invocation bound (distinct from upstream SageTimeoutError).
+    return {
+      code: "TIMEOUT",
+      retryable: true,
+      message: sanitizeErrorMessage(cause.message),
+      ...context,
+    };
+  }
+
+  if (cause instanceof OutputTooLargeError) {
+    // Server-side output bound; the oversized payload is never echoed.
+    return {
+      code: "OUTPUT_TOO_LARGE",
+      retryable: false,
+      message: sanitizeErrorMessage(cause.message),
       ...context,
     };
   }

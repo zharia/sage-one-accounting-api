@@ -1,7 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 
-import type { CapabilityDeps } from "./handler.js";
-import { readResourceJson, requireClient } from "./handler.js";
+import type { CapabilityGuard } from "./handler.js";
 import {
   getCompanyProfile,
   readChartOfAccounts,
@@ -33,11 +32,15 @@ export const SAGE_MCP_RESOURCE_URIS = {
  * JSON-RPC errors carrying the sanitised message (documented in
  * `docs/mcp/capabilities.md`).
  *
+ * Every read runs through the {@link CapabilityGuard}: permission,
+ * company binding, rate limit, timeout and output bound are enforced
+ * server-side before the operation executes.
+ *
  * @param server - The MCP server to register on.
- * @param deps - Capability dependencies (the read-only client, if configured).
+ * @param guard - The per-server capability guard (authorization + limits).
  * @public
  */
-export function registerResources(server: McpServer, deps: CapabilityDeps): void {
+export function registerResources(server: McpServer, guard: CapabilityGuard): void {
   server.registerResource(
     "company-profile",
     SAGE_MCP_RESOURCE_URIS.companyCurrent,
@@ -47,8 +50,8 @@ export function registerResources(server: McpServer, deps: CapabilityDeps): void
       mimeType: "application/json",
     },
     (uri) =>
-      readResourceJson(uri.href, async () => {
-        return getCompanyProfile(requireClient(deps, SAGE_MCP_RESOURCE_URIS.companyCurrent));
+      guard.readResource(uri.href, async () => {
+        return getCompanyProfile(guard.requireClient(SAGE_MCP_RESOURCE_URIS.companyCurrent));
       }),
   );
 
@@ -61,8 +64,8 @@ export function registerResources(server: McpServer, deps: CapabilityDeps): void
       mimeType: "application/json",
     },
     (uri) =>
-      readResourceJson(uri.href, async () => {
-        return readTaxConfiguration(requireClient(deps, SAGE_MCP_RESOURCE_URIS.taxConfiguration));
+      guard.readResource(uri.href, async () => {
+        return readTaxConfiguration(guard.requireClient(SAGE_MCP_RESOURCE_URIS.taxConfiguration));
       }),
   );
 
@@ -75,8 +78,8 @@ export function registerResources(server: McpServer, deps: CapabilityDeps): void
       mimeType: "application/json",
     },
     (uri) =>
-      readResourceJson(uri.href, async () => {
-        return readChartOfAccounts(requireClient(deps, SAGE_MCP_RESOURCE_URIS.chartOfAccounts));
+      guard.readResource(uri.href, async () => {
+        return readChartOfAccounts(guard.requireClient(SAGE_MCP_RESOURCE_URIS.chartOfAccounts));
       }),
   );
 
@@ -89,8 +92,8 @@ export function registerResources(server: McpServer, deps: CapabilityDeps): void
       mimeType: "application/json",
     },
     (uri) =>
-      readResourceJson(uri.href, async () => {
-        return readCurrencies(requireClient(deps, SAGE_MCP_RESOURCE_URIS.currencies));
+      guard.readResource(uri.href, async () => {
+        return readCurrencies(guard.requireClient(SAGE_MCP_RESOURCE_URIS.currencies));
       }),
   );
 
@@ -104,8 +107,8 @@ export function registerResources(server: McpServer, deps: CapabilityDeps): void
       mimeType: "application/json",
     },
     (uri) =>
-      readResourceJson(uri.href, async () => {
-        return readFinancialYears(requireClient(deps, SAGE_MCP_RESOURCE_URIS.financialYears));
+      guard.readResource(uri.href, async () => {
+        return readFinancialYears(guard.requireClient(SAGE_MCP_RESOURCE_URIS.financialYears));
       }),
   );
 }

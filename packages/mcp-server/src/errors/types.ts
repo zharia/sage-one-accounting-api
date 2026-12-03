@@ -16,6 +16,7 @@ export const MCP_ERROR_CODES = [
   "TIMEOUT",
   "CANCELLED",
   "NOT_CONFIGURED",
+  "OUTPUT_TOO_LARGE",
   "INTERNAL_ERROR",
 ] as const;
 
