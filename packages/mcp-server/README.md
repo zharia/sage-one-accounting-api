@@ -4,12 +4,17 @@ MCP (Model Context Protocol) server exposing a curated set of Sage One
 Accounting capabilities to MCP-compatible clients, built on the
 [`@bytemoney/sage-one-accounting-api`](../../README.md) SDK.
 
-> **Status:** pre-release / **private** — foundation only (M009-S01).
-> This package currently starts an MCP server over **stdio with an
-> approved-empty capability set**: initialization and clean shutdown work
-> and are protocol-tested, but **no tools, resources or prompts are
-> registered yet**. Nothing here is published to npm, and no capability
-> has been verified against the live Sage API. See
+> **Status:** pre-release / **private** — M009-S01 + M009-S02.
+> This package starts an MCP server over **stdio** with a curated
+> **read-only** capability set: 10 tools and 5 resources (see
+> [`docs/mcp/capabilities.md`](../../docs/mcp/capabilities.md)),
+> registered through a narrow `SageReadOnlyClient` slice of the
+> [`@bytemoney/sage-one-accounting-api`](../../README.md) SDK.
+> Initialization, capability discovery, invocation, error envelopes and
+> clean shutdown are protocol-tested. Nothing here is published to npm,
+> and **no capability has been verified against the live Sage API**
+> (evidence: `fixture-verified`). Prompts, mutations, security context
+> and the remote transport are not implemented yet. See
 > [ADR-019](../../docs/architecture/adr/ADR-019-mcp-package-boundary.md)
 > for the package boundary and SDK pinning decisions.
 
@@ -23,9 +28,9 @@ Accounting capabilities to MCP-compatible clients, built on the
 | Command | Effect |
 |---|---|
 | `pnpm install` | Install workspace dependencies (root + `packages/*`) |
-| `pnpm test:mcp` | Build and run the MCP protocol test suite |
+| `pnpm test:mcp` | Build and run the MCP test suite (protocol + integration + unit) |
 | `pnpm verify:mcp` | Typecheck + build + tests for this package |
-| `pnpm --filter @bytemoney/sage-one-accounting-mcp run build` | Emit `dist/` |
+| `pnpm --filter @bytemoney/sage-one-accounting-mcp run build` | Build the root SDK, then emit `dist/` |
 | `pnpm verify` | Full repository verification (root SDK + this package) |
 
 Inside `packages/mcp-server/`: `pnpm typecheck`, `pnpm build`,
@@ -35,23 +40,33 @@ Inside `packages/mcp-server/`: `pnpm typecheck`, `pnpm build`,
 
 ```bash
 pnpm --filter @bytemoney/sage-one-accounting-mcp run build
-node packages/mcp-server/dist/cli.js
+SAGE_COMPANY_ID=... SAGE_API_KEY=... node packages/mcp-server/dist/cli.js
 ```
 
 The process speaks JSON-RPC on stdout and logs diagnostics on stderr.
 It exits with code 0 when stdin reaches EOF (client disconnect) or on
-SIGINT/SIGTERM. No Sage credentials are read or required in this
-foundation release — the server performs no network I/O.
+SIGINT/SIGTERM (the Sage client is shut down first).
+
+Configuration is read once from the environment at startup —
+`SAGE_COMPANY_ID` plus either `SAGE_API_KEY` or
+`SAGE_USERNAME`/`SAGE_PASSWORD`, optionally `SAGE_BASE_URL` (variable
+**names** only in messages, never values). Without them the server
+still starts and every capability answers with the stable
+`NOT_CONFIGURED` error; no network I/O is attempted.
 
 Example MCP client wiring (not exercised or live-verified in this
-sprint):
+sprint; credentials belong in `env`, not in committed files):
 
 ```json
 {
   "mcpServers": {
     "sage-one-accounting": {
       "command": "node",
-      "args": ["/absolute/path/to/repo/packages/mcp-server/dist/cli.js"]
+      "args": ["/absolute/path/to/repo/packages/mcp-server/dist/cli.js"],
+      "env": {
+        "SAGE_COMPANY_ID": "your-company-id",
+        "SAGE_API_KEY": "your-api-key"
+      }
     }
   }
 }
@@ -63,25 +78,37 @@ sprint):
 src/
 ├── index.ts                    # Public package exports
 ├── cli.ts                      # Executable entry (bin: sage-one-accounting-mcp)
+├── capabilities/               # Read-only capability layer (S02)
+│   ├── client.ts               # Narrow SageReadOnlyClient interface + compile-time assertion
+│   ├── query.ts                # Bounded OData query builder ($top/$skip/Active eq)
+│   ├── operations.ts           # One SDK read → Zod projection, per capability
+│   ├── handler.ts              # runTool / readResourceJson error envelopes
+│   ├── tools.ts                # 10 tool registrations + name/annotation constants
+│   └── resources.ts            # 5 resource registrations + URI constants
+├── schemas/                    # Strict inputs + allowlist output projections (Zod)
+├── errors/                     # Stable error codes, mapping, sanitisation
 └── server/
     ├── create-server.ts        # Server factory (single construction path)
-    ├── register-capabilities.ts# Sole capability-registration point (empty in S01)
+    ├── register-capabilities.ts# Sole capability-registration point
+    ├── client-from-env.ts      # SAGE_* env → read-only client (names only)
     └── run-stdio.ts            # stdio startup + signal handling
 tests/
-└── protocol/                   # Offline protocol tests (spawn dist/cli.js)
+├── protocol/                   # Spawned dist/cli.js over a pipe (offline)
+├── integration/                # Operations/handlers + read-only reachability
+├── unit/                       # Error mapping, schemas, type contract
+└── helpers/                    # Fake SDK client, in-memory MCP session
 ```
 
-Capability directories (`capabilities/`, `security/`, `transports/`, …)
-arrive with M009-S02..S05 per the
-[milestone spec](../../milestones/milestones/M009-sage-accounting-mcp.md) §5.
+Further documentation: [`docs/mcp/`](../../docs/mcp/README.md) —
+start with [`capabilities.md`](../../docs/mcp/capabilities.md) (the
+tool/resource matrix with SDK routes, evidence and exclusions).
 
 ## Dependency policy
 
 - The official MCP server SDK (`@modelcontextprotocol/server`, exact
-  pinned version — see `package.json`) is a dependency of **this package
-  only**, never of the root SDK.
-- The Sage SDK will be added here as a workspace dependency when
-  capability work starts (M009-S02); until then the package has no Sage
-  code paths.
-
-Further documentation: [`docs/mcp/`](../../docs/mcp/README.md).
+  pinned version — see `package.json`) and `zod` (exact pinned) are
+  dependencies of **this package** only, never of the root SDK.
+- The Sage SDK is a `workspace:*` dependency of this package; all Sage
+  HTTP execution stays inside the SDK. This package never constructs
+  its own HTTP client, never logs credentials and never retries
+  financial mutations (there are none in S02).
