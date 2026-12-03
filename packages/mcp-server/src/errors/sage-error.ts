@@ -12,6 +12,26 @@ import {
 import type { McpErrorPayload, ToMcpErrorPayloadOptions } from "./types.js";
 
 /**
+ * Bare `key=value` secret pairs the SDK's `sanitizeErrorMessage` does not
+ * cover (its patterns only redact query-string forms such as
+ * `?apikey=…`/`&token=…` plus `Basic`/`Bearer` headers). MCP-layer
+ * hardening: redact these too before any message reaches a caller.
+ */
+const BARE_SECRET_PAIR_PATTERN =
+  /\b(password|passwd|secret|apikey|api[_-]key|token|access[_-]token|client[_-]secret)=([^&\s"'<>]+)/gi;
+
+/**
+ * Sanitises a message for surfacing: the SDK's credential/header/URL
+ * redaction plus bare secret-pair redaction (M009-S03).
+ *
+ * @param message - Raw message (may embed upstream request details).
+ * @returns The redacted message.
+ */
+function sanitizeSurfaceMessage(message: string): string {
+  return sanitizeErrorMessage(message).replace(BARE_SECRET_PAIR_PATTERN, "$1=[REDACTED]");
+}
+
+/**
  * Maps an unknown caught value to a stable {@link McpErrorPayload}.
  *
  * Contract:
@@ -22,9 +42,10 @@ import type { McpErrorPayload, ToMcpErrorPayloadOptions } from "./types.js";
  *   authored by this package (environment variable names only).
  * - Response-projection failures (Zod parsing of an upstream payload)
  *   map to `UPSTREAM_ERROR` with a generic message.
- * - Every message passes through the SDK's {@link sanitizeErrorMessage} so
- *   upstream status/method/path context is kept while credentials, tokens,
- *   Authorization headers and URLs with credentials are removed.
+ * - Every message passes through the SDK's {@link sanitizeErrorMessage}
+ *   plus this package's bare `key=value` secret-pair redaction, so
+ *   upstream status/method/path context is kept while credentials,
+ *   tokens, Authorization headers and URLs with credentials are removed.
  * - Stack traces are never included.
  * - Unknown throwables become `INTERNAL_ERROR` with a generic message; the
  *   original message is not forwarded (it may embed request details).
@@ -60,7 +81,7 @@ export function toMcpErrorPayload(
     return {
       code: "AUTHENTICATION_ERROR",
       retryable: false,
-      message: sanitizeErrorMessage(cause.message),
+      message: sanitizeSurfaceMessage(cause.message),
       ...context,
     };
   }
@@ -70,7 +91,7 @@ export function toMcpErrorPayload(
     return {
       code: "AUTHORIZATION_ERROR",
       retryable: false,
-      message: sanitizeErrorMessage(cause.message),
+      message: sanitizeSurfaceMessage(cause.message),
       ...context,
     };
   }
@@ -80,7 +101,7 @@ export function toMcpErrorPayload(
     return {
       code: "RATE_LIMITED",
       retryable: true,
-      message: sanitizeErrorMessage(cause.message),
+      message: sanitizeSurfaceMessage(cause.message),
       retryAfterSeconds: cause.retryAfterSeconds,
       ...context,
     };
@@ -91,7 +112,7 @@ export function toMcpErrorPayload(
     return {
       code: "TIMEOUT",
       retryable: true,
-      message: sanitizeErrorMessage(cause.message),
+      message: sanitizeSurfaceMessage(cause.message),
       ...context,
     };
   }
@@ -101,7 +122,7 @@ export function toMcpErrorPayload(
     return {
       code: "OUTPUT_TOO_LARGE",
       retryable: false,
-      message: sanitizeErrorMessage(cause.message),
+      message: sanitizeSurfaceMessage(cause.message),
       ...context,
     };
   }
@@ -112,7 +133,7 @@ export function toMcpErrorPayload(
     return {
       code: "VALIDATION_ERROR",
       retryable: false,
-      message: sanitizeErrorMessage(cause.message),
+      message: sanitizeSurfaceMessage(cause.message),
       ...context,
     };
   }
@@ -130,7 +151,7 @@ export function toMcpErrorPayload(
 
   if (isSageError(cause)) {
     const base = {
-      message: sanitizeErrorMessage(cause.message),
+      message: sanitizeSurfaceMessage(cause.message),
       ...context,
       ...readStatus(cause),
     };
