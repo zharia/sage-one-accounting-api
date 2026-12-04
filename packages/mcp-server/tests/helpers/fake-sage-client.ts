@@ -26,6 +26,7 @@ import type {
 } from "@bytemoney/sage-one-accounting-api";
 
 import type { SageReadOnlyClient } from "../../src/capabilities/client.js";
+import type { SageMutationClient } from "../../src/mutations/client.js";
 
 /** One recorded SDK call: dotted `service.method` key plus its arguments. */
 export interface RecordedCall {
@@ -36,9 +37,13 @@ export interface RecordedCall {
 /** Test handle on the fake: the client plus call recording and fault injection. */
 export interface FakeSageClient {
   readonly client: SageReadOnlyClient;
+  /** Mutation slice (`customers.save`) sharing the same call recording. */
+  readonly mutations: SageMutationClient;
   readonly calls: readonly RecordedCall[];
   /** Make subsequent calls to `key` reject with `error`. */
   fail(key: string, error: Error): void;
+  /** Remove an injected fault from `key` (lets verification reads recover). */
+  clearFault(key: string): void;
   /** Override the canned response for `key`. */
   respondWith(key: string, value: unknown): void;
   /** Recorded call arguments for `key` (last call wins); undefined when never called. */
@@ -153,6 +158,7 @@ function defaults(): Record<string, unknown> {
     "accounts.get": DEFAULT_ACCOUNT,
     "customers.list": sagePage([DEFAULT_CUSTOMER]),
     "customers.get": DEFAULT_CUSTOMER,
+    "customers.save": DEFAULT_CUSTOMER,
     "suppliers.list": sagePage([DEFAULT_SUPPLIER]),
     "suppliers.get": DEFAULT_SUPPLIER,
     "invoices.list": sagePage([DEFAULT_INVOICE_HEADER]),
@@ -241,11 +247,24 @@ export function createFakeSageClient(
     },
   };
 
+  const mutations: SageMutationClient = {
+    customers: {
+      save: async (
+        input: Parameters<SageMutationClient["customers"]["save"]>[0],
+        options?: Parameters<SageMutationClient["customers"]["save"]>[1],
+      ) => invoke<Customer>("customers.save", [input, options]),
+    },
+  };
+
   return {
     client,
+    mutations,
     calls,
     fail: (key, error) => {
       faults.set(key, error);
+    },
+    clearFault: (key) => {
+      faults.delete(key);
     },
     respondWith: (key, value) => {
       overrides.set(key, value);
