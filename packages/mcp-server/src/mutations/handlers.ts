@@ -682,6 +682,9 @@ export async function getOperation(
     };
   } else if (record.state === "outcome_unknown") {
     recovery = await recoverUnknownOperation(runtime, record, correlationId);
+    // Recovery may have resolved the record in the store; report its
+    // current state, not the pre-recovery snapshot.
+    record = runtime.store.get(operationId) ?? record;
   }
 
   return OperationGetOutputSchema.parse({

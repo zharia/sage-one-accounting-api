@@ -117,6 +117,7 @@ export const CustomerUpdateInputSchema = CustomerSaveRequestSchema.pick({
       .positive()
       .describe("Id of the existing customer to update (required; this tool never creates)."),
   })
+  .strict()
   .describe("Customer update payload (Sage wire field names; strict — unknown fields rejected).");
 
 /** Input type for {@link CustomerUpdateInputSchema}. @public */
