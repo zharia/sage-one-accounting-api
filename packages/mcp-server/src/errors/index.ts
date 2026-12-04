@@ -17,4 +17,12 @@ export {
   RateLimitedError,
   type AuthorizationDenialReason,
 } from "./security.js";
+export {
+  OperationConflictError,
+  OperationExpiredError,
+  OperationIntegrityError,
+  OperationNotFoundError,
+  OutcomeUnknownError,
+  type OperationConflictReason,
+} from "./mutation.js";
 export { toMcpErrorPayload } from "./sage-error.js";

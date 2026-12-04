@@ -25,8 +25,39 @@ export { CompanyProfileSchema, CompanyGetInputSchema } from "./company.js";
 export type { CompanyProfile } from "./company.js";
 export { AccountSchema, AccountsListInputSchema } from "./accounts.js";
 export type { Account, AccountsListInput } from "./accounts.js";
-export { CustomerSchema, CustomersListInputSchema } from "./customers.js";
-export type { Customer, CustomersListInput } from "./customers.js";
+export {
+  CustomerSchema,
+  CustomersListInputSchema,
+  CustomerStateSchema,
+  CustomerUpdateInputSchema,
+} from "./customers.js";
+export type {
+  Customer,
+  CustomersListInput,
+  CustomerState,
+  CustomerUpdateInput,
+} from "./customers.js";
+export {
+  CommitUpdateOutputSchema,
+  OperationBindingSchema,
+  OperationGetOutputSchema,
+  OperationIdInputSchema,
+  OperationPreviewSchema,
+  OperationRefSchema,
+  PrepareUpdateOutputSchema,
+  RecoveryActionSchema,
+  VerificationResultSchema,
+  VerificationStateSchema,
+} from "./mutations.js";
+export type {
+  CommitUpdateOutput,
+  OperationGetOutput,
+  OperationIdInput,
+  OperationPreview,
+  OperationRef,
+  PrepareUpdateOutput,
+  VerificationResult,
+} from "./mutations.js";
 export { SupplierSchema, SuppliersListInputSchema } from "./suppliers.js";
 export type { Supplier, SuppliersListInput } from "./suppliers.js";
 export {

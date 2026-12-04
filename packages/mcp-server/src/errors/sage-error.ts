@@ -3,6 +3,13 @@ import { sanitizeErrorMessage } from "@bytemoney/sage-one-accounting-api";
 import { CapabilityInputError } from "./input-error.js";
 import { NotConfiguredError } from "./not-configured.js";
 import {
+  OperationConflictError,
+  OperationExpiredError,
+  OperationIntegrityError,
+  OperationNotFoundError,
+  OutcomeUnknownError,
+} from "./mutation.js";
+import {
   AuthorizationDeniedError,
   ContextExpiredError,
   InvocationTimeoutError,
@@ -121,6 +128,57 @@ export function toMcpErrorPayload(
     // Server-side output bound; the oversized payload is never echoed.
     return {
       code: "OUTPUT_TOO_LARGE",
+      retryable: false,
+      message: sanitizeSurfaceMessage(cause.message),
+      ...context,
+    };
+  }
+
+  if (cause instanceof OperationNotFoundError) {
+    // Operation id only (server UUID, non-secret); message authored here.
+    return {
+      code: "OPERATION_NOT_FOUND",
+      retryable: false,
+      message: sanitizeSurfaceMessage(cause.message),
+      ...context,
+    };
+  }
+
+  if (cause instanceof OperationExpiredError) {
+    // State-machine denial; message authored here (no upstream data).
+    return {
+      code: "OPERATION_EXPIRED",
+      retryable: false,
+      message: sanitizeSurfaceMessage(cause.message),
+      ...context,
+    };
+  }
+
+  if (cause instanceof OperationConflictError) {
+    // State/concurrency conflict; reason label + message authored here.
+    return {
+      code: "OPERATION_CONFLICT",
+      retryable: false,
+      message: sanitizeSurfaceMessage(cause.message),
+      ...context,
+    };
+  }
+
+  if (cause instanceof OperationIntegrityError) {
+    // Hash mismatch on the stored payload; never echoes the payload.
+    return {
+      code: "OPERATION_INTEGRITY_ERROR",
+      retryable: false,
+      message: sanitizeSurfaceMessage(cause.message),
+      ...context,
+    };
+  }
+
+  if (cause instanceof OutcomeUnknownError) {
+    // Ambiguous upstream outcome: retryable stays false on purpose —
+    // the operator must reconcile (operations.get / Sage), never replay.
+    return {
+      code: "OUTCOME_UNKNOWN",
       retryable: false,
       message: sanitizeSurfaceMessage(cause.message),
       ...context,
