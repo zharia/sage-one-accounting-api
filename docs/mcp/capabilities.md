@@ -1,6 +1,8 @@
-# MCP capability matrix — read-only tools and resources (M009-S02)
+# MCP capability matrix — tools and resources (M009-S02/S04)
 
-> **Status:** implemented in `@bytemoney/sage-one-accounting-mcp` (M009-S02, WP009.2).
+> **Status:** implemented in `@bytemoney/sage-one-accounting-mcp` (M009-S02
+> read-only catalogue; M009-S04 controlled mutations — see
+> [`mutations.md`](mutations.md)).
 > **Evidence level of every entry below: `fixture-verified`.** 622/622 catalogue
 > endpoints have captured contract fixtures (synthetic Sage help-page samples,
 > `sourceUrl` recorded per fixture). **`live-verified` = 0** — live verification
@@ -13,17 +15,20 @@ is listed with its SDK method, wire route, schemas, pagination bounds,
 evidence and known limitations. Candidates that were evaluated and **excluded**
 are listed with reasons.
 
-Scope boundary: **read-only only.** Mutations belong to M009-S04 and the
-remote (Streamable HTTP) transport to M009-S05; identity/authorization
-context wrapping every call is implemented (M009-S03,
-[`security.md`](security.md)).
+Scope boundary: the ten read tools and five resources below are **read-only**;
+the three controlled-mutation tools (`customers.prepare_update`,
+`customers.commit_update`, `operations.get`) are documented in
+[`mutations.md`](mutations.md) (prepare → validate → authorize → commit →
+verify, never a blind retry). Identity/authorization context wrapping every
+call is implemented (M009-S03, [`security.md`](security.md)); the remote
+(Streamable HTTP) transport is M009-S05.
 
 ## Conventions (apply to every capability)
 
 | Concern | Rule |
 |---|---|
 | Tool naming | `<resource>.<verb>` lowercase (`accounts.list`, `reports.profit_and_loss`) |
-| Annotations | every tool: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: true` (reads an external accounting API) |
+| Annotations | read tools and `operations.get`: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: true`. The two mutation tools carry distinct annotations (`mutations.md`: prepare non-readOnly/non-destructive/non-idempotent; commit destructive/non-idempotent) |
 | Inputs | Zod **strict** objects — unknown fields fail MCP input validation before any upstream request; no raw OData, no arbitrary route/URL/HTTP input ever |
 | Pagination input | `top` integer 1–100 (default 100), `skip` integer ≥ 0 (default 0). Max 100 because Sage hard-caps list results at 100 ("A maximum of 100 results will be returned for list methods, regardless of the parameter sent through", `docs/api/known-limitations.md`); default 100 matches the SDK's own `DEFAULT_PAGE_SIZE` (`src/types/index.ts`) |
 | Filter input | only `active?: boolean` on accounts/customers/suppliers, expressed as the exact-match OData term `Active eq true|false`. Sage does not support `$filter`/`$orderby` on string values, so no other filter is offered |
@@ -48,6 +53,11 @@ context wrapping every call is implemented (M009-S03,
 | `NOT_CONFIGURED` | the server was started without Sage credentials (no client), or no trusted security context was resolved | no |
 | `OUTPUT_TOO_LARGE` | the serialised result exceeded `maxOutputBytes` (default 1 000 000) | no |
 | `INTERNAL_ERROR` | configuration or unknown failures (generic message only; never a stack or raw payload) | no |
+| `OPERATION_NOT_FOUND` | operation id unknown to this process (never prepared here, evicted, or lost to a restart) — M009-S04 | no |
+| `OPERATION_EXPIRED` | approval window elapsed before the commit claimed the record (nothing was sent) — M009-S04 | no |
+| `OPERATION_CONFLICT` | state conflict: replay of a terminal record, concurrent commit, invalid transition, store full — M009-S04 | no |
+| `OPERATION_INTEGRITY_ERROR` | stored operation payload failed hash verification (nothing was sent) — M009-S04 | no |
+| `OUTCOME_UNKNOWN` | upstream response lost or ambiguous; reconcile via `operations.get`, never by re-committing — M009-S04 | no |
 
 Tool results additionally carry guard-side denials raised **before** any
 upstream call: `AUTHENTICATION_ERROR` (expired security context),
@@ -66,7 +76,7 @@ results): a failed `resources/read` surfaces as a JSON-RPC error whose message
 is the same sanitised text. Stable codes therefore apply to tool results;
 this is an MCP protocol limitation, not an omission.
 
-## Tools (10 registered)
+## Tools (13 registered — 10 read-only below, 3 mutations in [`mutations.md`](mutations.md))
 
 ### `company.get_current`
 
@@ -208,8 +218,8 @@ period-level resource is invented.
 
 ## Verification coverage
 
-- Protocol: initialize advertises `tools` and `resources` (both `listChanged: true`); `tools/list` returns exactly the 10 names above; `resources/list` returns exactly the 5 URIs above; `prompts/list` remains `-32601` (no prompts capability).
+- Protocol: initialize advertises `tools` and `resources` (both `listChanged: true`); `tools/list` returns exactly the 13 names (10 read + 3 mutation, `mutations.md`); `resources/list` returns exactly the 5 URIs above; `prompts/list` remains `-32601` (no prompts capability).
 - Invalid input (out-of-range `top`, non-boolean `active`, unknown fields such as a raw `filter`) fails MCP input validation with `isError: true` and **no** upstream call.
 - Not-configured (no `SAGE_*` environment) returns the stable `NOT_CONFIGURED` error envelope.
-- In-memory protocol tests exercise every tool and resource against a fake SDK client; integration tests cover success, empty pages, pagination math, projection stripping and representative failure mapping; unit tests cover the error-code mapping and read-only reachability (no `save`/`delete`/`create`/`update`/`submit` method is reachable through the registry).
+- In-memory protocol tests exercise every tool and resource against a fake SDK client; integration tests cover success, empty pages, pagination math, projection stripping and representative failure mapping; unit tests cover the error-code mapping and read-only reachability. The only mutating SDK method reachable through the registry is `customers.save`, and only via `customers.commit_update` inside the guarded prepare → commit lifecycle (`mutations.md`); `delete`, `create`, document submission and every other mutating method remain unreachable.
 - Evidence for all operations remains `fixture-verified`; live verification is pending WP008.4.
