@@ -27,7 +27,7 @@ export class ContextExpiredError extends Error {
 
 /** Why {@link AuthorizationDeniedError} denied execution. @public */
 export type AuthorizationDenialReason =
-  "unknown_capability" | "scope_not_granted" | "company_binding";
+  "unknown_capability" | "scope_not_granted" | "company_binding" | "operation_binding";
 
 /**
  * Raised when the trusted context does not permit the capability or the

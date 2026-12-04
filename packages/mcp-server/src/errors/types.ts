@@ -1,10 +1,15 @@
 /**
- * Stable error codes exposed by read-only MCP tools and resources.
+ * Stable error codes exposed by MCP tools and resources.
  *
  * Codes are part of the MCP server's contract: they stay stable across SDK
  * versions so clients can branch on `structuredContent.error.code` without
  * parsing messages. Messages are human-readable and are sanitised before
  * leaving the server (see {@link sanitizeErrorMessage}).
+ *
+ * The `OPERATION_*` and `OUTCOME_UNKNOWN` codes belong to the M009-S04
+ * controlled-mutation workflow (`docs/mcp/mutations.md`); all of them are
+ * `retryable: false` — a financial mutation is never retried
+ * automatically.
  */
 export const MCP_ERROR_CODES = [
   "VALIDATION_ERROR",
@@ -18,6 +23,11 @@ export const MCP_ERROR_CODES = [
   "NOT_CONFIGURED",
   "OUTPUT_TOO_LARGE",
   "INTERNAL_ERROR",
+  "OPERATION_NOT_FOUND",
+  "OPERATION_EXPIRED",
+  "OPERATION_CONFLICT",
+  "OPERATION_INTEGRITY_ERROR",
+  "OUTCOME_UNKNOWN",
 ] as const;
 
 /** Stable error code for a read-only tool/resource failure. */
