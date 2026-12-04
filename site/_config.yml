@@ -1,0 +1,16 @@
+title: Sage One Accounting SDK
+description: A strongly typed TypeScript SDK for the Sage One Accounting API in South Africa.
+lang: en
+url: https://zharia.github.io
+baseurl: /sage-one-accounting-api
+
+markdown: kramdown
+permalink: pretty
+timezone: Africa/Johannesburg
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - README.md

@@ -2,7 +2,8 @@ name: GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
       - "site/**"
       - ".github/workflows/pages.yml"
@@ -13,48 +14,47 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  validate:
-    name: Validate website
+  build:
+    name: Build Jekyll site
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
-      - uses: actions/checkout@v7
-      - name: Check required site files
-        run: |
-          test -s site/index.html
-          test -s site/assets/site.css
-          test -s site/assets/site.js
-          test -s site/assets/sage-one-logo-dark.png
-          test -s site/favicon.svg
-          grep -q 'assets/site.css' site/index.html
-          grep -q 'assets/site.js' site/index.html
-          grep -q 'id="main"' site/index.html
-          grep -q 'Sage One Accounting API' site/index.html || grep -q 'Sage One Accounting' site/index.html
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./site
+          destination: ./_site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./_site
 
   deploy:
     name: Deploy to GitHub Pages
-    needs: validate
+    needs: build
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     permissions:
-      contents: read
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@v7
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload website
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: site
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
