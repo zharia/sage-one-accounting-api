@@ -1,17 +1,18 @@
 <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="Byte Money Sage One SDK home">
-        <img src="{{ '/assets/sage-one-logo-dark.png' | relative_url }}" alt="Sage One Accounting SDK by Byte Money">
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
-        <span></span><span></span>
-      </button>
-      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-        <a href="#capabilities">Capabilities</a>
-        <a href="#coverage">API coverage</a>
-        <a href="#quickstart">Quick start</a>
-        <a href="#engineering">Engineering</a>
-        <a class="nav-cta" href="https://github.com/zharia/sage-one-accounting-api">View on GitHub <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
+  <div class="container nav-wrap">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Byte Money Sage One SDK home">
+      <img src="{{ '/assets/sage-one-logo-dark.png' | relative_url }}" alt="Sage One Accounting SDK by Byte Money">
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+      <a href="{{ '/#capabilities' | relative_url }}">Capabilities</a>
+      <a href="{{ '/api/' | relative_url }}">API coverage</a>
+      <a href="{{ '/integration/' | relative_url }}">Integration</a>
+      <a href="{{ '/architecture/' | relative_url }}">Architecture</a>
+      <a href="{{ '/development/' | relative_url }}">Development</a>
+      <a class="nav-cta" href="https://github.com/zharia/sage-one-accounting-api">View on GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>

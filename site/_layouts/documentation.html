@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<main id="main" class="docs-main">
+  <div class="docs-hero">
+    <div class="container docs-hero-inner">
+      <div class="docs-eyebrow">BYTE MONEY / ENGINEERING NOTES</div>
+      <h1>{{ page.title | escape }}</h1>
+      <p>{{ page.description | escape }}</p>
+      <div class="docs-hero-meta"><span>SDK 0.2.0-next.0</span><span>API 2.0.0 · SOUTH AFRICA</span><span>PRE-1.0 BETA</span></div>
+    </div>
+  </div>
+  <div class="container docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <a class="docs-home-link" href="{{ '/' | relative_url }}">← Project home</a>
+      {% for group in site.data.docs_navigation %}
+        <div class="docs-nav-group">
+          <div class="docs-nav-heading">{{ group.title }}</div>
+          {% for item in group.items %}
+            <a class="docs-nav-link{% if page.url == item.url %} active{% endif %}" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <a class="docs-source-link" href="https://github.com/zharia/sage-one-accounting-api/tree/main/docs">Full repository documentation ↗</a>
+    </aside>
+    <article class="docs-article">
+      <div class="docs-article-top"><span>{{ page.section | default: "PROJECT DOCUMENTATION" | upcase }}</span><a href="{{ page.source | default: 'https://github.com/zharia/sage-one-accounting-api' }}">Source ↗</a></div>
+      <div class="docs-prose">{{ content }}</div>
+      <div class="docs-article-footer">
+        <span>BYTE MONEY · SAGE ONE ACCOUNTING SDK</span>
+        <a href="https://github.com/zharia/sage-one-accounting-api/issues">Discuss or report an issue ↗</a>
+      </div>
+    </article>
+  </div>
+</main>
