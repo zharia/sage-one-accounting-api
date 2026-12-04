@@ -1,6 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 
 import type { CapabilityGuard } from "./handler.js";
+import { SAGE_MCP_MUTATION_TOOL_NAMES } from "./mutation-tools.js";
 import {
   getAccount,
   getCompanyProfile,
@@ -44,9 +45,13 @@ const READ_ONLY_ANNOTATIONS = {
 } as const;
 
 /**
- * The exact tool names registered by {@link registerTools}. Single source
- * of truth for registrations, protocol tests and documentation
- * (`docs/mcp/capabilities.md`).
+ * The exact tool names registered by the MCP server: the curated
+ * read-only catalogue plus the M009-S04 controlled-mutation tools.
+ * Single source of truth for registrations, protocol tests and
+ * documentation (`docs/mcp/capabilities.md`, `docs/mcp/mutations.md`).
+ *
+ * The read-only half is registered by {@link registerTools}, the
+ * mutation half by `registerMutationTools`.
  *
  * @public
  */
@@ -61,6 +66,7 @@ export const SAGE_MCP_TOOL_NAMES = [
   "invoices.list",
   "invoices.get",
   "reports.profit_and_loss",
+  ...SAGE_MCP_MUTATION_TOOL_NAMES,
 ] as const;
 
 /** `{ items, pagination }` output schemas for the list tools. */

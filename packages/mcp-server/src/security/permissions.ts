@@ -1,14 +1,16 @@
 /**
- * Capability permission registry (M009-S03, task 4).
+ * Capability permission registry (M009-S03, task 4; extended M009-S04).
  *
  * Single source of truth for **which scope each capability requires**.
  * The capability guard consults this registry before any operation runs;
  * an unregistered capability is denied (fail closed).
  *
- * Read and write scopes are separated here even though no write
- * capability has a handler yet: the four M009-S04 mutation names are
- * pre-registered with `scope: "write"` so a read-scoped context can never
- * execute them by accident once they exist.
+ * Read and write scopes are separated: the controlled-mutation tools
+ * (`customers.prepare_update`, `customers.commit_update`) require the
+ * `write` scope, `operations.get` is a read (it only ever issues
+ * read-only requests). The S03 pre-registered names that had no
+ * documented Sage behaviour were removed in S04 — see
+ * `docs/mcp/mutations.md`, "Selection and exclusions".
  */
 
 import type { PermissionScope, SecurityContext } from "./types.js";
@@ -27,29 +29,20 @@ export interface CapabilityPermission {
   readonly note?: string | undefined;
 }
 
-/** Reserved M009-S04 mutation tools — registered, no handler exists yet. */
-const RESERVED_WRITE_CAPABILITIES = [
-  "customers.prepare_create",
-  "customers.commit_create",
-  "invoices.prepare_draft",
-  "invoices.commit_draft",
-] as const;
+/** M009-S04 controlled-mutation tools — executable, write scope. */
+const WRITE_CAPABILITIES = ["customers.prepare_update", "customers.commit_update"] as const;
 
 function read(capability: string, note?: string): CapabilityPermission {
   return note === undefined ? { capability, scope: "read" } : { capability, scope: "read", note };
 }
 
-function writeReserved(capability: string): CapabilityPermission {
-  return {
-    capability,
-    scope: "write",
-    note: "reserved for M009-S04; no handler is registered until mutation acceptance",
-  };
+function write(capability: string, note?: string): CapabilityPermission {
+  return note === undefined ? { capability, scope: "write" } : { capability, scope: "write", note };
 }
 
 /**
  * The complete permission registry: every registered tool and resource
- * (read scope) plus the reserved mutation names (write scope).
+ * (read scope) plus the controlled-mutation tools (write scope).
  *
  * Keys are the exact tool names from `SAGE_MCP_TOOL_NAMES` and resource
  * URIs from `SAGE_MCP_RESOURCE_URIS`; `tests/security/authorization-matrix.test.ts`
@@ -76,8 +69,18 @@ export const CAPABILITY_PERMISSIONS: Readonly<Record<string, CapabilityPermissio
     "sage-one://accounting/chart-of-accounts": read("sage-one://accounting/chart-of-accounts"),
     "sage-one://accounting/currencies": read("sage-one://accounting/currencies"),
     "sage-one://accounting/financial-years": read("sage-one://accounting/financial-years"),
-    // Reserved write capabilities (M009-S04; checked but unreachable today).
-    ...Object.fromEntries(RESERVED_WRITE_CAPABILITIES.map((name) => [name, writeReserved(name)])),
+    // Controlled mutations (M009-S04): prepare/commit require write;
+    // status/recovery is read-only.
+    ...Object.fromEntries(
+      WRITE_CAPABILITIES.map((name) => [
+        name,
+        write(name, "M009-S04 controlled mutation: single prepare/commit pair"),
+      ]),
+    ),
+    "operations.get": read(
+      "operations.get",
+      "M009-S04 status/recovery: read-only re-verification, never a mutation retry",
+    ),
   },
 );
 
