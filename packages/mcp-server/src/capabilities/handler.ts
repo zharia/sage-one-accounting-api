@@ -5,13 +5,18 @@ import type { CallToolResult, ReadResourceResult } from "@modelcontextprotocol/s
 import type { AuditCapabilityKind, AuditEvent, AuditReason, AuditSink } from "../audit/index.js";
 import { NOOP_AUDIT_SINK, UNRESOLVED_AUDIT_ID } from "../audit/index.js";
 import type { SageReadOnlyClient } from "./client.js";
+import type { SageMutationClient } from "../mutations/client.js";
+import type { OperationStore } from "../mutations/store.js";
 import {
   AuthorizationDeniedError,
   ContextExpiredError,
   InvocationTimeoutError,
   NOT_CONFIGURED_MESSAGE,
   NotConfiguredError,
+  OperationExpiredError,
+  OperationIntegrityError,
   OutputTooLargeError,
+  OutcomeUnknownError,
   RateLimitedError,
   toMcpErrorPayload,
   type McpErrorPayload,
@@ -43,6 +48,12 @@ import { errorEnvelope, toJsonText } from "../schemas/common.js";
  * - `limits` — per-server overrides of {@link DEFAULT_REQUEST_LIMITS}.
  * - `clock` — injectable clock for expiry, rate windows and timestamps
  *   (tests use fake clocks; production uses `Date.now`).
+ * - `mutations` — the mutation slice of the Sage client
+ *   (`src/mutations/client.ts`, M009-S04); absent means the commit tool
+ *   answers `NOT_CONFIGURED`.
+ * - `operationStore` / `operationTtlMs` — prepared-operation store and
+ *   approval window (M009-S04); defaults to a per-server in-memory store
+ *   and a 15-minute TTL.
  *
  * @public
  */
@@ -52,6 +63,9 @@ export interface CapabilityDeps {
   readonly audit?: AuditSink | undefined;
   readonly limits?: Partial<RequestLimits> | undefined;
   readonly clock?: (() => number) | undefined;
+  readonly mutations?: SageMutationClient | undefined;
+  readonly operationStore?: OperationStore | undefined;
+  readonly operationTtlMs?: number | undefined;
 }
 
 /**
@@ -82,9 +96,15 @@ export interface CapabilityGuard {
    *
    * @param operation - Tool name (must be in the permission registry).
    * @param run - The operation; executed only after every check passes.
+   * Receives the invocation's `correlationId` so mutation handlers can
+   * stamp their state-transition audit events with the same id as the
+   * guard's tool event (M009-S04).
    * @returns A successful or error tool result.
    */
-  runTool<T>(operation: string, run: () => Promise<T>): Promise<CallToolResult>;
+  runTool<T>(
+    operation: string,
+    run: (invocation: { readonly correlationId: string }) => Promise<T>,
+  ): Promise<CallToolResult>;
   /**
    * Authorizes, executes, bounds and audits one resource read.
    *
@@ -136,7 +156,10 @@ class ServerCapabilityGuard implements CapabilityGuard {
     return client;
   }
 
-  async runTool<T>(operation: string, run: () => Promise<T>): Promise<CallToolResult> {
+  async runTool<T>(
+    operation: string,
+    run: (invocation: { readonly correlationId: string }) => Promise<T>,
+  ): Promise<CallToolResult> {
     const start = this.#now();
     const correlationId = randomUUID();
 
@@ -147,7 +170,10 @@ class ServerCapabilityGuard implements CapabilityGuard {
     }
 
     try {
-      const value = await withTimeout(run, this.#limits.invocationTimeoutMs);
+      const value = await withTimeout(
+        () => run({ correlationId }),
+        this.#limits.invocationTimeoutMs,
+      );
       assertOutputBounded(value, this.#limits.maxOutputBytes);
       this.#record(operation, "tool", precheck, "allowed", start, correlationId, undefined);
       return {
@@ -351,6 +377,13 @@ export function createCapabilityGuard(deps: CapabilityDeps): CapabilityGuard {
 function errorReason(cause: unknown): AuditReason {
   if (cause instanceof InvocationTimeoutError) return "invocation_timeout";
   if (cause instanceof OutputTooLargeError) return "output_too_large";
+  // M009-S04 mutation-workflow failures (payload-free labels only).
+  if (cause instanceof AuthorizationDeniedError && cause.reason === "operation_binding") {
+    return "operation_binding_mismatch";
+  }
+  if (cause instanceof OperationIntegrityError) return "operation_integrity_mismatch";
+  if (cause instanceof OperationExpiredError) return "operation_expired";
+  if (cause instanceof OutcomeUnknownError) return "outcome_unknown";
   return "capability_error";
 }
 

@@ -2,6 +2,8 @@ import { McpServer } from "@modelcontextprotocol/server";
 import type { AuditSink } from "../audit/index.js";
 import type { SageReadOnlyClient } from "../capabilities/client.js";
 import type { CapabilityDeps } from "../capabilities/handler.js";
+import type { SageMutationClient } from "../mutations/client.js";
+import type { OperationStore } from "../mutations/store.js";
 import type { RequestLimits, SecurityContext } from "../security/index.js";
 import { registerCapabilities } from "./register-capabilities.js";
 
@@ -40,6 +42,19 @@ export interface SageMcpServerOptions {
   readonly limits?: Partial<RequestLimits> | undefined;
   /** Injectable clock for expiry/rate/timestamps (tests use fake clocks). */
   readonly clock?: (() => number) | undefined;
+  /**
+   * Mutation slice of the Sage client (M009-S04, `customers.save`).
+   * When absent, `customers.commit_update` answers `NOT_CONFIGURED`;
+   * prepare/status still work if a read-only `client` is present.
+   */
+  readonly mutations?: SageMutationClient | undefined;
+  /**
+   * Prepared-operation store (M009-S04). Defaults to a fresh in-memory
+   * store per server; pass one to share records across servers (tests).
+   */
+  readonly operationStore?: OperationStore | undefined;
+  /** Approval-window length for prepared operations (default 15 min). */
+  readonly operationTtlMs?: number | undefined;
 }
 
 /**
@@ -68,6 +83,9 @@ export function createSageMcpServer(options: SageMcpServerOptions = {}): McpServ
     ...(options.audit !== undefined ? { audit: options.audit } : {}),
     ...(options.limits !== undefined ? { limits: options.limits } : {}),
     ...(options.clock !== undefined ? { clock: options.clock } : {}),
+    ...(options.mutations !== undefined ? { mutations: options.mutations } : {}),
+    ...(options.operationStore !== undefined ? { operationStore: options.operationStore } : {}),
+    ...(options.operationTtlMs !== undefined ? { operationTtlMs: options.operationTtlMs } : {}),
   };
   registerCapabilities(server, deps);
   return server;

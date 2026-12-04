@@ -1,16 +1,22 @@
 /**
- * Protocol test: read-only capability discovery (M009-S02).
+ * Protocol test: capability discovery (M009-S02; extended M009-S04).
  *
  * The server registers the curated catalogue documented in
- * `docs/mcp/capabilities.md`: initialization advertises the `tools` and
- * `resources` capabilities, `tools/list` returns exactly the 10 registered
- * read-only tools with read-only annotations and input/output schemas,
- * `resources/list` returns exactly the 5 static JSON resources, and
- * `prompts/list` stays unavailable (no prompts capability). Offline;
- * spawns the built CLI; no secrets (SAGE_* stripped).
+ * `docs/mcp/capabilities.md` plus the controlled-mutation tools from
+ * `docs/mcp/mutations.md`: initialization advertises the `tools` and
+ * `resources` capabilities, `tools/list` returns exactly the 13
+ * registered tools (10 read-only + 3 mutation workflow) with the
+ * correct annotations and input/output schemas, `resources/list`
+ * returns exactly the 5 static JSON resources, and `prompts/list`
+ * stays unavailable (no prompts capability). Offline; spawns the built
+ * CLI; no secrets (SAGE_* stripped).
  */
 import { afterEach, describe, expect, it } from "vitest";
-import { SAGE_MCP_RESOURCE_URIS, SAGE_MCP_TOOL_NAMES } from "../../src/index.js";
+import {
+  SAGE_MCP_MUTATION_TOOL_NAMES,
+  SAGE_MCP_RESOURCE_URIS,
+  SAGE_MCP_TOOL_NAMES,
+} from "../../src/index.js";
 import { initializeAndAcknowledge, StdioServerUnderTest, type WireResponse } from "./helpers.js";
 
 let client: StdioServerUnderTest | undefined;
@@ -49,7 +55,7 @@ async function listResources(): Promise<Array<Record<string, unknown>>> {
   return resources as Array<Record<string, unknown>>;
 }
 
-describe("read-only capability discovery", () => {
+describe("capability discovery", () => {
   it("advertises the tools and resources capabilities in initialize", async () => {
     client = new StdioServerUnderTest();
     const init = await initializeAndAcknowledge(client);
@@ -61,23 +67,44 @@ describe("read-only capability discovery", () => {
     expect(init.capabilities).not.toHaveProperty("prompts");
   });
 
-  it("lists exactly the 10 registered tools with read-only annotations and schemas", async () => {
+  it("lists exactly the 13 registered tools with correct annotations and schemas", async () => {
     client = new StdioServerUnderTest();
     await initializeAndAcknowledge(client);
 
     const tools = await listTools();
     expect(tools.map((tool) => tool.name).sort()).toEqual([...SAGE_MCP_TOOL_NAMES].sort());
-    expect(tools).toHaveLength(10);
+    expect(tools).toHaveLength(13);
+    expect(SAGE_MCP_MUTATION_TOOL_NAMES).toHaveLength(3);
 
     for (const tool of tools) {
       expect(tool.description, `${tool.name} must document itself`).toBeTruthy();
       expect(tool.inputSchema, `${tool.name} must have an input schema`).toBeDefined();
       expect(tool.outputSchema, `${tool.name} must have an output schema`).toBeDefined();
-      expect(tool.annotations, `${tool.name} must carry annotations`).toMatchObject({
-        readOnlyHint: true,
-        destructiveHint: false,
-        idempotentHint: true,
-      });
+      expect(tool.annotations, `${tool.name} must carry annotations`).toBeDefined();
+
+      if (tool.name === "customers.commit_update") {
+        // The single destructive, non-idempotent tool: it sends the
+        // financial mutation exactly once.
+        expect(tool.annotations, tool.name).toMatchObject({
+          readOnlyHint: false,
+          destructiveHint: true,
+          idempotentHint: false,
+        });
+      } else if (tool.name === "customers.prepare_update") {
+        // Creates an operation record but changes nothing in Sage.
+        expect(tool.annotations, tool.name).toMatchObject({
+          readOnlyHint: false,
+          destructiveHint: false,
+          idempotentHint: false,
+        });
+      } else {
+        // The 10 read tools plus operations.get (read-only recovery).
+        expect(tool.annotations, tool.name).toMatchObject({
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+        });
+      }
     }
   });
 

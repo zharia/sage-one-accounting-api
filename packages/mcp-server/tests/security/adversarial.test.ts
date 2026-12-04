@@ -1,8 +1,8 @@
 /**
- * Adversarial security tests (M009-S03, task 7) — offline and
- * deterministic: forged company ids, privilege escalation, missing
- * credentials, expired context and secret-leakage sweeps across tool
- * output, error payloads, audit events and captured log lines.
+ * Adversarial security tests (M009-S03, task 7; extended M009-S04) —
+ * offline and deterministic: forged company ids, privilege escalation,
+ * missing credentials, expired context and secret-leakage sweeps across
+ * tool output, error payloads, audit events and captured log lines.
  *
  * All secret values below are throwaway test strings; no real
  * credentials exist in this repository or these tests.
@@ -97,7 +97,7 @@ describe("privilege escalation attempts", () => {
     const { guard, events } = createTestGuard({ client: fake.client });
     let executed = false;
 
-    for (const name of ["customers.prepare_create", "invoices.commit_draft"] as const) {
+    for (const name of ["customers.prepare_update", "customers.commit_update"] as const) {
       const result = await guard.runTool(name, async () => {
         executed = true;
         return { ok: true };

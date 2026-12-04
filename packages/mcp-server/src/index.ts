@@ -12,8 +12,25 @@ export type { CapabilityDeps, CapabilityGuard } from "./capabilities/handler.js"
 export { createCapabilityGuard } from "./capabilities/handler.js";
 export type { SageReadOnlyClient } from "./capabilities/client.js";
 export { SAGE_MCP_TOOL_NAMES } from "./capabilities/tools.js";
+export { SAGE_MCP_MUTATION_TOOL_NAMES } from "./capabilities/mutation-tools.js";
 export { SAGE_MCP_RESOURCE_URIS } from "./capabilities/resources.js";
 export * as capabilityOperations from "./capabilities/operations.js";
+
+export type { SageMutationClient } from "./mutations/client.js";
+export { OperationStore, MAX_RETAINED_OPERATIONS } from "./mutations/store.js";
+export {
+  OPERATION_STATES,
+  OPERATION_TYPES,
+  type OperationState,
+  type OperationType,
+} from "./mutations/states.js";
+export {
+  DEFAULT_OPERATION_TTL_MS,
+  type OperationBinding,
+  type OperationFailure,
+  type OperationRecord,
+  type VerificationState,
+} from "./mutations/types.js";
 
 export {
   MCP_ERROR_CODES,
@@ -23,12 +40,18 @@ export {
   InvocationTimeoutError,
   NotConfiguredError,
   NOT_CONFIGURED_MESSAGE,
+  OperationConflictError,
+  OperationExpiredError,
+  OperationIntegrityError,
+  OperationNotFoundError,
   OutputTooLargeError,
+  OutcomeUnknownError,
   RateLimitedError,
   toMcpErrorPayload,
   type AuthorizationDenialReason,
   type McpErrorCode,
   type McpErrorPayload,
+  type OperationConflictReason,
   type ToMcpErrorPayloadOptions,
 } from "./errors/index.js";
 
@@ -107,6 +130,16 @@ export {
   projectProfitAndLossRows,
   SupplierSchema,
   SuppliersListInputSchema,
+  CustomerStateSchema,
+  CustomerUpdateInputSchema,
+  CommitUpdateOutputSchema,
+  OperationGetOutputSchema,
+  OperationIdInputSchema,
+  OperationPreviewSchema,
+  OperationRefSchema,
+  PrepareUpdateOutputSchema,
+  VerificationResultSchema,
+  VerificationStateSchema,
   TaxTypeSchema,
   type Account,
   type AccountsListInput,
@@ -127,5 +160,14 @@ export {
   type ProfitAndLossRow,
   type Supplier,
   type SuppliersListInput,
+  type CustomerState,
+  type CustomerUpdateInput,
+  type CommitUpdateOutput,
+  type OperationGetOutput,
+  type OperationIdInput,
+  type OperationPreview,
+  type OperationRef,
+  type PrepareUpdateOutput,
   type TaxType,
+  type VerificationResult,
 } from "./schemas/index.js";

@@ -61,6 +61,10 @@ export function runStdioServer(): void {
     () =>
       createSageMcpServer({
         client,
+        // The real SDK client satisfies both interfaces: read-only slice
+        // for previews/verification, mutation slice (`customers.save`)
+        // for the single controlled commit (M009-S04).
+        ...(client !== undefined ? { mutations: client } : {}),
         ...(security !== undefined ? { security } : {}),
         audit,
       }),
