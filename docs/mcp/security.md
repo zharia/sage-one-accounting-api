@@ -1,4 +1,4 @@
-# MCP security model (M009-S03)
+# MCP security model (M009-S03, extended M009-S04)
 
 Status: **implemented** (local stdio mode only). Remote HTTP/Streamable
 transport remains disabled until M009-S05; nothing here describes a hosted
@@ -21,7 +21,7 @@ tool caller are untrusted. `SecurityMode` currently admits exactly one value,
 |---|---|---|
 | Model forges a `companyId` tool argument to read another company | Company ID is never an input: Zod strict schemas reject unknown fields before the handler; company context comes only from the server-side security context | `tests/security/isolation.test.ts` — forged-argument cases never reach the SDK or guard |
 | Cross-tenant/cross-company read via a mismatched client | Guard compares the client's bound `config.companyId` to the trusted context binding and the allowed-company list; mismatch → `AUTHORIZATION_ERROR` (`company_binding_mismatch`) | `tests/security/isolation.test.ts` — cross-pairing contexts and clients |
-| Privilege escalation: read-scoped principal executes a mutation | `CAPABILITY_PERMISSIONS` registry is fail-closed; unregistered capability → `unknown_capability`, scope not in `context.scopes` → `scope_not_granted`. The four M009-S04 mutation names are pre-registered `write` | `tests/security/authorization-matrix.test.ts` — registry vs registration drift fails the suite |
+| Privilege escalation: read-scoped principal executes a mutation | `CAPABILITY_PERMISSIONS` registry is fail-closed; unregistered capability → `unknown_capability`, scope not in `context.scopes` → `scope_not_granted`. The mutation tools (`customers.prepare_update`, `customers.commit_update`) require `write`; `operations.get` is `read`. A prepared operation additionally re-checks its principal/tenant/company **binding** server-side at commit (`operation_binding`) | `tests/security/authorization-matrix.test.ts` (registry vs registration drift), `tests/security/mutation-adversarial.test.ts` (scope + binding denial, replay, payload substitution) |
 | Missing/expired identity | `security` missing → `NOT_CONFIGURED`; `expiresAt` past the injected clock → `AUTHENTICATION_ERROR` (`ContextExpiredError`), both before any SDK call | `tests/security/context-resolution.test.ts` |
 | Secret leakage through tool results, errors, logs or audit | `CredentialMaterial` has `#private` fields; `toJSON`/`toString` → `[REDACTED]`; every error message passes SDK `sanitizeErrorMessage` + bare `key=value` secret-pair redaction; audit events are payload-free; stderr sink wraps `RedactingLogger` | `tests/security/adversarial.test.ts` (secret-leakage sweep), `tests/security/credentials.test.ts`, `tests/security/audit.test.ts` |
 | Resource flooding / huge responses | Sliding-window rate limiter (default 120 req/60 s → `RATE_LIMITED` with `retryAfterSeconds`), per-invocation timeout (30 s → `TIMEOUT`), output byte bound (1 000 000 → `OUTPUT_TOO_LARGE`) | `tests/security/limits.test.ts` |
@@ -76,12 +76,22 @@ Every attempt — allowed, denied or errored — emits exactly one audit event.
 
 `CAPABILITY_PERMISSIONS` (`src/security/permissions.ts`) is the single
 source of truth: every registered tool and resource URI maps to a
-`PermissionScope` (`read` | `write`). The four M009-S04 mutation names
+`PermissionScope` (`read` | `write`). The M009-S04 controlled-mutation tools
+(`customers.prepare_update`, `customers.commit_update`) are registered with
+`scope: "write"` and are executable only for a write-scoped context;
+`operations.get` is `read` (it only ever issues read-only requests). The four
+S03 pre-registered names that had no documented Sage behaviour
 (`customers.prepare_create`, `customers.commit_create`,
-`invoices.prepare_draft`, `invoices.commit_draft`) are pre-registered with
-`scope: "write"` and have no handler yet, so a read-scoped context can never
-execute them once they exist. The authorization-matrix test fails if the
-registry and the actual registrations drift apart.
+`invoices.prepare_draft`, `invoices.commit_draft`) were **removed** in S04 —
+reasons in [`mutations.md`](mutations.md), "Selection and exclusions". The
+authorization-matrix test fails if the registry and the actual registrations
+drift apart.
+
+Beyond scope, a prepared operation carries its own server-side authorization
+(`mutations.md`): principal/tenant/company copied from the trusted context at
+prepare time and re-checked at commit and status read — tool arguments supply
+only the operation id, and the stored payload must still match its recorded
+SHA-256 hash or the commit fails with `OPERATION_INTEGRITY_ERROR`.
 
 ## Credentials
 
@@ -104,6 +114,14 @@ kind, scope, outcome, reason, errorCode, durationMs`. `outcome` ∈
 `createLoggerAuditSink(logger)`, `createStderrAuditSink()` (redacting
 stderr JSON lines — the stdio default). The sink is pluggable but there is
 no durable store yet (debt TD-015).
+
+Mutation state-transition events (M009-S04) add three optional keys —
+`operationId`, `operationState`, `operationType` — and still carry **no
+payload**: accounting values appear only in the prepare preview returned to
+the caller, never in the audit trail. Transitions share the invocation's
+`correlationId` with the guard's tool event. New reasons:
+`operation_binding_mismatch`, `operation_integrity_mismatch`,
+`operation_expired`, `outcome_unknown`.
 
 ## Request limits
 
@@ -136,3 +154,8 @@ model.
 - Rate limiter is per process, not per principal or per session (TD-014).
 - Invocation timeout bounds the guarded call but does not abort the
   upstream HTTP request (TD-016).
+- **Prepared operations are in-memory only** (M009-S04): records do not
+  survive a process restart, so an `outcome_unknown` record must be
+  reconciled in Sage after an unclean exit. Replay remains impossible
+  (unknown ids answer `OPERATION_NOT_FOUND`); a durable store is deferred
+  to M009-S05 (see `milestones/technical-debt.md`).
