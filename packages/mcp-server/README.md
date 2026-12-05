@@ -4,23 +4,28 @@ MCP (Model Context Protocol) server exposing a curated set of Sage One
 Accounting capabilities to MCP-compatible clients, built on the
 [`@bytemoney/sage-one-accounting-api`](../../README.md) SDK.
 
-> **Status:** pre-release / **private** — M009-S01 + M009-S02 + M009-S03.
-> This package starts an MCP server over **stdio** with a curated
-> **read-only** capability set: 10 tools and 5 resources (see
-> [`docs/mcp/capabilities.md`](../../docs/mcp/capabilities.md)),
-> registered through a narrow `SageReadOnlyClient` slice of the
-> [`@bytemoney/sage-one-accounting-api`](../../README.md) SDK.
-> Initialization, capability discovery, invocation, error envelopes and
-> clean shutdown are protocol-tested. Every capability invocation runs
-> through a fail-closed guard enforcing a trusted security context,
-> capability permissions, company binding, request limits and audit
-> events (see [`docs/mcp/security.md`](../../docs/mcp/security.md)).
-> Nothing here is published to npm, and **no capability has been
-> verified against the live Sage API** (evidence: `fixture-verified`).
-> Prompts and mutations are not implemented yet, and the remote
-> transport stays disabled until M009-S05. See
+> **Status:** pre-release / **private** — M009-S01 … M009-S05.
+> This package serves a curated capability set (**10 read-only tools,
+> 5 resources, 3 controlled-mutation tools** — see
+> [`docs/mcp/capabilities.md`](../../docs/mcp/capabilities.md)) from one
+> server factory registered through a narrow client slice of the
+> [`@bytemoney/sage-one-accounting-api`](../../README.md) SDK, over two
+> transports: **stdio** (default, local single-operator) and **Streamable
+> HTTP** (opt-in, authenticated remote operation —
+> [`docs/mcp/deployment.md`](../../docs/mcp/deployment.md)). Both expose the
+> identical capability registry behind a fail-closed guard enforcing a
+> trusted security context, capability permissions, company binding,
+> request limits and audit events (see
+> [`docs/mcp/security.md`](../../docs/mcp/security.md)). Initialization,
+> capability discovery, invocation, error envelopes, the prepare → commit
+> mutation lifecycle, remote gate controls and clean shutdown are tested.
+> Nothing here is published to npm, and **no capability has been verified
+> against the live Sage API** (evidence: `fixture-verified`). Prompts are not
+> implemented. See
 > [ADR-019](../../docs/architecture/adr/ADR-019-mcp-package-boundary.md)
-> for the package boundary and SDK pinning decisions.
+> (package boundary, SDK pinning) and
+> [ADR-022](../../docs/architecture/adr/ADR-022-mcp-streamable-http-transport.md)
+> (remote transport).
 
 ## Requirements
 
@@ -80,31 +85,55 @@ sprint; credentials belong in `env`, not in committed files):
 }
 ```
 
+## Run the server remotely (Streamable HTTP)
+
+```bash
+pnpm --filter @bytemoney/sage-one-accounting-mcp run build
+SAGE_COMPANY_ID=1 \
+SAGE_MCP_REMOTE_PRINCIPALS_FILE=/etc/sage/mcp-principals.json \
+SAGE_MCP_ALLOWED_HOSTNAMES=mcp.example.com \
+SAGE_MCP_TRANSPORT=http SAGE_MCP_HTTP_PORT=3000 \
+SAGE_API_KEY=... node packages/mcp-server/dist/cli.js
+```
+
+Requires a principals file and the usual `SAGE_*` variables, and **fails
+closed**: without a valid principals/company configuration no listener is
+opened (exit 1). The listener binds `127.0.0.1` by default — terminate TLS at
+a reverse proxy. Endpoints: `POST /mcp` (MCP), `GET /healthz`, `GET /readyz`.
+Every environment variable, the principals file schema, proxy assumptions,
+telemetry, drain/upgrade/rollback and scope limits are documented in
+[`docs/mcp/deployment.md`](../../docs/mcp/deployment.md); the design and its
+specification sources are in
+[ADR-022](../../docs/architecture/adr/ADR-022-mcp-streamable-http-transport.md).
+`sage-one-accounting-mcp --help` prints the transport contract.
+
 ## Layout
 
 ```text
 src/
 ├── index.ts                    # Public package exports
 ├── cli.ts                      # Executable entry (bin: sage-one-accounting-mcp)
-├── capabilities/               # Read-only capability layer (S02)
-│   ├── client.ts               # Narrow SageReadOnlyClient interface + compile-time assertion
-│   ├── query.ts                # Bounded OData query builder ($top/$skip/Active eq)
-│   ├── operations.ts           # One SDK read → Zod projection, per capability
-│   ├── handler.ts              # runTool / readResourceJson error envelopes
-│   ├── tools.ts                # 10 tool registrations + name/annotation constants
-│   └── resources.ts            # 5 resource registrations + URI constants
+│                               #   stdio by default; SAGE_MCP_TRANSPORT=http / --http
+├── capabilities/               # Capability layer (S02/S04): guard, tools, resources, mutations
 ├── schemas/                    # Strict inputs + allowlist output projections (Zod)
 ├── errors/                     # Stable error codes, mapping, sanitisation
+├── mutations/                  # prepare → commit lifecycle (S04)
+├── security/                   # Context, permissions, credentials, limits, remote principals (S03/S05)
+├── http/                       # Streamable HTTP gate, sessions, node adapter (S05)
+├── audit/                      # Audit events + redacting stderr sink (S03)
 └── server/
     ├── create-server.ts        # Server factory (single construction path)
     ├── register-capabilities.ts# Sole capability-registration point
-    ├── client-from-env.ts      # SAGE_* env → read-only client (names only)
-    └── run-stdio.ts            # stdio startup + signal handling
+    ├── client-from-env.ts      # SAGE_* env → client (names only)
+    ├── run-stdio.ts            # stdio startup + signal handling
+    └── run-http.ts             # HTTP startup: fail-closed config, health, drain (S05)
 tests/
 ├── protocol/                   # Spawned dist/cli.js over a pipe (offline)
 ├── integration/                # Operations/handlers + read-only reachability
 ├── unit/                       # Error mapping, schemas, type contract
-└── helpers/                    # Fake SDK client, in-memory MCP session
+├── security/                   # Adversarial, isolation, limits, audit (S03/S04)
+├── http/                       # Gate, sessions, adapter, official-client interop (S05)
+└── helpers/                    # Fake SDK client, in-memory MCP session, fixtures
 ```
 
 Further documentation: [`docs/mcp/`](../../docs/mcp/README.md) —
@@ -116,7 +145,10 @@ tool/resource matrix with SDK routes, evidence and exclusions).
 - The official MCP server SDK (`@modelcontextprotocol/server`, exact
   pinned version — see `package.json`) and `zod` (exact pinned) are
   dependencies of **this package** only, never of the root SDK.
-- The Sage SDK is a `workspace:*` dependency of this package; all Sage
-  HTTP execution stays inside the SDK. This package never constructs
-  its own HTTP client, never logs credentials and never retries
-  financial mutations (there are none in S02).
+- The Sage SDK is a `workspace:*` dependency of this package (the packed
+  tarball resolves it to the exact workspace version — asserted by
+  `tests/e2e/mcp-packed-consumer.test.ts`); all Sage HTTP execution stays
+  inside the SDK. This package never constructs its own HTTP client, never
+  logs credentials and never retries financial mutations.
+- `@modelcontextprotocol/client` is a **devDependency** used only by the
+  official-client interoperability test (`tests/http/interop.test.ts`).

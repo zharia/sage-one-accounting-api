@@ -179,9 +179,13 @@ MCP capability handler  →  @bytemoney/sage-one-accounting-api (SDK)  →  Sage
 
 ## Transports
 
-- **stdio** — implemented (S01), the only supported transport.
-- **Streamable HTTP** *(planned — M009-S05)*: reuses
-  `createSageMcpServer()` + `registerCapabilities()`; the concrete entry
-  point (`@modelcontextprotocol/node` vs a framework adapter) will be
-  verified from official docs in S05 before any code is written.
+- **stdio** — implemented (S01), the default transport.
+- **Streamable HTTP** — implemented (M009-S05, ADR-022): the **same**
+  `createSageMcpServer()` factory and `registerCapabilities()` registry run
+  behind the official `createMcpHandler(factory)` fetch-face handler, with a
+  host gate in front (Host/Origin validation, routing, draining, rate bound,
+  body/content-type bounds, bearer authentication over a server-side
+  principals file, application sessions over `Sage-Session-Id`, response
+  timeout, health/readiness, redacting telemetry). Operator contract:
+  [`deployment.md`](deployment.md).
 - **SSE**: not supported; requires a future ADR (spec §6, ADR-019).

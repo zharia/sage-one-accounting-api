@@ -120,6 +120,18 @@ describe("deployment controls", () => {
     await gate.close();
   });
 
+  it("answers 504 when dispatch exceeds the response bound", async () => {
+    const { gate } = createTestGate({
+      requestTimeoutMs: 1,
+      // The official handler resolves the factory per request; never
+      // resolving it must still produce a bounded 504 response.
+      factory: () => new Promise<never>(() => undefined),
+    });
+    const response = await gate.fetch(postRequest(initializeBody(), { token: TOKEN_ALPHA }));
+    expect(response.status).toBe(504);
+    await gate.close();
+  });
+
   it("refuses new MCP requests while draining but keeps /healthz green", async () => {
     const { gate } = createTestGate();
     gate.beginDraining();
