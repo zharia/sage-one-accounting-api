@@ -62,7 +62,7 @@ export class SecurityConfigurationError extends Error {
 }
 
 const KNOWN_SCOPES: readonly PermissionScope[] = ["read", "write"];
-const KNOWN_MODES: readonly SecurityMode[] = ["local-single-operator"];
+const KNOWN_MODES: readonly SecurityMode[] = ["local-single-operator", "remote-http"];
 
 /**
  * Validates configuration and returns an immutable trusted
@@ -152,7 +152,8 @@ export function resolveSecurityContext(config: SecurityContextConfig): SecurityC
  * True when the context exists and is past its expiry at `now`.
  *
  * A context with no `expiresAt` never expires (explicit local-operator
- * default; remote/session expiry belongs to M009-S05).
+ * default; remote contexts always carry an expiry — see
+ * `resolveRemoteSecurityContext`, M009-S05).
  *
  * @param context - The resolved context (may be `undefined`).
  * @param now - Current epoch ms (injectable clock; defaults to `Date.now`).

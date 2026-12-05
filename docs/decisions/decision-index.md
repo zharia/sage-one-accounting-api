@@ -25,6 +25,7 @@ Numbered ADRs per spec §21. Index below; files live in `../architecture/adr/`.
 | [019](../architecture/adr/ADR-019-mcp-package-boundary.md) | MCP package boundary, SDK pinning and transport strategy | accepted |
 | [020](../architecture/adr/ADR-020-mcp-capability-guard.md) | MCP capability guard — trusted context, fail-closed authorization, audit and limits | accepted |
 | [021](../architecture/adr/ADR-021-mcp-controlled-mutations.md) | MCP controlled mutations — prepare/commit lifecycle, server-side authorization, no-blind-retry | accepted |
+| [022](../architecture/adr/ADR-022-mcp-streamable-http-transport.md) | MCP Streamable HTTP — gate in front of the shared factory, server-side principals, application sessions | accepted |
 
 All ADRs above are **accepted**. ADRs 001–015 followed M002 contract
 discovery and M003 core SDK implementation; 016–017 landed during M008
@@ -33,7 +34,10 @@ discovery and M003 core SDK implementation; 016–017 landed during M008
 SDK pinning (M009-S01); 020 records the M009-S03 capability guard
 (trusted context, fail-closed authorization, audit and limits); 021
 records the M009-S04 controlled-mutation lifecycle (prepare → commit →
-verify, server-side binding/integrity, no blind retry).
+verify, server-side binding/integrity, no blind retry); 022 records the
+M009-S05 Streamable HTTP transport (official fetch-face handler behind a
+host gate, server-side principals, application sessions over
+`Sage-Session-Id`).
 
 ## ADR format
 

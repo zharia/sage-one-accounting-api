@@ -6,7 +6,31 @@ export {
 } from "./server/create-server.js";
 export { registerCapabilities } from "./server/register-capabilities.js";
 export { runStdioServer } from "./server/run-stdio.js";
+export { runHttpServer, HTTP_ENV_VARS } from "./server/run-http.js";
 export { createSageOneClientFromEnv, type EnvClientResult } from "./server/client-from-env.js";
+
+export {
+  createSageMcpHttpHandler,
+  DEFAULT_ENDPOINT_PATH,
+  DEFAULT_GATE_RATE_LIMITS,
+  DEFAULT_HEALTH_PATH,
+  DEFAULT_READY_PATH,
+  DEFAULT_REQUEST_TIMEOUT_MS,
+  DEFAULT_SESSION_ABSOLUTE_TTL_MS,
+  DEFAULT_SESSION_IDLE_TTL_MS,
+  type SageMcpHttpHandler,
+  type SageMcpHttpHandlerOptions,
+} from "./http/gate.js";
+export {
+  RemoteSessionRegistry,
+  SESSION_HEADER,
+  sessionFingerprint,
+  type RemoteSession,
+  type RemoteSessionRegistryOptions,
+  type SessionDecision,
+  type SessionIdentity,
+} from "./http/sessions.js";
+export { createNodeRequestListener, type NodeRequestListenerOptions } from "./http/node-adapter.js";
 
 export type { CapabilityDeps, CapabilityGuard } from "./capabilities/handler.js";
 export { createCapabilityGuard } from "./capabilities/handler.js";
@@ -69,6 +93,13 @@ export {
   LOCAL_CREDENTIAL_PROVIDER_ID,
   LOCAL_TENANT_ID,
   lookupCapabilityPermission,
+  MIN_REMOTE_TOKEN_LENGTH,
+  parseRemotePrincipals,
+  PrincipalKeyedRateLimiter,
+  remoteSecurityContextFromAuth,
+  RemoteBearerTokenVerifier,
+  resolveBoundCompanyId,
+  resolveRemoteSecurityContext,
   resolveSecurityContext,
   SecurityConfigurationError,
   SlidingWindowRateLimiter,
@@ -83,6 +114,10 @@ export {
   type PermissionScope,
   type Principal,
   type RateLimitDecision,
+  type RateLimiter,
+  type RemoteAuthConfig,
+  type RemoteAuthConfigResult,
+  type RemotePrincipalConfig,
   type RequestLimits,
   type ResolvedCredentials,
   type SecurityContext,

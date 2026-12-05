@@ -30,6 +30,19 @@ export {
   type SecurityContextConfig,
 } from "./context.js";
 export {
+  MIN_REMOTE_TOKEN_LENGTH,
+  parseRemotePrincipals,
+  REMOTE_CREDENTIAL_PROVIDER_ID,
+  remoteSecurityContextFromAuth,
+  RemoteBearerTokenVerifier,
+  REMOTE_SECURITY_CONTEXT_EXTRA_KEY,
+  resolveBoundCompanyId,
+  resolveRemoteSecurityContext,
+  type RemoteAuthConfig,
+  type RemoteAuthConfigResult,
+  type RemotePrincipalConfig,
+} from "./remote.js";
+export {
   createLocalSecurityContext,
   DEFAULT_LOCAL_PRINCIPAL_ID,
   LOCAL_CREDENTIAL_PROVIDER_ID,
@@ -56,8 +69,10 @@ export {
 export {
   assertOutputBounded,
   DEFAULT_REQUEST_LIMITS,
+  PrincipalKeyedRateLimiter,
   SlidingWindowRateLimiter,
   withTimeout,
   type RateLimitDecision,
+  type RateLimiter,
   type RequestLimits,
 } from "./limits.js";

@@ -4,7 +4,7 @@ import type { SageReadOnlyClient } from "../capabilities/client.js";
 import type { CapabilityDeps } from "../capabilities/handler.js";
 import type { SageMutationClient } from "../mutations/client.js";
 import type { OperationStore } from "../mutations/store.js";
-import type { RequestLimits, SecurityContext } from "../security/index.js";
+import type { RequestLimits, RateLimiter, SecurityContext } from "../security/index.js";
 import { registerCapabilities } from "./register-capabilities.js";
 
 /** MCP `serverInfo.name` advertised during the initialize handshake. */
@@ -53,6 +53,13 @@ export interface SageMcpServerOptions {
    * store per server; pass one to share records across servers (tests).
    */
   readonly operationStore?: OperationStore | undefined;
+  /**
+   * Shared rate-limiter instance for this server (M009-S05). Defaults to a
+   * fresh per-process sliding window; Streamable HTTP passes a
+   * principal-scoped slice of one shared `PrincipalKeyedRateLimiter` so
+   * remote principals are throttled independently across requests.
+   */
+  readonly rateLimiter?: RateLimiter | undefined;
   /** Approval-window length for prepared operations (default 15 min). */
   readonly operationTtlMs?: number | undefined;
 }
@@ -82,6 +89,7 @@ export function createSageMcpServer(options: SageMcpServerOptions = {}): McpServ
     ...(options.security !== undefined ? { security: options.security } : {}),
     ...(options.audit !== undefined ? { audit: options.audit } : {}),
     ...(options.limits !== undefined ? { limits: options.limits } : {}),
+    ...(options.rateLimiter !== undefined ? { rateLimiter: options.rateLimiter } : {}),
     ...(options.clock !== undefined ? { clock: options.clock } : {}),
     ...(options.mutations !== undefined ? { mutations: options.mutations } : {}),
     ...(options.operationStore !== undefined ? { operationStore: options.operationStore } : {}),
