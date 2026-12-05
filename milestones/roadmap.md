@@ -56,7 +56,7 @@ M007 Production readiness                    M009-S01 → S02 → S03 → S04 �
 - **M001–M006:** accepted (2026-11-21).
 - **M008:** in progress. WP008.1–008.3, WP008.2R, WP008.5 and WP008.6 are recorded complete; WP008.4 live verification remains gated on dedicated owner sandbox credentials (TD-006). See [M008 specification](./milestones/M008-production-quality-control.md).
 - **M007:** SDK production release; follows M008.
-- **M009:** planned. Five sprints defined. Foundation and read-only development may proceed against the existing SDK beta, but every capability must carry its verification evidence level. Production release is gated by M008 live verification, SDK compatibility and M009 security acceptance. See [M009 specification](./milestones/M009-sage-accounting-mcp.md).
+- **M009:** all five sprints complete (S05 closed 2026-12-05): independent package, stdio + Streamable HTTP transports, curated capabilities, security/acceptance suite, controlled mutations, deployment docs and release preflight. The package stays **private** (not published). Production release remains gated by M008 live verification (WP008.4), SDK compatibility and M009 security acceptance. See [M009 specification](./milestones/M009-sage-accounting-mcp.md) and the [M009-S05 release review](./sprints/M009-S05-remote-release.md).
 
 ## M009 sprint sequence
 
