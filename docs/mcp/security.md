@@ -1,8 +1,10 @@
-# MCP security model (M009-S03, extended M009-S04)
+# MCP security model (M009-S03, extended M009-S04, remote mode M009-S05)
 
-Status: **implemented** (local stdio mode only). Remote HTTP/Streamable
-transport remains disabled until M009-S05; nothing here describes a hosted
-multi-tenant deployment.
+Status: **implemented** for local stdio mode and for the remote Streamable
+HTTP mode (ADR-022). Remote mode is enabled only through the controls in
+[`deployment.md`](deployment.md); nothing here describes a hosted
+multi-tenant, multi-company deployment (single company per deployment by
+design). Evidence is `fixture-verified`.
 
 This document covers the server-enforced identity, authorization, tenant
 isolation, credential handling, audit and request-limit model of
@@ -12,10 +14,14 @@ isolation, credential handling, audit and request-limit model of
 
 ## Threat model
 
-Deployment assumption: **local single-operator stdio process**. The host
-process (and therefore its operator) is trusted; the model provider and any
-tool caller are untrusted. `SecurityMode` currently admits exactly one value,
-`"local-single-operator"` — there is no hosted mode to reason about yet.
+Deployment assumption, local mode: **local single-operator stdio process**.
+The host process (and therefore its operator) is trusted; the model provider
+and any tool caller are untrusted. Remote mode (`SecurityMode =
+"remote-http"`) adds the untrusted network: the same guard rules apply, and
+the transport additionally authenticates every request server-side and binds
+each session to principal, tenant and company
+([`deployment.md`](deployment.md), ADR-022). `SecurityMode` admits exactly
+these two values — anything else fails resolution.
 
 | Attack | Mitigation | Test |
 |---|---|---|
@@ -25,7 +31,7 @@ tool caller are untrusted. `SecurityMode` currently admits exactly one value,
 | Missing/expired identity | `security` missing → `NOT_CONFIGURED`; `expiresAt` past the injected clock → `AUTHENTICATION_ERROR` (`ContextExpiredError`), both before any SDK call | `tests/security/context-resolution.test.ts` |
 | Secret leakage through tool results, errors, logs or audit | `CredentialMaterial` has `#private` fields; `toJSON`/`toString` → `[REDACTED]`; every error message passes SDK `sanitizeErrorMessage` + bare `key=value` secret-pair redaction; audit events are payload-free; stderr sink wraps `RedactingLogger` | `tests/security/adversarial.test.ts` (secret-leakage sweep), `tests/security/credentials.test.ts`, `tests/security/audit.test.ts` |
 | Resource flooding / huge responses | Sliding-window rate limiter (default 120 req/60 s → `RATE_LIMITED` with `retryAfterSeconds`), per-invocation timeout (30 s → `TIMEOUT`), output byte bound (1 000 000 → `OUTPUT_TOO_LARGE`) | `tests/security/limits.test.ts` |
-| Two principals interleaving on one process | Each server instance owns one guard (limiter + deps); contexts resolve once at startup from trusted env — there is no per-session context yet (see debt TD-017) | `tests/security/isolation.test.ts` cross-context cases |
+| Two principals interleaving on one process | Each server instance owns one guard (limiter + deps); contexts resolve once at startup from trusted env — local mode has no per-session context (TD-017), while remote sessions add a per-session bound context (M009-S05) | `tests/security/isolation.test.ts` cross-context cases |
 
 ## Trusted context resolution
 
@@ -133,16 +139,27 @@ the caller, never in the audit trail. Transitions share the invocation's
 | `invocationTimeoutMs` | 30 000 ms | `TIMEOUT` (bounds the guarded call; does not abort the upstream SDK request — TD-016) |
 | `maxOutputBytes` | 1 000 000 | `OUTPUT_TOO_LARGE` (serialised-result bound) |
 
-Rate limiting is per guard instance (per process) — TD-014.
+Rate limiting is per guard instance (per process) — TD-014. Remote mode
+slices one shared limiter **per principal** through `CapabilityDeps.rateLimiter`
+(per-principal half of TD-014), on top of the gate's pre-auth bucket;
+cross-process coordination remains TD-009.
 
-## Remote-mode prohibition
+## Remote-mode controls (M009-S05)
 
-Remote Streamable HTTP transport is **disabled** (M009-S05 pending). The
-local model above must not be read as a hosted multi-tenant design: there
-are no per-session contexts (TD-017), no network authentication layer, and
-the single-operator assumption is load-bearing. Accepting remote connections
-before S05's session, origin and auth work would invalidate this threat
-model.
+Remote Streamable HTTP is enabled only through the gate
+(`packages/mcp-server/src/http/gate.ts`, ADR-022). The local model above
+still holds — and is *not* a hosted multi-tenant design: one company per
+deployment, principals from a server-side file only.
+
+| Attack | Mitigation | Test |
+|---|---|---|
+| Unauthenticated remote request reaches a capability | Bearer authentication runs before dispatch; missing/unknown token → `401` + `WWW-Authenticate`, no capability, no audit event | `tests/http/gate.test.ts` "authentication" |
+| DNS rebinding / cross-origin browser call | `Host` and `Origin` allowlists on every request → `403` (spec MUST) | `tests/http/gate.test.ts` "deployment controls" |
+| Session fixation | Client-supplied session id is never adopted; ids are server-minted | `tests/http/gate.test.ts`, `tests/http/session-registry.test.ts` |
+| Session reuse across principals/tenants/companies | Session binds salted token fingerprint + principal + tenant + company; mismatch → `403` | `tests/http/session-registry.test.ts` (all three mismatch axes) |
+| Identity/tenant supplied by the model or client | Request proves token possession only; principal, tenant, company, scopes come from `SAGE_MCP_REMOTE_PRINCIPALS_FILE` (fail-closed load, company must equal `SAGE_COMPANY_ID`) | `tests/http/gate.test.ts`, `tests/security/*` |
+| Request flood / oversized body / slow exchange | Global pre-auth rate bucket (`429`), body bound (`413`), content-type check (`415`), response timeout (`504`), per-principal throttling | `tests/http/gate.test.ts` |
+| Downgrade to local authority when the remote context is absent | Factory reads only `remoteSecurityContextFromAuth`; missing context → every capability denies `NOT_CONFIGURED` (never a local fallback) | `tests/http/gate.test.ts` |
 
 ## Known limitations
 
@@ -157,5 +174,6 @@ model.
 - **Prepared operations are in-memory only** (M009-S04): records do not
   survive a process restart, so an `outcome_unknown` record must be
   reconciled in Sage after an unclean exit. Replay remains impossible
-  (unknown ids answer `OPERATION_NOT_FOUND`); a durable store is deferred
-  to M009-S05 (see `milestones/technical-debt.md`).
+  (unknown ids answer `OPERATION_NOT_FOUND`); a durable store was **not**
+  delivered by M009-S05 (remote transport scope only) and stays open in
+  `milestones/technical-debt.md`.

@@ -21,7 +21,8 @@ the three controlled-mutation tools (`customers.prepare_update`,
 [`mutations.md`](mutations.md) (prepare → validate → authorize → commit →
 verify, never a blind retry). Identity/authorization context wrapping every
 call is implemented (M009-S03, [`security.md`](security.md)); the remote
-(Streamable HTTP) transport is M009-S05.
+(Streamable HTTP) transport (M009-S05) serves the identical registry
+([`deployment.md`](deployment.md)).
 
 ## Conventions (apply to every capability)
 

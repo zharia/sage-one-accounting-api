@@ -116,12 +116,13 @@ environment, not in this file):
 
 ## What is deliberately absent
 
-- Prompts — optional milestone feature (spec §7.4); not in S01–S04.
-- Streamable HTTP, deployment, publishing — M009-S05.
+- Prompts — optional milestone feature (spec §7.4); not in S01–S05.
 
 Implemented: read-only capabilities (M009-S02), security/tenant context,
-permissions and audit (M009-S03, [`security.md`](security.md)), and the
-controlled-mutation lifecycle (M009-S04, [`mutations.md`](mutations.md)).
+permissions and audit (M009-S03, [`security.md`](security.md)), the
+controlled-mutation lifecycle (M009-S04, [`mutations.md`](mutations.md)) and
+the Streamable HTTP remote transport (M009-S05,
+[`deployment.md`](deployment.md)).
 
 See the [M009 milestone spec](../../milestones/milestones/M009-sage-accounting-mcp.md)
 and [ADR-019](../architecture/adr/ADR-019-mcp-package-boundary.md).
