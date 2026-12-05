@@ -25,15 +25,22 @@ export type PermissionScope = "read" | "write";
 /**
  * Deployment mode of the security model.
  *
- * Only `local-single-operator` exists today: one operator, one trusted
- * `SAGE_*` environment, one bound Sage company. Hosted/multi-tenant and
- * remote modes are explicitly **not** part of this type until M009-S05
- * designs authentication and authorization for Streamable HTTP
- * (`docs/mcp/security.md`, "Remote-mode prohibition").
+ * - `local-single-operator` — one operator, one trusted `SAGE_*`
+ *   environment, one bound Sage company, stdio transport
+ *   (`docs/mcp/security.md`).
+ * - `remote-http` — Streamable HTTP transport (M009-S05): every request
+ *   carries a server-verified bearer token; the token's server-side
+ *   configuration (never the request) resolves the principal, tenant,
+ *   company binding and scopes. One deployment still serves exactly one
+ *   Sage company (`SAGE_COMPANY_ID`); multiple principals may share it
+ *   (`docs/mcp/deployment.md`, ADR-022).
+ *
+ * Hosted multi-tenant company switching is explicitly **not** part of
+ * this type.
  *
  * @public
  */
-export type SecurityMode = "local-single-operator";
+export type SecurityMode = "local-single-operator" | "remote-http";
 
 /**
  * The acting identity. Resolved server-side (fixed local operator in
@@ -72,7 +79,8 @@ export interface Tenant {
  *
  * @public
  */
-export type CompanyBindingSource = "server-environment" | "test-fixture";
+export type CompanyBindingSource =
+  "server-environment" | "remote-principal-config" | "test-fixture";
 
 /**
  * The single Sage company the SDK client is bound to, plus the trusted
@@ -97,7 +105,7 @@ export interface CompanyBinding {
  * @public
  */
 export interface SecurityContext {
-  /** Deployment mode; only `local-single-operator` is supported (S03). */
+  /** Deployment mode; `local-single-operator` (stdio) or `remote-http` (S05). */
   readonly mode: SecurityMode;
   /** Who is acting (server-resolved). */
   readonly principal: Principal;

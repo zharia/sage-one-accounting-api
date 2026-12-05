@@ -6,7 +6,7 @@ import { defineConfig } from "vitest/config";
 // @bytemoney/sage-one-accounting-mcp test` or the root `pnpm test:mcp`.
 export default defineConfig({
   test: {
-    include: ["tests/{protocol,integration,unit,security}/**/*.test.ts"],
+    include: ["tests/{protocol,integration,unit,security,http}/**/*.test.ts"],
     environment: "node",
     // Protocol tests spawn the built CLI as a child process; keep bounds
     // deterministic (no network, no retries) and generous enough for CI.

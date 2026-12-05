@@ -31,6 +31,7 @@ import {
   SlidingWindowRateLimiter,
   withTimeout,
   type PermissionScope,
+  type RateLimiter,
   type RequestLimits,
   type SecurityContext,
 } from "../security/index.js";
@@ -62,6 +63,13 @@ export interface CapabilityDeps {
   readonly security?: SecurityContext | undefined;
   readonly audit?: AuditSink | undefined;
   readonly limits?: Partial<RequestLimits> | undefined;
+  /**
+   * Shared rate-limiter instance for this server (M009-S05). Defaults
+   * to a fresh per-process `SlidingWindowRateLimiter`; Streamable HTTP
+   * passes `principalKeyedLimiter.forPrincipal(...)` so concurrent
+   * remote principals are throttled independently across requests.
+   */
+  readonly rateLimiter?: RateLimiter | undefined;
   readonly clock?: (() => number) | undefined;
   readonly mutations?: SageMutationClient | undefined;
   readonly operationStore?: OperationStore | undefined;
@@ -138,13 +146,14 @@ const ALLOWED_PRECHECK: Precheck = Object.freeze({
 class ServerCapabilityGuard implements CapabilityGuard {
   readonly #deps: CapabilityDeps;
   readonly #limits: RequestLimits;
-  readonly #limiter: SlidingWindowRateLimiter;
+  readonly #limiter: RateLimiter;
   readonly #audit: AuditSink;
 
   constructor(deps: CapabilityDeps) {
     this.#deps = deps;
     this.#limits = { ...DEFAULT_REQUEST_LIMITS, ...(deps.limits ?? {}) };
-    this.#limiter = new SlidingWindowRateLimiter(this.#limits, () => this.#now());
+    this.#limiter =
+      deps.rateLimiter ?? new SlidingWindowRateLimiter(this.#limits, () => this.#now());
     this.#audit = deps.audit ?? NOOP_AUDIT_SINK;
   }
 
