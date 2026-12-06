@@ -883,7 +883,8 @@
               "definition",
               "definitionStatus",
               "variants",
-              "sources"
+              "sources",
+              "category"
             ],
             "properties": {
               "id": {
@@ -1000,6 +1001,15 @@
                   },
                   "additionalProperties": false
                 }
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "object-schema",
+                  "primitive",
+                  "media-type",
+                  "framework-type"
+                ]
               }
             },
             "additionalProperties": false
