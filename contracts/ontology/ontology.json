@@ -31087,6 +31087,447 @@
           "description": "Consolidate all timesheet tasks into one invoice line per project."
         }
       ]
+    },
+    {
+      "id": "sage:model/CurrencyResponse",
+      "label": "CurrencyResponse",
+      "kind": "resourceModel",
+      "definition": "Sage API response model representing a currency returned by the Currency service. Its public ResourceModel page documents the fields ID, Code, Description and Symbol.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=CurrencyResponse"
+      },
+      "properties": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Code",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Symbol",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/BankStatementTransaction",
+      "label": "BankStatementTransaction",
+      "kind": "resourceModel",
+      "definition": "Sage API response item for a bank statement transaction returned by GET /BankStatementTransaction/Get. The public endpoint response example exposes transaction identity, date, bank-account association, selection, reference, description, tax, total, bank identifier and matched bank-transaction identifier; nested example objects are not expanded into unsupported Sage types.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-BankStatementTransaction-Get"
+      },
+      "properties": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Date",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "BankAccountId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "BankAccount",
+          "type": "Bank Account",
+          "modelRef": "BankAccount",
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Selection",
+          "type": "object",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Reference",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Tax",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Total",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "BankUniqueIdentifier",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "MatchedBankTransactionID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/CashMovement",
+      "label": "CashMovement",
+      "kind": "resourceModel",
+      "definition": "Sage API response item returned by POST /CashMovement/Get. The public endpoint response example exposes the associated bank account, movement date and total; the request model separately defines the date range, optional bank account and grouping type.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-CashMovement-Get"
+      },
+      "properties": [
+        {
+          "name": "BankAccount",
+          "type": "Bank Account",
+          "modelRef": "BankAccount",
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Date",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Total",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/CustomerSalesHistory",
+      "label": "CustomerSalesHistory",
+      "kind": "resourceModel",
+      "definition": "Sage API response item returned by POST /CustomerSalesHistory/Get. The public endpoint response example exposes a transaction date, customer representation and exclusive amount; the request contract separately defines date range, customer ID and credit-note inclusion.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-CustomerSalesHistory-Get"
+      },
+      "properties": [
+        {
+          "name": "Date",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Customer",
+          "type": "Customer",
+          "modelRef": "Customer",
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Exclusive",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/EmailTemplatePlaceHolder",
+      "label": "EmailTemplatePlaceHolder",
+      "kind": "resourceModel",
+      "definition": "Sage API response item returned by GET /EmailTemplatePlaceHolder/Get. The public endpoint response example exposes an identifier, email-template type identifier, placeholder token, property name and value type.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-EmailTemplatePlaceHolder-Get"
+      },
+      "properties": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "EmailTemplateTypeId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PlaceHolder",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PropertyName",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/ToDoListItem",
+      "label": "ToDoListItem",
+      "kind": "resourceModel",
+      "definition": "Sage API response item returned by GET /ToDoList/Get. The public endpoint response example exposes an identifier, category value, name, description, due date, printed flag and amount.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ToDoList-Get"
+      },
+      "properties": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "ToDoListCategory",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DueDate",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Printed",
+          "type": "bool",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Amount",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
     }
   ],
   "relations": [
@@ -32005,19 +32446,19 @@
   ],
   "statistics": {
     "serviceCount": 162,
-    "modelCount": 180,
-    "propertyCount": 2200,
+    "modelCount": 186,
+    "propertyCount": 2233,
     "conceptCount": 25,
     "unresolvedModelReferenceCount": 11,
     "enumCount": 22,
-    "modelReferenceCount": 90,
+    "modelReferenceCount": 93,
     "enumReferenceCount": 24,
     "operationCount": 622,
     "schemaModelCount": 137,
-    "operationModelReferenceCount": 1153,
+    "operationModelReferenceCount": 1167,
     "operationEnumReferenceCount": 123,
     "operationSchemaModelReferenceCount": 263,
-    "unresolvedOperationReferenceCount": 123,
+    "unresolvedOperationReferenceCount": 109,
     "duplicatePropertyNameCount": 1
   },
   "modelReferenceEdges": [
@@ -32470,6 +32911,21 @@
       "source": "sage:model/TimeTrackingUser",
       "property": "UserProjects",
       "target": "sage:model/TimeTrackingProjectStaff"
+    },
+    {
+      "source": "sage:model/BankStatementTransaction",
+      "property": "BankAccount",
+      "target": "sage:model/BankAccount"
+    },
+    {
+      "source": "sage:model/CashMovement",
+      "property": "BankAccount",
+      "target": "sage:model/BankAccount"
+    },
+    {
+      "source": "sage:model/CustomerSalesHistory",
+      "property": "Customer",
+      "target": "sage:model/Customer"
     }
   ],
   "enumReferenceEdges": [
