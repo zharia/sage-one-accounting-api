@@ -32689,19 +32689,19 @@
       "source": "sage:model/BASReport",
       "property": "TaxReportingType",
       "name": "TaxReportingType",
-      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "The BASReport model exposes this Sage type reference, but the captured public API documentation does not provide its field schema or enumeration values; it remains unresolved."
     },
     {
       "source": "sage:model/HttpRequestMessage",
       "property": "Content",
       "name": "HttpContent",
-      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "Framework-level HttpContent reference used by HttpRequestMessage.Content. It is not a Sage business model, and no Sage-specific schema is published in the captured API contract."
     },
     {
       "source": "sage:model/HttpRequestMessage",
       "property": "Method",
       "name": "HttpMethod",
-      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "Framework-level HttpMethod reference used by HttpRequestMessage.Method. It is not a Sage business model, and no Sage-specific schema is published in the captured API contract."
     }
   ],
   "axioms": [
