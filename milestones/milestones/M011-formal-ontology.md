@@ -1,9 +1,10 @@
 # M011 — Formal ontology and semantic assurance
 
-- **Status:** accepted (2026-12-06)
+- **Status:** baseline accepted; public API alignment audit in progress (2026-12-06)
 - **Priority:** high
 - **Scope:** cross-cutting semantic authority for the Sage One Accounting SDK
 - **Decision:** [ADR-023](../../docs/architecture/adr/ADR-023-formal-ontology.md)
+- **Scope boundary:** captured public Sage One Accounting API v2.0.0 only; not a universal accounting ontology.
 
 ## Objective
 
@@ -27,30 +28,35 @@ Make domain definitions, Sage API representations and semantic relationships exp
 - [x] All 162 services are represented.
 - [x] All 622 endpoint operations are represented and linked to service/resource terms.
 - [x] All captured resource models, enum values and field flags are represented without wire-name normalisation.
+- [x] Thirty-one additional response models are defined from public endpoint response tables/examples where ResourceModel pages are unavailable; provenance remains explicit.
+- [x] Forty-five operations with no public prose description have structural definitions derived from their documented route and request/response contract.
+- [x] All six services without public prose descriptions have structural definitions based on their exposed routes and available contracts.
+- [x] Query/path parameter objects are covered by a shared, strongly typed JSON Schema definition.
 - [x] Every term has a non-empty definition and explicit evidence status.
 - [x] Model and enum references are checked; unresolved references are enumerated.
 - [x] Operation request/response schemas are compared to the endpoint catalogue.
 - [x] Semantic guardrails prevent role disjointness and simplistic debit/credit sign assertions.
 - [x] Validator is part of mandatory `pnpm verify`.
-- [ ] Full `pnpm verify` passes on the final PR head.
+- [ ] Full `pnpm verify` passes on the final audit PR head.
 
 ## Verification evidence
 
-Full verification, Node 24 and Node 26 CI jobs, Security and Documentation workflows passed on commit [96a846a](https://github.com/zharia/sage-one-accounting-api/commit/96a846a059fc1dd7f1711a126b37aa81809cc9ff). The full verification job includes ontology source-parity and graph checks.
+The original ontology baseline passed full verification, Node 24 and Node 26 CI jobs, Security and Documentation workflows on commit [96a846a](https://github.com/zharia/sage-one-accounting-api/commit/96a846a059fc1dd7f1711a126b37aa81809cc9ff). That run predates the current public API alignment audit and is not evidence for the current PR head. The audit revision remains pending a fresh full verification run.
 
 ## Current inventory
 
 - 25 curated accounting concepts
 - 162 services
 - 162 endpoint resource groupings
-- 186 resource model definitions
+- 211 resource model definitions
 - 22 enumerations
-- 2,233 ResourceModel properties
+- 2,454 ResourceModel properties
 - 622 API operations
-- 137 operation schema-name records (129 object schemas, 3 primitive types, 2 media types and 4 framework types)
-- 18 operation-schema references explicitly unresolved
+- 138 API schema records (129 object schemas, 3 primitive types, 2 media types and 4 framework types)
+- 8 operation-schema references explicitly unresolved across five names
+- 3 resource-model references explicitly unresolved (TaxReportingType, HttpContent and HttpMethod)
 
-Counts are derived from the committed discovery snapshots and checked by the validator. They are not asserted as timeless facts about future Sage API versions.
+Counts are derived from the committed discovery snapshots and checked by the validator. They are not asserted as timeless facts about future Sage API versions. The 25 curated accounting concepts are a supporting vocabulary for this API only, not a universal ontology.
 
 ## Non-goals
 
