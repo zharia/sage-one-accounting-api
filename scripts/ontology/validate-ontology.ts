@@ -208,9 +208,10 @@ type SchemaBranch = ShapeSchema & {
 };
 
 const ontologySchema = readJson<ShapeSchema>("contracts/ontology/ontology.schema.json");
-const operationSchema = readJson<{ oneOf: SchemaBranch[] }>(
-  "contracts/ontology/operation.schema.json",
-);
+const operationSchema = readJson<{
+  oneOf: SchemaBranch[];
+  $defs?: Record<string, ShapeSchema>;
+}>("contracts/ontology/operation.schema.json");
 
 const assertSchemaCoverage = (
   schema: ShapeSchema,
@@ -247,6 +248,57 @@ assertSchemaCoverage(
   "schema models",
 );
 
+const parameterKeys = [
+  "name",
+  "type",
+  "modelRef",
+  "isCollection",
+  "required",
+  "readOnly",
+  "nullable",
+  "annotations",
+  "description",
+].sort();
+const apiParameterSchema = operationSchema.$defs?.apiParameter;
+assert.ok(apiParameterSchema, "Missing API parameter schema definition");
+assert.deepEqual(
+  Object.keys(apiParameterSchema.properties).sort(),
+  parameterKeys,
+  "API parameter schema property coverage mismatch",
+);
+assert.deepEqual(
+  [...apiParameterSchema.required].sort(),
+  parameterKeys,
+  "API parameter schema required-key coverage mismatch",
+);
+const contractBranch = schemaBranch("operationContracts") as unknown as {
+  properties: {
+    operations: {
+      items: {
+        properties: Record<string, { items?: { $ref?: string } }>;
+      };
+    };
+  };
+};
+for (const parameterName of ["queryParameters", "pathParameters"]) {
+  assert.equal(
+    contractBranch.properties.operations.items.properties[parameterName]?.items?.$ref,
+    "#/$defs/apiParameter",
+    `Operation contract ${parameterName} must use the shared API parameter schema`,
+  );
+}
+for (const endpoint of catalogue.endpoints) {
+  for (const parameter of [
+    ...(endpoint.queryParameters || []),
+    ...(endpoint.pathParameters || []),
+  ]) {
+    assert.deepEqual(
+      Object.keys(parameter).sort(),
+      parameterKeys,
+      `API parameter shape drift: ${endpoint.id}`,
+    );
+  }
+}
 const unique = (values: string[], label: string): void => {
   assert.equal(new Set(values).size, values.length, `Duplicate ${label}`);
 };
