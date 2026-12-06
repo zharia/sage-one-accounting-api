@@ -35,3 +35,8 @@ Required, optional, explicitly-nullable, omitted-from-request and returned-as-`n
 - **Wire types:** exact Sage request/response representations, PascalCase, unmodified.
 - **SDK types:** idiomatic, validated structures exposed to consumers.
 - Conversion happens at explicit, documented boundaries only. Default behaviour favours API fidelity; any camelCase convenience layer must be opt-in and deterministic.
+
+
+## Ontology
+
+The formal semantic layer is maintained in [docs/ontology](../ontology/README.md) and its machine-readable authority in `contracts/ontology/ontology.json`. This domain-model page describes SDK type strategy; the ontology defines the meanings, evidence status and declared relationships of concepts. Keep wire representation, SDK type and domain concept separate.
