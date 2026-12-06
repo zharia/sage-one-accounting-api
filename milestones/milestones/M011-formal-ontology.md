@@ -31,6 +31,7 @@ Make domain definitions, Sage API representations and semantic relationships exp
 - [x] Supplemental model provenance now covers 44 endpoint-response-derived models and two models recovered from public ResourceModel field tables; provenance remains explicit.
 - [x] Forty-five operations with no public prose description have structural definitions derived from their documented route and request/response contract.
 - [x] All six services without public prose descriptions have structural definitions based on their exposed routes and available contracts.
+- [x] Fourteen services whose only service-level prose says authentication is required have capability-enriched structural definitions derived from their published operation summaries, while preserving the original source description.
 - [x] Query/path parameter objects are covered by a shared, strongly typed JSON Schema definition.
 - [x] Every term has a non-empty definition and explicit evidence status.
 - [x] Model and enum references are checked; unresolved references are enumerated.
