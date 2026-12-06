@@ -122,4 +122,17 @@ for (const association of ontology.serviceModelAssociations) {
   assert.ok(classIds.has(association.modelClass));
 }
 assert.equal(ontology.statistics.unresolvedModelReferenceCount, observedUnresolvedRefs);
+
+const axiomIds = new Set(ontology.axioms.map((axiom) => axiom.id));
+for (const id of ["AX-001", "AX-002", "AX-003", "AX-004", "AX-005", "AX-006", "AX-007", "AX-008", "AX-009", "AX-010"]) {
+  assert.ok(axiomIds.has(id), `Missing ontology axiom: ${id}`);
+}
+const conceptById = new Map(conceptClasses.map((concept) => [concept.id, concept]));
+for (const id of ["acct:debit", "acct:credit"]) {
+  assert.match(conceptById.get(id).definition, /not universally an increase/);
+}
+assert.match(conceptById.get("acct:money-amount").definition, /must not silently round/);
+assert.ok(!ontology.conceptRelations.some((relation) => relation.predicate.includes("disjoint")), "Party roles must not be declared disjoint");
+assert.match(ontology.relations.find((relation) => relation.id === "rel:references-model").definition, /structural reference only/);
+assert.match(ontology.relations.find((relation) => relation.id === "rel:concept-representation").definition, /does not assert semantic equivalence/);
 console.log(`Ontology valid: ${serviceClasses.length} services, ${modelClasses.length} models, ${enumClasses.length} enums, ${ontology.statistics.propertyCount} properties, ${conceptClasses.length} concepts; ${observedUnresolvedRefs} references explicitly unresolved.`);
