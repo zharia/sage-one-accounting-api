@@ -2,13 +2,13 @@
 
 - **Status:** accepted
 - **Date:** 2026-12-06
-- **Scope:** SDK domain semantics, Sage contract representation and ontology verification
+- **Scope:** public Sage One Accounting API v2.0.0 as consumed by this SDK; supporting vocabulary only where needed to interpret API-exposed concepts. This is not a universal accounting ontology.
 
 ## Context
 
 The SDK has a broad, source-catalogued API surface and strong TypeScript/runtime contracts. Those artefacts establish how Sage represents data, but a field name or TypeScript type alone does not establish the meaning of an accounting concept. Definitions were distributed across code, generated models and documentation, with no machine-checkable authority for concept identity, evidence status or semantic relations.
 
-The project needs definitions that are clear, source-grounded where possible, and checkable in CI without inventing undocumented Sage behaviour.
+The project needs definitions that are clear, source-grounded where possible, and checkable in CI without inventing undocumented Sage behaviour. The ontology is bounded to the captured public Sage One Accounting API v2.0.0 surface; its curated accounting concepts support interpretation of that API and do not attempt to formalise accounting universally.
 
 ## Decision
 
