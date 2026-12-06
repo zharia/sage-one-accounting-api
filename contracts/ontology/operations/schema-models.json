@@ -1979,6 +1979,230 @@
       "category": "object-schema"
     },
     {
+      "id": "sage:apiSchemaModel/HttpContent",
+      "name": "HttpContent",
+      "kind": "apiSchemaModel",
+      "category": "framework-type",
+      "definition": "Framework-level type name HttpContent surfaced in a Sage API operation contract. The public Sage specification does not provide a Sage-specific business definition for this framework type.",
+      "definitionStatus": "structurally-defined",
+      "variants": [
+        {
+          "signature": "[]",
+          "properties": []
+        }
+      ],
+      "sources": [
+        {
+          "operationId": "POST-AccountantNoteAttachment-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-AccountantNoteAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-AccountNoteAttachment-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-AccountNoteAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-BankAccountCategory-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-BankAccountNoteAttachment-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-BankAccountNoteAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-BankTransactionAttachment-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-BankTransactionAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-CustomerNoteAttachment-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-CustomerNoteAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-CustomerReceipt-Export-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-CustomerReturn-Export-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-CustomerReturnAttachment-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-CustomerReturnAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-CustomerStatement-Export",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-FinancialYear-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-FinancialYear-AddNextFinancialYear",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-ItemAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-ItemAttachment-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-ItemNoteAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-ItemReportGroup-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-Localization-Get",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-PurchaseOrder-Export-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-PurchaseOrderAttachment-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-PurchaseOrderAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-Quote-Export-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-QuoteAttachment-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-QuoteAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "DELETE-RecurringJournal-Delete-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-SalesOrder-Export-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-SalesOrderAttachment-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-SalesOrderAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-SupplierInvoice-Export-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-SupplierInvoiceAttachment-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-SupplierInvoiceAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-SupplierNoteAttachment-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-SupplierNoteAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-SupplierPayment-Export-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-SupplierReturn-Export-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-SupplierReturnAttachment-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-SupplierReturnAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-SupportLoginAudit-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "DELETE-TaxAdjustment-Delete-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-TaxInvoice-Export-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-TaxInvoiceAttachment-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "GET-TaxInvoiceAttachment-Download-id",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-TimeTrackingExpense-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-TimeTrackingProject-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-TimeTrackingTask-Save",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-TimeTrackingTask-SaveAndUpdateProjectTaskRate",
+          "direction": "response"
+        },
+        {
+          "operationId": "POST-TimeTrackingTimesheet-Save",
+          "direction": "response"
+        }
+      ]
+    },
+    {
       "id": "sage:apiSchemaModel/HttpResponseMessage",
       "name": "HttpResponseMessage",
       "kind": "apiSchemaModel",
