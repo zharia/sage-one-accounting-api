@@ -3,64 +3,104 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 type Property = {
-  name: string;
-  type: string;
-  modelRef: string | null;
-  isCollection: boolean;
-  required: boolean;
-  readOnly: boolean;
-  nullable: boolean;
-  annotations: string[];
-  description: string;
+  name: string; type: string; modelRef: string | null; isCollection: boolean;
+  required: boolean; readOnly: boolean; nullable: boolean; annotations: string[]; description: string;
 };
 type EnumValue = { name: string; value: string | number; description: string };
 type OntologyClass = {
-  id: string;
-  label: string;
-  kind: string;
-  definition: string;
-  definitionStatus: string;
-  properties?: Property[];
-  values?: EnumValue[];
-  requiresAuthentication?: boolean;
-  operationCount?: number;
+  id: string; label: string; kind: string; definition: string; definitionStatus: string;
+  properties?: Property[]; values?: EnumValue[]; requiresAuthentication?: boolean; operationCount?: number;
 };
 type Relation = { id: string; label: string; domain: string[]; range: string[]; definition: string };
 type ConceptRelation = { subject: string; predicate: string; object: string; evidence: string };
 type SourceProperty = Omit<Property, "modelRef"> & { modelRef?: string | null };
 type Service = { serviceId: string; serviceTitle: string; description: string; requiresAuthentication: boolean; operationCount: number };
+type EndpointSchema = { kind: string; modelName?: string | null; itemModelName?: string | null; fields: SourceProperty[]; sampleJson?: string | null } | null;
+type Endpoint = {
+  id: string; service: string; resource: string; operation: string; method: string; route: string;
+  queryParameters: unknown[]; pathParameters: unknown[]; requestContentType: string | null;
+  requestSchema: EndpointSchema; responseContentType: string | null; responseSchema: EndpointSchema;
+  authenticationRequired: boolean; pagingBehaviour: string; odataSupport: boolean; fileHandling: string;
+  documentationUrl: string; summary: string; documentationCompleteness: string;
+  implementationStatus: string; typeStatus: string; schemaStatus: string; unitTestStatus: string;
+  contractTestStatus: string; documentationStatus: string;
+};
+type OperationContract = Omit<Endpoint, "requestSchema" | "responseSchema"> & {
+  requestSchema: ReturnType<typeof normalizeSchema>;
+  responseSchema: ReturnType<typeof normalizeSchema>;
+};
+type OperationSummary = {
+  id: string; label: string; kind: string; definition: string; definitionStatus: string;
+  service: string; resource: string; operation: string; method: string; route: string; summary: string;
+  authenticationRequired: boolean; pagingBehaviour: string; odataSupport: boolean;
+  documentationUrl: string; contractFile: string;
+};
+type OperationIndex = {
+  operationCount: number; operations: OperationSummary[];
+  serviceOperationEdges: { serviceClass: string; operationClass: string }[];
+  resourceTerms: { id: string; label: string; kind: string; definition: string; definitionStatus: string; serviceId: string | null; modelClass: string | null }[];
+  resourceOperationEdges: { resourceClass: string; operationClass: string }[];
+  resourceModelEdges: { resourceClass: string; modelClass: string }[];
+  chunks: { file: string; from: number; to: number; count: number }[];
+  schemaModels: { file: string; count: number; ids: string[] };
+  operationModelReferenceEdges: { source: string; slot: string; target: string }[];
+  operationEnumReferenceEdges: { source: string; slot: string; target: string }[];
+  operationSchemaModelEdges: { source: string; slot: string; target: string }[];
+  unresolvedOperationReferences: { source: string; slot: string; name: string; reason: string }[];
+  operationReferenceStatistics: { modelReferenceCount: number; enumReferenceCount: number; schemaModelReferenceCount: number; unresolvedReferenceCount: number };
+};
+type SchemaModel = { id: string; name: string; kind: string; definition: string; definitionStatus: string; variants: { signature: string; properties: Property[] }[]; sources: { operationId: string; direction: string }[] };
 type OntologyDocument = {
-  ontologyId: string;
-  ontologyVersion: string;
-  sourcePolicy: string;
-  definitionStatus: string[];
-  classes: OntologyClass[];
-  relations: Relation[];
-  conceptRelations: ConceptRelation[];
+  ontologyId: string; ontologyVersion: string; sourcePolicy: string; definitionStatus: string[];
+  classes: OntologyClass[]; relations: Relation[]; conceptRelations: ConceptRelation[];
   serviceModelAssociations: { serviceClass: string; modelClass: string }[];
   modelReferenceEdges: { source: string; property: string; target: string }[];
   enumReferenceEdges: { source: string; property: string; target: string }[];
   unresolvedModelReferences: { source: string; property: string; name: string; reason: string }[];
+  operationCatalog: { index: string; count: number; schemaModelCount: number; operationReferenceStatistics: OperationIndex["operationReferenceStatistics"] };
   axioms: { id: string; statement: string; verification: string }[];
-  statistics: { serviceCount: number; modelCount: number; enumCount: number; propertyCount: number; conceptCount: number; unresolvedModelReferenceCount: number };
+  statistics: { serviceCount: number; modelCount: number; enumCount: number; propertyCount: number; conceptCount: number; unresolvedModelReferenceCount: number; operationCount: number; schemaModelCount: number; operationModelReferenceCount: number; operationEnumReferenceCount: number; operationSchemaModelReferenceCount: number; unresolvedOperationReferenceCount: number };
 };
 
 const root = process.cwd();
-const ontology = JSON.parse(readFileSync(resolve(root, "contracts/ontology/ontology.json"), "utf8")) as OntologyDocument;
-const resources = JSON.parse(readFileSync(resolve(root, "contracts/sage-api/snapshots/resource-models.json"), "utf8")) as Record<string, SourceProperty[]>;
-const extensions = JSON.parse(readFileSync(resolve(root, "contracts/sage-api/snapshots/model-extensions.json"), "utf8")) as { models: Record<string, SourceProperty[]>; enums: Record<string, { values: EnumValue[] }> };
-const catalogue = JSON.parse(readFileSync(resolve(root, "contracts/sage-api/endpoint-catalogue.json"), "utf8")) as { totalServices: number; services: Service[] };
+const readJson = <T>(path: string): T => JSON.parse(readFileSync(resolve(root, path), "utf8")) as T;
+const ontology = readJson<OntologyDocument>("contracts/ontology/ontology.json");
+const resources = readJson<Record<string, SourceProperty[]>>("contracts/sage-api/snapshots/resource-models.json");
+const extensions = readJson<{ models: Record<string, SourceProperty[]>; enums: Record<string, { values: EnumValue[] }> }>("contracts/sage-api/snapshots/model-extensions.json");
+const catalogue = readJson<{ totalServices: number; totalEndpoints: number; services: Service[]; endpoints: Endpoint[] }>("contracts/sage-api/endpoint-catalogue.json");
+const operationIndex = readJson<OperationIndex>("contracts/ontology/operations/index.json");
+const schemaModelDocument = readJson<{ models: SchemaModel[] }>("contracts/ontology/operations/schema-models.json");
 
 const unique = (values: string[], label: string): void => {
   assert.equal(new Set(values).size, values.length, `Duplicate ${label}`);
 };
+const normalizeSchema = (schema: EndpointSchema) => schema ? {
+  kind: schema.kind, modelName: schema.modelName ?? null, itemModelName: schema.itemModelName ?? null,
+  fields: (schema.fields || []).map((field) => ({
+    name: field.name, type: field.type, modelRef: field.modelRef ?? null,
+    isCollection: field.isCollection, required: field.required, readOnly: field.readOnly,
+    nullable: field.nullable, annotations: field.annotations ?? [], description: field.description ?? "",
+  })),
+} : null;
+const expectedOperation = (endpoint: Endpoint): OperationContract => ({
+  id: endpoint.id, service: endpoint.service, resource: endpoint.resource, operation: endpoint.operation,
+  method: endpoint.method, route: endpoint.route, queryParameters: endpoint.queryParameters || [],
+  pathParameters: endpoint.pathParameters || [], requestContentType: endpoint.requestContentType ?? null,
+  requestSchema: normalizeSchema(endpoint.requestSchema), responseContentType: endpoint.responseContentType ?? null,
+  responseSchema: normalizeSchema(endpoint.responseSchema), authenticationRequired: endpoint.authenticationRequired,
+  pagingBehaviour: endpoint.pagingBehaviour, odataSupport: endpoint.odataSupport, fileHandling: endpoint.fileHandling,
+  documentationUrl: endpoint.documentationUrl, summary: endpoint.summary || "",
+  documentationCompleteness: endpoint.documentationCompleteness, implementationStatus: endpoint.implementationStatus,
+  typeStatus: endpoint.typeStatus, schemaStatus: endpoint.schemaStatus, unitTestStatus: endpoint.unitTestStatus,
+  contractTestStatus: endpoint.contractTestStatus, documentationStatus: endpoint.documentationStatus,
+});
+
 const classes = ontology.classes;
 const classIds = new Set(classes.map((item) => item.id));
 const byId = new Map<string, OntologyClass>(classes.map((item): [string, OntologyClass] => [item.id, item]));
 unique(classes.map((item) => item.id), "class id");
 unique(ontology.relations.map((item) => item.id), "relation id");
 assert.ok(ontology.ontologyId && ontology.ontologyVersion && ontology.sourcePolicy);
-assert.ok(classes.length > 0);
 for (const item of classes) {
   assert.ok(item.label.trim(), `Empty label: ${item.id}`);
   assert.ok(item.definition.trim(), `Empty definition: ${item.id}`);
@@ -68,7 +108,7 @@ for (const item of classes) {
 }
 for (const relation of ontology.relations) {
   for (const kind of [...relation.domain, ...relation.range]) {
-    assert.ok(["accountingConcept", "apiService", "resourceModel", "enumeration", "property", "sage:resourceModel", "sage:enum"].includes(kind), `Invalid relation kind ${kind} in ${relation.id}`);
+    assert.ok(["accountingConcept", "apiService", "resourceModel", "enumeration", "property", "sage:resourceModel", "sage:enum", "apiOperation", "apiResource", "apiSchemaModel"].includes(kind), `Invalid relation kind ${kind} in ${relation.id}`);
   }
 }
 const modelClasses = classes.filter((item) => item.kind === "resourceModel");
@@ -87,30 +127,18 @@ assert.equal(ontology.statistics.conceptCount, conceptClasses.length);
 const expectedModels: Record<string, SourceProperty[]> = { ...resources, ...extensions.models };
 for (const [name, rawProperties] of Object.entries(expectedModels)) {
   const model = byId.get(`sage:model/${name}`);
-  assert.ok(model, `Missing source model class: ${name}`);
-  assert.ok(model.properties, `Model has no property list: ${name}`);
+  assert.ok(model?.properties, `Missing source model class/property list: ${name}`);
   const expectedProperties = rawProperties.map((property) => ({
-    name: property.name,
-    type: property.type,
-    modelRef: property.modelRef ?? null,
-    isCollection: property.isCollection,
-    required: property.required,
-    readOnly: property.readOnly,
-    nullable: property.nullable,
-    annotations: property.annotations ?? [],
-    description: property.description ?? "",
+    name: property.name, type: property.type, modelRef: property.modelRef ?? null,
+    isCollection: property.isCollection, required: property.required, readOnly: property.readOnly,
+    nullable: property.nullable, annotations: property.annotations ?? [], description: property.description ?? "",
   }));
   assert.deepEqual(model.properties, expectedProperties, `Source property drift: ${name}`);
 }
 for (const [name, rawEnum] of Object.entries(extensions.enums)) {
   const item = byId.get(`sage:enum/${name}`);
-  assert.ok(item, `Missing source enumeration: ${name}`);
-  assert.ok(item.values, `Enumeration has no values: ${name}`);
-  assert.deepEqual(item.values, rawEnum.values.map((value) => ({
-    name: value.name,
-    value: value.value,
-    description: value.description ?? "",
-  })), `Source enum drift: ${name}`);
+  assert.ok(item?.values, `Missing source enumeration/value list: ${name}`);
+  assert.deepEqual(item.values, rawEnum.values.map((value) => ({ name: value.name, value: value.value, description: value.description ?? "" })), `Source enum drift: ${name}`);
 }
 for (const service of catalogue.services) {
   const item = byId.get(`sage:service/${service.serviceId}`);
@@ -126,9 +154,7 @@ const enumNames = new Set(enumClasses.map((item) => item.id.slice("sage:enum/".l
 const unresolvedByKey = new Set(ontology.unresolvedModelReferences.map((item) => `${item.source}|${item.property}|${item.name}`));
 const modelEdgeByKey = new Set(ontology.modelReferenceEdges.map((item) => `${item.source}|${item.property}|${item.target}`));
 const enumEdgeByKey = new Set(ontology.enumReferenceEdges.map((item) => `${item.source}|${item.property}|${item.target}`));
-let observedModelRefs = 0;
-let observedEnumRefs = 0;
-let observedUnresolvedRefs = 0;
+let observedModelRefs = 0, observedEnumRefs = 0, observedUnresolvedRefs = 0;
 for (const model of modelClasses) {
   assert.ok(model.properties, `Model has no property list: ${model.id}`);
   unique(model.properties.map((property) => property.name), `property name in ${model.id}`);
@@ -150,35 +176,122 @@ for (const model of modelClasses) {
     }
   }
 }
-assert.equal(observedModelRefs, ontology.modelReferenceEdges.length, "Extraneous model reference edge");
-assert.equal(observedEnumRefs, ontology.enumReferenceEdges.length, "Extraneous enum reference edge");
-assert.equal(observedUnresolvedRefs, ontology.unresolvedModelReferences.length, "Extraneous unresolved reference");
+assert.equal(observedModelRefs, ontology.modelReferenceEdges.length);
+assert.equal(observedEnumRefs, ontology.enumReferenceEdges.length);
+assert.equal(observedUnresolvedRefs, ontology.unresolvedModelReferences.length);
 for (const edge of [...ontology.modelReferenceEdges, ...ontology.enumReferenceEdges]) {
-  assert.ok(classIds.has(edge.source), `Unknown edge source: ${edge.source}`);
-  assert.ok(classIds.has(edge.target), `Unknown edge target: ${edge.target}`);
+  assert.ok(classIds.has(edge.source)); assert.ok(classIds.has(edge.target));
 }
 for (const edge of ontology.conceptRelations) {
-  assert.ok(classIds.has(edge.subject), `Unknown concept relation subject: ${edge.subject}`);
-  assert.ok(classIds.has(edge.object), `Unknown concept relation object: ${edge.object}`);
-  assert.ok(ontology.relations.some((relation) => relation.id === edge.predicate), `Unknown predicate: ${edge.predicate}`);
+  assert.ok(classIds.has(edge.subject)); assert.ok(classIds.has(edge.object));
+  assert.ok(ontology.relations.some((relation) => relation.id === edge.predicate));
   assert.equal(edge.evidence, "ontology-defined");
 }
 for (const association of ontology.serviceModelAssociations) {
-  assert.ok(classIds.has(association.serviceClass));
-  assert.ok(classIds.has(association.modelClass));
+  assert.ok(classIds.has(association.serviceClass)); assert.ok(classIds.has(association.modelClass));
 }
 assert.equal(ontology.statistics.unresolvedModelReferenceCount, observedUnresolvedRefs);
 
+const expectedSchemaModels = new Map<string, SchemaModel>();
+for (const endpoint of catalogue.endpoints) {
+  for (const [direction, schema] of [["request", endpoint.requestSchema], ["response", endpoint.responseSchema]] as const) {
+    if (!schema?.modelName || modelNames.has(schema.modelName) || enumNames.has(schema.modelName)) continue;
+    const name = schema.modelName;
+    const properties = normalizeSchema(schema)?.fields ?? [];
+    const signature = JSON.stringify(properties);
+    if (!expectedSchemaModels.has(name)) expectedSchemaModels.set(name, {
+      id: `sage:apiSchemaModel/${name}`, name, kind: "apiSchemaModel",
+      definition: `Sage operation schema model ${name}, derived from endpoint schema definitions.`,
+      definitionStatus: "structurally-defined", variants: [], sources: [],
+    });
+    const item = expectedSchemaModels.get(name)!;
+    if (!item.variants.some((variant) => variant.signature === signature)) item.variants.push({ signature, properties });
+    item.sources.push({ operationId: endpoint.id, direction });
+  }
+}
+const expectedSchemaModelList = [...expectedSchemaModels.values()].sort((a, b) => a.name.localeCompare(b.name));
+assert.deepEqual(schemaModelDocument.models, expectedSchemaModelList, "Operation schema model drift");
+assert.equal(operationIndex.schemaModels.count, expectedSchemaModelList.length);
+assert.deepEqual(operationIndex.schemaModels.ids, expectedSchemaModelList.map((item) => item.id));
+const schemaModelNames = new Set(expectedSchemaModelList.map((item) => item.name));
+
+assert.equal(operationIndex.operationCount, catalogue.totalEndpoints);
+assert.equal(operationIndex.operations.length, catalogue.endpoints.length);
+assert.equal(ontology.operationCatalog.count, catalogue.totalEndpoints);
+assert.equal(ontology.statistics.operationCount, catalogue.totalEndpoints);
+assert.equal(ontology.statistics.schemaModelCount, expectedSchemaModelList.length);
+unique(operationIndex.operations.map((item) => item.id), "operation term id");
+const contractById = new Map<string, OperationContract>();
+for (const chunkInfo of operationIndex.chunks) {
+  assert.match(chunkInfo.file, /^operations-\d{3}\.json$/);
+  const chunk = readJson<{ operations: OperationContract[] }>(`contracts/ontology/operations/${chunkInfo.file}`);
+  assert.equal(chunk.operations.length, chunkInfo.count);
+  for (const contract of chunk.operations) {
+    assert.ok(!contractById.has(contract.id), `Duplicate operation contract: ${contract.id}`);
+    contractById.set(contract.id, contract);
+  }
+}
+assert.equal(contractById.size, catalogue.endpoints.length);
+for (let i = 0; i < catalogue.endpoints.length; i++) {
+  const endpoint = catalogue.endpoints[i]!;
+  const term = operationIndex.operations[i]!;
+  assert.equal(term.id, `sage:operation/${endpoint.id}`);
+  assert.equal(term.service, endpoint.service);
+  assert.equal(term.resource, endpoint.resource);
+  assert.equal(term.method, endpoint.method);
+  assert.equal(term.route, endpoint.route);
+  assert.equal(term.contractFile, operationIndex.chunks[Math.floor(i / 100)]?.file);
+  assert.deepEqual(contractById.get(endpoint.id), expectedOperation(endpoint), `Endpoint contract drift: ${endpoint.id}`);
+}
+assert.deepEqual(operationIndex.serviceOperationEdges, catalogue.endpoints.map((endpoint) => ({serviceClass: `sage:service/${endpoint.service}`, operationClass: `sage:operation/${endpoint.id}`})));
+const resourceNames = [...new Set(catalogue.endpoints.map((endpoint) => endpoint.resource).filter(Boolean))].sort();
+const serviceById = new Map(catalogue.services.map((service) => [service.serviceId, service]));
+const expectedResourceTerms = resourceNames.map((name) => {
+  const service = serviceById.get(name);
+  return {id:`sage:resource/${name}`,label:name,kind:"apiResource",
+    definition:service?.description?`Endpoint catalogue resource grouping ${name}. Source service description: ${service.description}`:`Endpoint catalogue resource grouping ${name}; no further definition is supplied.`,
+    definitionStatus:service?.description?"source-defined":"name-only",serviceId:service?.serviceId??null,
+    modelClass:modelNames.has(name)?`sage:model/${name}`:null};
+});
+assert.deepEqual(operationIndex.resourceTerms, expectedResourceTerms);
+assert.deepEqual(operationIndex.resourceOperationEdges, catalogue.endpoints.filter((endpoint) => endpoint.resource).map((endpoint) => ({resourceClass:`sage:resource/${endpoint.resource}`,operationClass:`sage:operation/${endpoint.id}`})));
+assert.deepEqual(operationIndex.resourceModelEdges, resourceNames.filter((name) => modelNames.has(name)).map((name) => ({resourceClass:`sage:resource/${name}`,modelClass:`sage:model/${name}`})));
+
+const expectedModelRefs: {source:string;slot:string;target:string}[]=[];
+const expectedEnumRefs: {source:string;slot:string;target:string}[]=[];
+const expectedSchemaRefs: {source:string;slot:string;target:string}[]=[];
+const expectedUnresolved: {source:string;slot:string;name:string;reason:string}[]=[];
+const addOperationRef=(endpoint:Endpoint,slot:string,ref:string|null|undefined):void=>{
+ if(!ref)return;
+ const source=`sage:operation/${endpoint.id}`;
+ if(modelNames.has(ref))expectedModelRefs.push({source,slot,target:`sage:model/${ref}`});
+ else if(enumNames.has(ref))expectedEnumRefs.push({source,slot,target:`sage:enum/${ref}`});
+ else if(schemaModelNames.has(ref))expectedSchemaRefs.push({source,slot,target:`sage:apiSchemaModel/${ref}`});
+ else expectedUnresolved.push({source,slot,name:ref,reason:"operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"});
+};
+for(const endpoint of catalogue.endpoints)for(const [direction,schema] of [["request",endpoint.requestSchema],["response",endpoint.responseSchema]] as const)if(schema){
+ addOperationRef(endpoint,`${direction}.modelName`,schema.modelName);
+ addOperationRef(endpoint,`${direction}.itemModelName`,schema.itemModelName);
+ for(const field of schema.fields||[])addOperationRef(endpoint,`${direction}.field.${field.name}`,field.modelRef);
+}
+assert.deepEqual(operationIndex.operationModelReferenceEdges,expectedModelRefs);
+assert.deepEqual(operationIndex.operationEnumReferenceEdges,expectedEnumRefs);
+assert.deepEqual(operationIndex.operationSchemaModelEdges,expectedSchemaRefs);
+assert.deepEqual(operationIndex.unresolvedOperationReferences,expectedUnresolved);
+const referenceStats={modelReferenceCount:expectedModelRefs.length,enumReferenceCount:expectedEnumRefs.length,schemaModelReferenceCount:expectedSchemaRefs.length,unresolvedReferenceCount:expectedUnresolved.length};
+assert.deepEqual(operationIndex.operationReferenceStatistics,referenceStats);
+assert.deepEqual(ontology.operationCatalog.operationReferenceStatistics,referenceStats);
+assert.equal(ontology.statistics.operationModelReferenceCount,expectedModelRefs.length);
+assert.equal(ontology.statistics.operationEnumReferenceCount,expectedEnumRefs.length);
+assert.equal(ontology.statistics.operationSchemaModelReferenceCount,expectedSchemaRefs.length);
+assert.equal(ontology.statistics.unresolvedOperationReferenceCount,expectedUnresolved.length);
+
 const axiomIds = new Set(ontology.axioms.map((axiom) => axiom.id));
-for (const id of ["AX-001", "AX-002", "AX-003", "AX-004", "AX-005", "AX-006", "AX-007", "AX-008", "AX-009", "AX-010"]) {
-  assert.ok(axiomIds.has(id), `Missing ontology axiom: ${id}`);
-}
-const conceptById = new Map<string, OntologyClass>(conceptClasses.map((concept): [string, OntologyClass] => [concept.id, concept]));
-for (const id of ["acct:debit", "acct:credit"]) {
-  assert.match(conceptById.get(id)?.definition ?? "", /not universally an increase/);
-}
-assert.match(conceptById.get("acct:money-amount")?.definition ?? "", /must not silently round/);
-assert.ok(!ontology.conceptRelations.some((relation) => relation.predicate.includes("disjoint")), "Party roles must not be declared disjoint");
-assert.match(ontology.relations.find((relation) => relation.id === "rel:references-model")?.definition ?? "", /structural reference only/);
-assert.match(ontology.relations.find((relation) => relation.id === "rel:concept-representation")?.definition ?? "", /does not assert semantic equivalence/);
-console.log(`Ontology valid: ${serviceClasses.length} services, ${modelClasses.length} models, ${enumClasses.length} enums, ${ontology.statistics.propertyCount} properties, ${conceptClasses.length} concepts; ${observedUnresolvedRefs} references explicitly unresolved.`);
+for (const id of ["AX-001","AX-002","AX-003","AX-004","AX-005","AX-006","AX-007","AX-008","AX-009","AX-010"]) assert.ok(axiomIds.has(id), `Missing ontology axiom: ${id}`);
+const conceptById = new Map<string, OntologyClass>(conceptClasses.map((concept):[string,OntologyClass]=>[concept.id,concept]));
+for(const id of ["acct:debit","acct:credit"])assert.match(conceptById.get(id)?.definition??"",/not universally an increase/);
+assert.match(conceptById.get("acct:money-amount")?.definition??"",/must not silently round/);
+assert.ok(!ontology.conceptRelations.some((relation)=>relation.predicate.includes("disjoint")));
+assert.match(ontology.relations.find((relation)=>relation.id==="rel:references-model")?.definition??"",/structural reference only/);
+assert.match(ontology.relations.find((relation)=>relation.id==="rel:concept-representation")?.definition??"",/does not assert semantic equivalence/);
+console.log(`Ontology valid: ${serviceClasses.length} services, ${catalogue.totalEndpoints} operations, ${modelClasses.length} resource models, ${enumClasses.length} enums, ${ontology.statistics.propertyCount} resource properties, ${expectedSchemaModelList.length} operation schema models, ${conceptClasses.length} concepts; ${expectedUnresolved.length} operation references explicitly unresolved.`);
