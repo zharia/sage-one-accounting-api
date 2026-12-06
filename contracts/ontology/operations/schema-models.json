@@ -12,7 +12,7 @@
       "id": "sage:apiSchemaModel/AllocatedCustomerDocument",
       "name": "AllocatedCustomerDocument",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model AllocatedCustomerDocument, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name AllocatedCustomerDocument (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -621,13 +621,14 @@
           "operationId": "POST-Allocation-GetCustomerAllocationsAndOutstandingDocuments",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/AllocatedSupplierDocument",
       "name": "AllocatedSupplierDocument",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model AllocatedSupplierDocument, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name AllocatedSupplierDocument (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -1214,13 +1215,14 @@
           "operationId": "POST-Allocation-GetSupplierAllocationsAndOutstandingDocuments",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/application/octet-stream",
       "name": "application/octet-stream",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model application/octet-stream, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name application/octet-stream (media-type), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -1415,13 +1417,14 @@
           "operationId": "POST-TrialBalance-Export",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "media-type"
     },
     {
       "id": "sage:apiSchemaModel/BalanceSheetReportingLevel",
       "name": "BalanceSheetReportingLevel",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model BalanceSheetReportingLevel, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name BalanceSheetReportingLevel (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -1570,13 +1573,14 @@
           "operationId": "POST-BalanceSheet-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/BankAccountTransactionListing",
       "name": "BankAccountTransactionListing",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model BankAccountTransactionListing, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name BankAccountTransactionListing (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -1678,13 +1682,14 @@
           "operationId": "POST-BankAccountTransactionListing-GetBankAccountTransactionListingReportingDetail",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/boolean",
       "name": "boolean",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model boolean, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name boolean (primitive), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -1729,13 +1734,14 @@
           "operationId": "POST-TimeTrackingTask-CheckForRecurringInvoicesByTasksAndProject",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "primitive"
     },
     {
       "id": "sage:apiSchemaModel/DetailedLedgerTransaction",
       "name": "DetailedLedgerTransaction",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model DetailedLedgerTransaction, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name DetailedLedgerTransaction (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -1969,13 +1975,14 @@
           "operationId": "POST-DetailedLedgerTransaction-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/HttpResponseMessage",
       "name": "HttpResponseMessage",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model HttpResponseMessage, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name HttpResponseMessage (framework-type), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2170,13 +2177,14 @@
           "operationId": "POST-TimeTrackingTimesheet-Save",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "framework-type"
     },
     {
       "id": "sage:apiSchemaModel/IHttpActionResult",
       "name": "IHttpActionResult",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model IHttpActionResult, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name IHttpActionResult (framework-type), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2217,13 +2225,14 @@
           "operationId": "GET-Test-Policy",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "framework-type"
     },
     {
       "id": "sage:apiSchemaModel/ItemMovement",
       "name": "ItemMovement",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model ItemMovement, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name ItemMovement (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2336,13 +2345,14 @@
           "operationId": "POST-ItemMovement-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccount",
       "name": "MetaDataResponseOfAccount",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAccount, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAccount (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2409,13 +2419,14 @@
           "operationId": "GET-Account-GetChartofAccounts",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountantEvent",
       "name": "MetaDataResponseOfAccountantEvent",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAccountantEvent, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountantEvent (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2462,13 +2473,14 @@
           "operationId": "POST-AccountantEvent-GetEventsInDateRange",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountantNote",
       "name": "MetaDataResponseOfAccountantNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAccountantNote, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountantNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2519,13 +2531,14 @@
           "operationId": "GET-AccountantNote-GetLatest_count",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountantTask",
       "name": "MetaDataResponseOfAccountantTask",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAccountantTask, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountantTask (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2580,13 +2593,14 @@
           "operationId": "GET-AccountantTask-GetLatest_count",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountantTaskRecurrence",
       "name": "MetaDataResponseOfAccountantTaskRecurrence",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAccountantTaskRecurrence, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountantTaskRecurrence (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2633,13 +2647,14 @@
           "operationId": "GET-AccountantTaskRecurrence-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountBalance",
       "name": "MetaDataResponseOfAccountBalance",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAccountBalance, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountBalance (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2690,13 +2705,14 @@
           "operationId": "GET-AccountBalance-GetAccountBudgetsById_budgetId",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountCategory",
       "name": "MetaDataResponseOfAccountCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAccountCategory, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2743,13 +2759,14 @@
           "operationId": "GET-AccountCategory-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountNote",
       "name": "MetaDataResponseOfAccountNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAccountNote, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2800,13 +2817,14 @@
           "operationId": "GET-BankAccountNote-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountOpeningBalance",
       "name": "MetaDataResponseOfAccountOpeningBalance",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAccountOpeningBalance, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountOpeningBalance (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2853,13 +2871,14 @@
           "operationId": "GET-AccountOpeningBalance-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountPayment",
       "name": "MetaDataResponseOfAccountPayment",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAccountPayment, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountPayment (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2906,13 +2925,14 @@
           "operationId": "GET-AccountPayment-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountReceipt",
       "name": "MetaDataResponseOfAccountReceipt",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAccountReceipt, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountReceipt (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2959,13 +2979,14 @@
           "operationId": "GET-AccountReceipt-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAdditionalItemPrice",
       "name": "MetaDataResponseOfAdditionalItemPrice",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAdditionalItemPrice, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAdditionalItemPrice (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3012,13 +3033,14 @@
           "operationId": "GET-AdditionalItemPrice-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAdditionalPriceList",
       "name": "MetaDataResponseOfAdditionalPriceList",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAdditionalPriceList, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAdditionalPriceList (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3069,13 +3091,14 @@
           "operationId": "POST-AdditionalPriceList-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAllocation",
       "name": "MetaDataResponseOfAllocation",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAllocation, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAllocation (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3122,13 +3145,14 @@
           "operationId": "GET-Allocation-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAnalysisCategory",
       "name": "MetaDataResponseOfAnalysisCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAnalysisCategory, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAnalysisCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3175,13 +3199,14 @@
           "operationId": "GET-AnalysisCategory-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAnalysisType",
       "name": "MetaDataResponseOfAnalysisType",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAnalysisType, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAnalysisType (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3228,13 +3253,14 @@
           "operationId": "GET-AnalysisType-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAsset",
       "name": "MetaDataResponseOfAsset",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAsset, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAsset (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3281,13 +3307,14 @@
           "operationId": "GET-Asset-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAssetCategory",
       "name": "MetaDataResponseOfAssetCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAssetCategory, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAssetCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3334,13 +3361,14 @@
           "operationId": "GET-AssetCategory-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAssetLocation",
       "name": "MetaDataResponseOfAssetLocation",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAssetLocation, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAssetLocation (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3387,13 +3415,14 @@
           "operationId": "GET-AssetLocation-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAssetNote",
       "name": "MetaDataResponseOfAssetNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfAssetNote, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfAssetNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3440,13 +3469,14 @@
           "operationId": "GET-AssetNote-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBankAccount",
       "name": "MetaDataResponseOfBankAccount",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfBankAccount, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfBankAccount (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3493,13 +3523,14 @@
           "operationId": "GET-BankAccount-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBankAccountCategory",
       "name": "MetaDataResponseOfBankAccountCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfBankAccountCategory, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfBankAccountCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3546,13 +3577,14 @@
           "operationId": "GET-BankAccountCategory-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBankAccountOpeningBalance",
       "name": "MetaDataResponseOfBankAccountOpeningBalance",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfBankAccountOpeningBalance, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfBankAccountOpeningBalance (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3599,13 +3631,14 @@
           "operationId": "GET-BankAccountOpeningBalance-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBankImportMapping",
       "name": "MetaDataResponseOfBankImportMapping",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfBankImportMapping, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfBankImportMapping (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3652,13 +3685,14 @@
           "operationId": "GET-BankImportMapping-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBankStatementTransaction",
       "name": "MetaDataResponseOfBankStatementTransaction",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfBankStatementTransaction, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfBankStatementTransaction (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3705,13 +3739,14 @@
           "operationId": "GET-BankStatementTransaction-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBaseBankTransaction",
       "name": "MetaDataResponseOfBaseBankTransaction",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfBaseBankTransaction, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfBaseBankTransaction (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3758,13 +3793,14 @@
           "operationId": "GET-BankTransaction-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBudget",
       "name": "MetaDataResponseOfBudget",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfBudget, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfBudget (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3811,13 +3847,14 @@
           "operationId": "GET-Budget-Get_includeDetail",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBudgetAccountBalance",
       "name": "MetaDataResponseOfBudgetAccountBalance",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfBudgetAccountBalance, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfBudgetAccountBalance (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3864,13 +3901,14 @@
           "operationId": "GET-AccountBalance-GetAccountBudgets",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCashMovement",
       "name": "MetaDataResponseOfCashMovement",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCashMovement, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCashMovement (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3917,13 +3955,14 @@
           "operationId": "POST-CashMovement-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCity",
       "name": "MetaDataResponseOfCity",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCity, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCity (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3970,13 +4009,14 @@
           "operationId": "GET-City-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCompany",
       "name": "MetaDataResponseOfCompany",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCompany, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCompany (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4023,13 +4063,14 @@
           "operationId": "GET-Company-Get_includeStatus",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCompanyEntityType",
       "name": "MetaDataResponseOfCompanyEntityType",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCompanyEntityType, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCompanyEntityType (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4076,13 +4117,14 @@
           "operationId": "GET-CompanyEntityType-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCompanyNote",
       "name": "MetaDataResponseOfCompanyNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCompanyNote, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCompanyNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4133,13 +4175,14 @@
           "operationId": "GET-CompanyNote-GetCompanyNotes-id",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCRMActivity",
       "name": "MetaDataResponseOfCRMActivity",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCRMActivity, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCRMActivity (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4186,13 +4229,14 @@
           "operationId": "GET-CRMActivity-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCRMActivityCategory",
       "name": "MetaDataResponseOfCRMActivityCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCRMActivityCategory, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCRMActivityCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4239,13 +4283,14 @@
           "operationId": "GET-CRMActivityCategory-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCurrencyResponse",
       "name": "MetaDataResponseOfCurrencyResponse",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCurrencyResponse, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCurrencyResponse (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4296,13 +4341,14 @@
           "operationId": "GET-Currency-Get-id",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomer",
       "name": "MetaDataResponseOfCustomer",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCustomer, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomer (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4357,13 +4403,14 @@
           "operationId": "POST-TopCustomersByOutstandingBalance-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerAdditionalContactDetail",
       "name": "MetaDataResponseOfCustomerAdditionalContactDetail",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCustomerAdditionalContactDetail, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerAdditionalContactDetail (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4410,13 +4457,14 @@
           "operationId": "GET-CustomerAdditionalContactDetail-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerAdjustment",
       "name": "MetaDataResponseOfCustomerAdjustment",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCustomerAdjustment, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerAdjustment (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4463,13 +4511,14 @@
           "operationId": "GET-CustomerAdjustment-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerAgeing",
       "name": "MetaDataResponseOfCustomerAgeing",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCustomerAgeing, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerAgeing (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4516,13 +4565,14 @@
           "operationId": "POST-CustomerAgeing-GetDetail",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerCategory",
       "name": "MetaDataResponseOfCustomerCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCustomerCategory, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4569,13 +4619,14 @@
           "operationId": "GET-CustomerCategory-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerNote",
       "name": "MetaDataResponseOfCustomerNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCustomerNote, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4622,13 +4673,14 @@
           "operationId": "GET-CustomerNote-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerOpeningBalance",
       "name": "MetaDataResponseOfCustomerOpeningBalance",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCustomerOpeningBalance, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerOpeningBalance (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4675,13 +4727,14 @@
           "operationId": "GET-CustomerOpeningBalance-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerReceipt",
       "name": "MetaDataResponseOfCustomerReceipt",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCustomerReceipt, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerReceipt (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4728,13 +4781,14 @@
           "operationId": "GET-CustomerReceipt-Get_includeCustomerDetails_includeBankAccountDetails",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerReturn",
       "name": "MetaDataResponseOfCustomerReturn",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCustomerReturn, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerReturn (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4781,13 +4835,14 @@
           "operationId": "GET-CustomerReturn-Get_includeDetail_includeCustomerDetails",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerSalesHistory",
       "name": "MetaDataResponseOfCustomerSalesHistory",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCustomerSalesHistory, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerSalesHistory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4834,13 +4889,14 @@
           "operationId": "POST-CustomerSalesHistory-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerWriteOff",
       "name": "MetaDataResponseOfCustomerWriteOff",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfCustomerWriteOff, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerWriteOff (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4887,13 +4943,14 @@
           "operationId": "GET-CustomerWriteOff-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfDateFormat",
       "name": "MetaDataResponseOfDateFormat",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfDateFormat, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfDateFormat (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4940,13 +4997,14 @@
           "operationId": "GET-DateFormat-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfDocumentHeaderNote",
       "name": "MetaDataResponseOfDocumentHeaderNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfDocumentHeaderNote, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfDocumentHeaderNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4993,13 +5051,14 @@
           "operationId": "GET-DocumentHeaderNote-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfDocumentHistory",
       "name": "MetaDataResponseOfDocumentHistory",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfDocumentHistory, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfDocumentHistory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5046,13 +5105,14 @@
           "operationId": "GET-DocumentHistory-Get_documentHeaderId_documentTypeId",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfDocumentMessage",
       "name": "MetaDataResponseOfDocumentMessage",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfDocumentMessage, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfDocumentMessage (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5099,13 +5159,14 @@
           "operationId": "GET-DocumentMessage-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfDocumentNumber",
       "name": "MetaDataResponseOfDocumentNumber",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfDocumentNumber, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfDocumentNumber (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5152,13 +5213,14 @@
           "operationId": "GET-DocumentNumber-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfDocumentUserDefinedField",
       "name": "MetaDataResponseOfDocumentUserDefinedField",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfDocumentUserDefinedField, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfDocumentUserDefinedField (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5205,13 +5267,14 @@
           "operationId": "GET-DocumentUserDefinedFields-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfDocumentUserDefinedFieldsEntry",
       "name": "MetaDataResponseOfDocumentUserDefinedFieldsEntry",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfDocumentUserDefinedFieldsEntry, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfDocumentUserDefinedFieldsEntry (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5258,13 +5321,14 @@
           "operationId": "GET-DocumentUserDefinedFields-GetEntries",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfEmailSignatureTemplate",
       "name": "MetaDataResponseOfEmailSignatureTemplate",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfEmailSignatureTemplate, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfEmailSignatureTemplate (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5311,13 +5375,14 @@
           "operationId": "GET-EmailSignatureTemplate-Get_includeDefaults",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfEmailTemplatePlaceHolder",
       "name": "MetaDataResponseOfEmailTemplatePlaceHolder",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfEmailTemplatePlaceHolder, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfEmailTemplatePlaceHolder (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5364,13 +5429,14 @@
           "operationId": "GET-EmailTemplatePlaceHolder-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfExchangeRateResponse",
       "name": "MetaDataResponseOfExchangeRateResponse",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfExchangeRateResponse, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfExchangeRateResponse (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5417,13 +5483,14 @@
           "operationId": "GET-ExchangeRates-Get_date_currencyIds",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfFinancialYear",
       "name": "MetaDataResponseOfFinancialYear",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfFinancialYear, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfFinancialYear (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5470,13 +5537,14 @@
           "operationId": "GET-FinancialYear-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfItem",
       "name": "MetaDataResponseOfItem",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfItem, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfItem (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5523,13 +5591,14 @@
           "operationId": "GET-Item-Get_includeAdditionalItemPrices_includeAttachments",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfItemAdjustment",
       "name": "MetaDataResponseOfItemAdjustment",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfItemAdjustment, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfItemAdjustment (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5576,13 +5645,14 @@
           "operationId": "GET-ItemAdjustment-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfItemBundle",
       "name": "MetaDataResponseOfItemBundle",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfItemBundle, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfItemBundle (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5629,13 +5699,14 @@
           "operationId": "GET-ItemBundle-Get_includeDetail",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfItemCategory",
       "name": "MetaDataResponseOfItemCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfItemCategory, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfItemCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5682,13 +5753,14 @@
           "operationId": "GET-ItemCategory-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfItemNote",
       "name": "MetaDataResponseOfItemNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfItemNote, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfItemNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5735,13 +5807,14 @@
           "operationId": "GET-ItemNote-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfItemOpeningBalance",
       "name": "MetaDataResponseOfItemOpeningBalance",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfItemOpeningBalance, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfItemOpeningBalance (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5788,13 +5861,14 @@
           "operationId": "GET-ItemOpeningBalance-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfItemReportGroup",
       "name": "MetaDataResponseOfItemReportGroup",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfItemReportGroup, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfItemReportGroup (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5841,13 +5915,14 @@
           "operationId": "GET-ItemReportGroup-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfJournalEntry",
       "name": "MetaDataResponseOfJournalEntry",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfJournalEntry, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfJournalEntry (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5894,13 +5969,14 @@
           "operationId": "GET-JournalEntry-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfOutstandingCustomerDocument",
       "name": "MetaDataResponseOfOutstandingCustomerDocument",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfOutstandingCustomerDocument, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfOutstandingCustomerDocument (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5947,13 +6023,14 @@
           "operationId": "POST-OutstandingCustomerDocument-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfOutstandingSupplierDocument",
       "name": "MetaDataResponseOfOutstandingSupplierDocument",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfOutstandingSupplierDocument, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfOutstandingSupplierDocument (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6000,13 +6077,14 @@
           "operationId": "POST-OutstandingSupplierDocument-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfProcessBankAndCreditCardMapping",
       "name": "MetaDataResponseOfProcessBankAndCreditCardMapping",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfProcessBankAndCreditCardMapping, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfProcessBankAndCreditCardMapping (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6053,13 +6131,14 @@
           "operationId": "GET-ProcessBankAndCreditCardMapping-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfPurchaseOrder",
       "name": "MetaDataResponseOfPurchaseOrder",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfPurchaseOrder, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfPurchaseOrder (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6106,13 +6185,14 @@
           "operationId": "GET-PurchaseOrder-Get_includeDetail_includeSupplierDetails",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfPurchasesByItem",
       "name": "MetaDataResponseOfPurchasesByItem",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfPurchasesByItem, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfPurchasesByItem (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6159,13 +6239,14 @@
           "operationId": "POST-PurchasesByItem-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfQuote",
       "name": "MetaDataResponseOfQuote",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfQuote, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfQuote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6212,13 +6293,14 @@
           "operationId": "GET-Quote-Get_includeDetail_includeCustomerDetails",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfRecurringJournal",
       "name": "MetaDataResponseOfRecurringJournal",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfRecurringJournal, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfRecurringJournal (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6265,13 +6347,14 @@
           "operationId": "GET-RecurringJournal-Get_includeDetail",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfReportingGroup",
       "name": "MetaDataResponseOfReportingGroup",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfReportingGroup, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfReportingGroup (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6318,13 +6401,14 @@
           "operationId": "GET-ReportingGroup-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSalesByItem",
       "name": "MetaDataResponseOfSalesByItem",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSalesByItem, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSalesByItem (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6371,13 +6455,14 @@
           "operationId": "POST-SalesByItem-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSalesBySalesRepresentative",
       "name": "MetaDataResponseOfSalesBySalesRepresentative",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSalesBySalesRepresentative, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSalesBySalesRepresentative (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6424,13 +6509,14 @@
           "operationId": "POST-SalesBySalesRepresentative-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSalesOrder",
       "name": "MetaDataResponseOfSalesOrder",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSalesOrder, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSalesOrder (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6477,13 +6563,14 @@
           "operationId": "GET-SalesOrder-Get_includeDetail_includeCustomerDetails",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSalesRepresentative",
       "name": "MetaDataResponseOfSalesRepresentative",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSalesRepresentative, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSalesRepresentative (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6530,13 +6617,14 @@
           "operationId": "GET-SalesRepresentative-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSalesRepresentativeNote",
       "name": "MetaDataResponseOfSalesRepresentativeNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSalesRepresentativeNote, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSalesRepresentativeNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6583,13 +6671,14 @@
           "operationId": "GET-SalesRepresentativeNote-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfScheduleFrequency",
       "name": "MetaDataResponseOfScheduleFrequency",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfScheduleFrequency, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfScheduleFrequency (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6636,13 +6725,14 @@
           "operationId": "GET-ScheduleFrequency-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSecretarialCompanyRole",
       "name": "MetaDataResponseOfSecretarialCompanyRole",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSecretarialCompanyRole, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSecretarialCompanyRole (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6689,13 +6779,14 @@
           "operationId": "GET-SecretarialCompanyRole-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSecretarialShareClass",
       "name": "MetaDataResponseOfSecretarialShareClass",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSecretarialShareClass, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSecretarialShareClass (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6742,13 +6833,14 @@
           "operationId": "GET-SecretarialShareClass-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSecretarialShareholder",
       "name": "MetaDataResponseOfSecretarialShareholder",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSecretarialShareholder, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSecretarialShareholder (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6795,13 +6887,14 @@
           "operationId": "GET-SecretarialShareholder-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSecretarialStakeHolder",
       "name": "MetaDataResponseOfSecretarialStakeHolder",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSecretarialStakeHolder, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSecretarialStakeHolder (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6848,13 +6941,14 @@
           "operationId": "GET-SecretarialStakeHolder-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplier",
       "name": "MetaDataResponseOfSupplier",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSupplier, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplier (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6905,13 +6999,14 @@
           "operationId": "POST-TopSuppliersByOutstandingBalance-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierAdditionalContactDetail",
       "name": "MetaDataResponseOfSupplierAdditionalContactDetail",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSupplierAdditionalContactDetail, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierAdditionalContactDetail (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6958,13 +7053,14 @@
           "operationId": "GET-SupplierAdditionalContactDetail-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierAdjustment",
       "name": "MetaDataResponseOfSupplierAdjustment",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSupplierAdjustment, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierAdjustment (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7011,13 +7107,14 @@
           "operationId": "GET-SupplierAdjustment-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierAgeing",
       "name": "MetaDataResponseOfSupplierAgeing",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSupplierAgeing, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierAgeing (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7064,13 +7161,14 @@
           "operationId": "POST-SupplierAgeing-GetDetail",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierBankDetail",
       "name": "MetaDataResponseOfSupplierBankDetail",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSupplierBankDetail, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierBankDetail (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7117,13 +7215,14 @@
           "operationId": "GET-SupplierBankDetail-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierCategory",
       "name": "MetaDataResponseOfSupplierCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSupplierCategory, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7170,13 +7269,14 @@
           "operationId": "GET-SupplierCategory-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierInvoice",
       "name": "MetaDataResponseOfSupplierInvoice",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSupplierInvoice, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierInvoice (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7223,13 +7323,14 @@
           "operationId": "GET-SupplierInvoice-Get_includeDetail_includeSupplierDetails",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierNote",
       "name": "MetaDataResponseOfSupplierNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSupplierNote, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7276,13 +7377,14 @@
           "operationId": "GET-SupplierNote-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierOpeningBalance",
       "name": "MetaDataResponseOfSupplierOpeningBalance",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSupplierOpeningBalance, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierOpeningBalance (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7329,13 +7431,14 @@
           "operationId": "GET-SupplierOpeningBalance-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierPayment",
       "name": "MetaDataResponseOfSupplierPayment",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSupplierPayment, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierPayment (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7382,13 +7485,14 @@
           "operationId": "GET-SupplierPayment-Get_includeSupplierDetails_includeBankAccountDetails",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierPurchaseHistory",
       "name": "MetaDataResponseOfSupplierPurchaseHistory",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSupplierPurchaseHistory, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierPurchaseHistory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7435,13 +7539,14 @@
           "operationId": "POST-SupplierPurchaseHistory-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierReturn",
       "name": "MetaDataResponseOfSupplierReturn",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSupplierReturn, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierReturn (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7488,13 +7593,14 @@
           "operationId": "GET-SupplierReturn-Get_includeDetail",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierStatement",
       "name": "MetaDataResponseOfSupplierStatement",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfSupplierStatement, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierStatement (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7541,13 +7647,14 @@
           "operationId": "POST-SupplierStatement-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTaxAdjustment",
       "name": "MetaDataResponseOfTaxAdjustment",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTaxAdjustment, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTaxAdjustment (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7594,13 +7701,14 @@
           "operationId": "GET-TaxAdjustment-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTaxInvoice",
       "name": "MetaDataResponseOfTaxInvoice",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTaxInvoice, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTaxInvoice (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7647,13 +7755,14 @@
           "operationId": "GET-TaxInvoice-Get_includeDetail_includeCustomerDetails",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTaxPeriod",
       "name": "MetaDataResponseOfTaxPeriod",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTaxPeriod, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTaxPeriod (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7700,13 +7809,14 @@
           "operationId": "GET-TaxPeriod-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTaxType",
       "name": "MetaDataResponseOfTaxType",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTaxType, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTaxType (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7753,13 +7863,14 @@
           "operationId": "GET-TaxType-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingExpense",
       "name": "MetaDataResponseOfTimeTrackingExpense",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTimeTrackingExpense, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTimeTrackingExpense (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7806,13 +7917,14 @@
           "operationId": "GET-TimeTrackingExpense-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingProject",
       "name": "MetaDataResponseOfTimeTrackingProject",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTimeTrackingProject, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTimeTrackingProject (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7867,13 +7979,14 @@
           "operationId": "GET-TimeTrackingProject-GetActiveProjects",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingSummaryEntry",
       "name": "MetaDataResponseOfTimeTrackingSummaryEntry",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTimeTrackingSummaryEntry, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTimeTrackingSummaryEntry (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7920,13 +8033,14 @@
           "operationId": "POST-TimeTrackingTimesheet-GetTimesheetSummaryDetail",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingTask",
       "name": "MetaDataResponseOfTimeTrackingTask",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTimeTrackingTask, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTimeTrackingTask (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7973,13 +8087,14 @@
           "operationId": "GET-TimeTrackingTask-Get_includeProjectTasks",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingTimesheet",
       "name": "MetaDataResponseOfTimeTrackingTimesheet",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTimeTrackingTimesheet, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTimeTrackingTimesheet (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8038,13 +8153,14 @@
           "operationId": "POST-TimeTrackingTimesheet-GetWrittenOffByProjects",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingUser",
       "name": "MetaDataResponseOfTimeTrackingUser",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTimeTrackingUser, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTimeTrackingUser (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8091,13 +8207,14 @@
           "operationId": "GET-TimeTrackingUser-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfToDoListItem",
       "name": "MetaDataResponseOfToDoListItem",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfToDoListItem, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfToDoListItem (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8144,13 +8261,14 @@
           "operationId": "GET-ToDoList-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTopCustomersBySales",
       "name": "MetaDataResponseOfTopCustomersBySales",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTopCustomersBySales, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTopCustomersBySales (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8197,13 +8315,14 @@
           "operationId": "POST-TopCustomersBySales-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTopPurchasedItem",
       "name": "MetaDataResponseOfTopPurchasedItem",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTopPurchasedItem, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTopPurchasedItem (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8250,13 +8369,14 @@
           "operationId": "POST-TopPurchasedItems-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTopSellingItem",
       "name": "MetaDataResponseOfTopSellingItem",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTopSellingItem, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTopSellingItem (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8303,13 +8423,14 @@
           "operationId": "POST-TopSellingItems-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTopSellingItemByValueOnHand",
       "name": "MetaDataResponseOfTopSellingItemByValueOnHand",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTopSellingItemByValueOnHand, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTopSellingItemByValueOnHand (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8356,13 +8477,14 @@
           "operationId": "POST-TopSellingItemsByValueOnHand-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTopSuppliersByPurchases",
       "name": "MetaDataResponseOfTopSuppliersByPurchases",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTopSuppliersByPurchases, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTopSuppliersByPurchases (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8409,13 +8531,14 @@
           "operationId": "POST-TopSuppliersByPurchases-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTrialBalanceExportMapping",
       "name": "MetaDataResponseOfTrialBalanceExportMapping",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfTrialBalanceExportMapping, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfTrialBalanceExportMapping (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8462,13 +8585,14 @@
           "operationId": "GET-TrialBalanceExportMapping-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfUserDefinedField",
       "name": "MetaDataResponseOfUserDefinedField",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfUserDefinedField, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfUserDefinedField (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8519,13 +8643,14 @@
           "operationId": "GET-UserDefinedField-Get-id",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfVAT201Data",
       "name": "MetaDataResponseOfVAT201Data",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model MetaDataResponseOfVAT201Data, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name MetaDataResponseOfVAT201Data (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8572,13 +8697,14 @@
           "operationId": "GET-VAT201Report-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/multipart/form-data",
       "name": "multipart/form-data",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model multipart/form-data, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name multipart/form-data (media-type), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8647,13 +8773,14 @@
           "operationId": "POST-TaxInvoiceAttachment-Save",
           "direction": "request"
         }
-      ]
+      ],
+      "category": "media-type"
     },
     {
       "id": "sage:apiSchemaModel/number",
       "name": "number",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model number, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name number (primitive), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8670,13 +8797,14 @@
           "operationId": "POST-Localization-Get",
           "direction": "request"
         }
-      ]
+      ],
+      "category": "primitive"
     },
     {
       "id": "sage:apiSchemaModel/Object",
       "name": "Object",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model Object, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name Object (framework-type), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8689,13 +8817,14 @@
           "operationId": "POST-Payroll-ReceivePayrollWebhook",
           "direction": "request"
         }
-      ]
+      ],
+      "category": "framework-type"
     },
     {
       "id": "sage:apiSchemaModel/PriceListReportLine",
       "name": "PriceListReportLine",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model PriceListReportLine, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name PriceListReportLine (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8775,13 +8904,14 @@
           "operationId": "POST-PriceListingReport-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/ProfitAndLossReportingLevel",
       "name": "ProfitAndLossReportingLevel",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model ProfitAndLossReportingLevel, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name ProfitAndLossReportingLevel (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8941,13 +9071,14 @@
           "operationId": "POST-ProfitAndLoss-Get",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/string",
       "name": "string",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model string, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name string (primitive), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8984,13 +9115,14 @@
           "operationId": "POST-TaxPeriod-HasPreviousTransactions",
           "direction": "request"
         }
-      ]
+      ],
+      "category": "primitive"
     },
     {
       "id": "sage:apiSchemaModel/TimeTrackingExpenseExtended",
       "name": "TimeTrackingExpenseExtended",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model TimeTrackingExpenseExtended, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name TimeTrackingExpenseExtended (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -9202,13 +9334,14 @@
           "operationId": "GET-TimeTrackingProject-GetProjectExpenses-id",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/TimeTrackingProjectInvoice",
       "name": "TimeTrackingProjectInvoice",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model TimeTrackingProjectInvoice, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name TimeTrackingProjectInvoice (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -9365,13 +9498,14 @@
           "operationId": "GET-TimeTrackingProject-GetProjectInvoices-id",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/TimeTrackingProjectListingSummary",
       "name": "TimeTrackingProjectListingSummary",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model TimeTrackingProjectListingSummary, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name TimeTrackingProjectListingSummary (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -9638,13 +9772,14 @@
           "operationId": "GET-TimeTrackingProject-GetProjectListingSummary",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/TimeTrackingProjectSummary",
       "name": "TimeTrackingProjectSummary",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model TimeTrackingProjectSummary, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name TimeTrackingProjectSummary (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -9724,13 +9859,14 @@
           "operationId": "GET-TimeTrackingProject-GetProjectSummary-id_methodId",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     },
     {
       "id": "sage:apiSchemaModel/TransactionListing",
       "name": "TransactionListing",
       "kind": "apiSchemaModel",
-      "definition": "Sage operation schema model TransactionListing, derived from endpoint schema definitions.",
+      "definition": "Sage operation schema name TransactionListing (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -9836,7 +9972,8 @@
           "operationId": "POST-SupplierTransactionListing-GetSupplierTransactionListingReportingDetail",
           "direction": "response"
         }
-      ]
+      ],
+      "category": "object-schema"
     }
   ]
 }
