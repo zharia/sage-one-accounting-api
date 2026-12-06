@@ -60,7 +60,7 @@ remains)                 |                          |
 
 ## M011 — Formal ontology and semantic assurance
 
-M011 was accepted on 2026-12-06. The ontology covers the captured services, resource models, enums and all 622 operation contracts, with source-parity validation integrated into `pnpm verify`. Its 137 non-ResourceModel schema-name records are categorised as 129 object schemas, 3 primitive types, 2 media types and 3 framework types. Full verification and the Node 24/26 CI matrix passed on [commit 96a846a](https://github.com/zharia/sage-one-accounting-api/commit/96a846a059fc1dd7f1711a126b37aa81809cc9ff). See [M011 specification](./milestones/M011-formal-ontology.md) and [ADR-023](../docs/architecture/adr/ADR-023-formal-ontology.md).
+M011 was accepted on 2026-12-06. The ontology covers the captured services, resource models, enums and all 622 operation contracts, with source-parity validation integrated into `pnpm verify`. Its 137 non-ResourceModel schema-name records are categorised as 129 object schemas, 3 primitive types, 2 media types and 4 framework types. Full verification and the Node 24/26 CI matrix passed on [commit 96a846a](https://github.com/zharia/sage-one-accounting-api/commit/96a846a059fc1dd7f1711a126b37aa81809cc9ff). See [M011 specification](./milestones/M011-formal-ontology.md) and [ADR-023](../docs/architecture/adr/ADR-023-formal-ontology.md).
 
 ## Current status
 
