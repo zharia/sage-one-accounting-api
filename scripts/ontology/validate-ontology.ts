@@ -198,6 +198,97 @@ const schemaModelDocument = readJson<{ models: SchemaModel[] }>(
   "contracts/ontology/operations/schema-models.json",
 );
 
+const ontologySchema = readJson<Record<string, unknown>>("contracts/ontology/ontology.schema.json");
+const operationSchema = readJson<{ oneOf: Record<string, unknown>[] }>(
+  "contracts/ontology/operation.schema.json",
+);
+
+const validateSchemaShape = (value: unknown, schema: Record<string, unknown>, path: string): void => {
+  if (Array.isArray(schema.oneOf)) {
+    const matches = (schema.oneOf as Record<string, unknown>[]).filter((branch) => {
+      const properties = branch.properties as Record<string, Record<string, unknown>> | undefined;
+      const kindConstraint = properties?.kind?.const;
+      const branchType = branch.type;
+      return (
+        (kindConstraint === undefined ||
+          (typeof value === "object" && value !== null && !Array.isArray(value) &&
+            (value as Record<string, unknown>).kind === kindConstraint)) &&
+        (branchType === undefined ||
+          (branchType === "null" ? value === null : typeof value === "object" && value !== null))
+      );
+    });
+    if (matches.length !== 1) throw new Error(`Expected exactly one schema branch at ${path}`);
+    validateSchemaShape(value, matches[0]!, path);
+    return;
+  }
+
+  const allowedTypes = Array.isArray(schema.type) ? schema.type : [schema.type];
+  if (allowedTypes[0] !== undefined) {
+    const valid = allowedTypes.some((type) =>
+      type === "null" ? value === null :
+      type === "object" ? typeof value === "object" && value !== null && !Array.isArray(value) :
+      type === "array" ? Array.isArray(value) :
+      type === "integer" ? typeof value === "number" && Number.isInteger(value) :
+      type === "number" ? typeof value === "number" :
+      type === "boolean" ? typeof value === "boolean" :
+      type === "string" ? typeof value === "string" : false,
+    );
+    if (!valid) throw new Error(`Invalid type at ${path}`);
+  }
+  if ("const" in schema && value !== schema.const)
+    throw new Error(`Invalid constant at ${path}`);
+  if (Array.isArray(schema.enum) && !(schema.enum as unknown[]).includes(value))
+    throw new Error(`Invalid enum value at ${path}`);
+  if (typeof value === "string") {
+    if (typeof schema.minLength === "number" && value.length < schema.minLength)
+      throw new Error(`String too short at ${path}`);
+    if (typeof schema.pattern === "string" && !new RegExp(schema.pattern).test(value))
+      throw new Error(`String pattern mismatch at ${path}`);
+  }
+  if (Array.isArray(value)) {
+    if (typeof schema.minItems === "number" && value.length < schema.minItems)
+      throw new Error(`Too few items at ${path}`);
+    if (schema.uniqueItems === true &&
+      new Set(value.map((item) => JSON.stringify(item))).size !== value.length)
+      throw new Error(`Duplicate array item at ${path}`);
+    if (schema.items && typeof schema.items === "object")
+      value.forEach((item, index) =>
+        validateSchemaShape(item, schema.items as Record<string, unknown>, `${path}[${index}]`),
+      );
+  }
+  if (typeof value === "object" && value !== null && !Array.isArray(value)) {
+    const objectValue = value as Record<string, unknown>;
+    const properties = (schema.properties ?? {}) as Record<string, Record<string, unknown>>;
+    for (const key of (schema.required ?? []) as string[])
+      if (!Object.hasOwn(objectValue, key))
+        throw new Error(`Missing required property ${path}.${key}`);
+    if (schema.additionalProperties === false)
+      for (const key of Object.keys(objectValue))
+        if (!Object.hasOwn(properties, key))
+          throw new Error(`Undeclared property ${path}.${key}`);
+    for (const [key, child] of Object.entries(objectValue)) {
+      const childSchema = properties[key];
+      if (childSchema)
+        validateSchemaShape(child, childSchema, `${path}.${key}`);
+      else if (schema.additionalProperties && typeof schema.additionalProperties === "object")
+        validateSchemaShape(child, schema.additionalProperties as Record<string, unknown>, `${path}.${key}`);
+    }
+  }
+};
+
+validateSchemaShape(ontology, ontologySchema, "ontology");
+const operationIndexSchema = operationSchema.oneOf.find((item) => {
+  const properties = item.properties as Record<string, Record<string, unknown>> | undefined;
+  return properties?.kind?.const === operationIndex.kind;
+});
+if (!operationIndexSchema) throw new Error("Missing operation catalogue schema branch");
+validateSchemaShape(operationIndex, operationIndexSchema, "operation index");
+const schemaModelsSchema = operationSchema.oneOf.find((item) =>
+  (item.properties as Record<string, Record<string, unknown>> | undefined)?.kind?.const === "schemaModels",
+);
+if (!schemaModelsSchema) throw new Error("Missing schema-model catalogue schema branch");
+validateSchemaShape(schemaModelDocument, schemaModelsSchema, "schema models");
+
 const unique = (values: string[], label: string): void => {
   assert.equal(new Set(values).size, values.length, `Duplicate ${label}`);
 };
@@ -491,6 +582,11 @@ for (const chunkInfo of operationIndex.chunks) {
   const chunk = readJson<{ operations: OperationContract[] }>(
     `contracts/ontology/operations/${chunkInfo.file}`,
   );
+  const contractSchema = operationSchema.oneOf.find((item) =>
+    (item.properties as Record<string, Record<string, unknown>> | undefined)?.kind?.const === "operationContracts",
+  );
+  if (!contractSchema) throw new Error("Missing operation contract schema branch");
+  validateSchemaShape(chunk, contractSchema, chunkInfo.file);
   assert.equal(chunk.operations.length, chunkInfo.count);
   for (const contract of chunk.operations) {
     assert.ok(!contractById.has(contract.id), `Duplicate operation contract: ${contract.id}`);
