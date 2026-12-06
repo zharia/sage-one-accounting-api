@@ -1,0 +1,31 @@
+name: Ontology formatter bootstrap
+
+on:
+  push:
+    branches:
+      - ontology/complete-accounting-ontology
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.26.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec prettier --write scripts/ontology/validate-ontology.ts tests/unit/ontology.test.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ontology-prettier-output
+          path: |
+            scripts/ontology/validate-ontology.ts
+            tests/unit/ontology.test.ts
+          retention-days: 1
