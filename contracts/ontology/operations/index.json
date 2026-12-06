@@ -20530,6 +20530,16 @@
       "target": "sage:model/DocumentNumber"
     },
     {
+      "source": "sage:operation/GET-DocumentUserDefinedFields-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/DocumentUserDefinedField"
+    },
+    {
+      "source": "sage:operation/GET-DocumentUserDefinedFields-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/DocumentUserDefinedField"
+    },
+    {
       "source": "sage:operation/GET-DocumentUserDefinedFields-GetEntries",
       "slot": "response.itemModelName",
       "target": "sage:model/DocumentUserDefinedFieldsEntry"
@@ -23950,6 +23960,16 @@
       "target": "sage:model/TimeTrackingSummaryEntryRequestModel"
     },
     {
+      "source": "sage:operation/POST-TimeTrackingTimesheet-GetTimesheetSummaryDetail",
+      "slot": "response.itemModelName",
+      "target": "sage:model/TimeTrackingSummaryEntry"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingTimesheet-GetTimesheetSummaryDetail",
+      "slot": "response.field.Results",
+      "target": "sage:model/TimeTrackingSummaryEntry"
+    },
+    {
       "source": "sage:operation/GET-TimeTrackingUser-Get",
       "slot": "response.itemModelName",
       "target": "sage:model/TimeTrackingUser"
@@ -24784,18 +24804,6 @@
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/GET-DocumentUserDefinedFields-Get",
-      "slot": "response.itemModelName",
-      "name": "DocumentUserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-DocumentUserDefinedFields-Get",
-      "slot": "response.field.Results",
-      "name": "DocumentUserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/GET-ExchangeRates-Get_date_currencyIds",
       "slot": "response.itemModelName",
       "name": "ExchangeRateResponse",
@@ -24812,25 +24820,13 @@
       "slot": "response.field.Transactions",
       "name": "TransactionListingDetail",
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingTimesheet-GetTimesheetSummaryDetail",
-      "slot": "response.itemModelName",
-      "name": "TimeTrackingSummaryEntry",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingTimesheet-GetTimesheetSummaryDetail",
-      "slot": "response.field.Results",
-      "name": "TimeTrackingSummaryEntry",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     }
   ],
   "operationReferenceStatistics": {
-    "modelReferenceCount": 1212,
+    "modelReferenceCount": 1216,
     "enumReferenceCount": 123,
     "schemaModelReferenceCount": 315,
-    "unresolvedReferenceCount": 12
+    "unresolvedReferenceCount": 8
   },
   "schemaModels": {
     "file": "schema-models.json",
