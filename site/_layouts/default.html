@@ -1,27 +1,33 @@
 <!doctype html>
 <html lang="{{ site.lang | default: 'en' }}">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#061426">
-    <meta name="description" content="{{ page.description | default: site.description | escape }}">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
-    <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
-    <meta property="og:image" content="{{ '/assets/sage-one-logo-dark.png' | absolute_url }}">
-    <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#061426" />
+    <meta
+      name="description"
+      content="{{ page.description | default: site.description | escape }}"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{ page.title | default: site.title | escape }}" />
+    <meta
+      property="og:description"
+      content="{{ page.description | default: site.description | escape }}"
+    />
+    <meta property="og:image" content="{{ '/assets/sage-one-logo-dark.png' | absolute_url }}" />
+    <meta property="og:url" content="{{ page.url | absolute_url }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="{{ page.url | absolute_url }}" />
     <title>{{ page.title | default: site.title | escape }}</title>
-    <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
-    {% if page.layout == "documentation" %}<link rel="stylesheet" href="{{ '/assets/docs.css' | relative_url }}">{% endif %}
+    <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}" />
+    <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}" />
+    {% if page.layout == "documentation" %}
+    <link rel="stylesheet" href="{{ '/assets/docs.css' | relative_url }}" />
+    {% endif %}
     <script defer src="{{ '/assets/site.js' | relative_url }}"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    {% include header.html %}
-    {{ content }}
-    {% include footer.html %}
+    {% include header.html %} {{ content }} {% include footer.html %}
   </body>
 </html>

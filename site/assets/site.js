@@ -8,24 +8,31 @@
       toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
       nav.classList.toggle("open", open);
     });
-    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-      nav.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open navigation");
-    }));
+    nav.querySelectorAll("a").forEach((link) =>
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open navigation");
+      }),
+    );
   }
   const year = document.querySelector("#year");
   if (year) year.textContent = String(new Date().getFullYear());
   const copy = document.querySelector("[data-copy='install']");
-  if (copy) copy.addEventListener("click", async () => {
-    const original = copy.textContent;
-    try {
-      await navigator.clipboard.writeText("pnpm add @bytemoney/sage-one-accounting-api");
-      copy.textContent = "COPIED";
-      window.setTimeout(() => { copy.textContent = original; }, 1600);
-    } catch {
-      copy.textContent = "COPY UNAVAILABLE";
-      window.setTimeout(() => { copy.textContent = original; }, 1800);
-    }
-  });
+  if (copy)
+    copy.addEventListener("click", async () => {
+      const original = copy.textContent;
+      try {
+        await navigator.clipboard.writeText("pnpm add @bytemoney/sage-one-accounting-api");
+        copy.textContent = "COPIED";
+        window.setTimeout(() => {
+          copy.textContent = original;
+        }, 1600);
+      } catch {
+        copy.textContent = "COPY UNAVAILABLE";
+        window.setTimeout(() => {
+          copy.textContent = original;
+        }, 1800);
+      }
+    });
 })();
