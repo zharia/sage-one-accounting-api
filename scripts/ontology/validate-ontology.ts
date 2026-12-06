@@ -476,6 +476,29 @@ for (const service of catalogue.services) {
   }
 }
 
+assert.equal(operationIndex.operations.length, catalogue.totalEndpoints);
+const operationTermsById = new Map(
+  operationIndex.operations.map((item) => [item.id, item]),
+);
+for (const endpoint of catalogue.endpoints) {
+  const item = operationTermsById.get(`sage:operation/${endpoint.id}`);
+  assert.ok(item, `Missing ontology operation term: ${endpoint.id}`);
+  if (!endpoint.summary || /no documentation available/i.test(endpoint.summary)) {
+    const describeSchema = (schema: EndpointSchema): string =>
+      schema
+        ? `${schema.kind}${schema.modelName ? ` (${schema.modelName})` : ""}${schema.itemModelName ? ` containing ${schema.itemModelName} items` : ""}`
+        : "no captured schema";
+    assert.equal(item.definitionStatus, "structurally-defined");
+    assert.equal(
+      item.definition,
+      `Sage One Accounting API operation ${endpoint.method} ${endpoint.route}. The public specification provides no operation prose; the captured contract records a ${describeSchema(endpoint.requestSchema)} request and a ${describeSchema(endpoint.responseSchema)} response. No further behaviour is inferred.`,
+    );
+  } else {
+    assert.equal(item.definition, endpoint.summary);
+    assert.equal(item.definitionStatus, "source-defined");
+  }
+}
+
 const modelNames = new Set(modelClasses.map((model) => model.label));
 const enumNames = new Set(enumClasses.map((item) => item.id.slice("sage:enum/".length)));
 const unresolvedByKey = new Set(
