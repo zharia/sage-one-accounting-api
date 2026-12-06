@@ -43,9 +43,9 @@ Full verification, Node 24 and Node 26 CI jobs, Security and Documentation workf
 - 25 curated accounting concepts
 - 162 services
 - 162 endpoint resource groupings
-- 180 ResourceModel definitions
+- 186 resource model definitions
 - 22 enumerations
-- 2,200 ResourceModel properties
+- 2,233 ResourceModel properties
 - 622 API operations
 - 137 operation schema-name records (129 object schemas, 3 primitive types, 2 media types and 3 framework types)
 - 123 operation-schema references explicitly unresolved
