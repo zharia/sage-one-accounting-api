@@ -10,7 +10,7 @@ The ontology is scoped to the captured public Sage One Accounting API v2.0.0. It
 
 [Read the ontology specification](https://github.com/zharia/sage-one-accounting-api/blob/main/docs/ontology/README.md)
 
-The machine-readable ontology contains 25 curated accounting concepts, all 162 services, all 622 API operations, 211 resource models, 22 enumerations, 2,454 resource properties, 162 endpoint resource groupings, 138 discovered API schema records (129 object schemas, 3 primitive types, 2 media types and 4 framework types), 31 endpoint-derived response models, typed reference edges, evidence status and explicit unresolved references. Operation request/response contracts are split into deterministic bundles.
+The machine-readable ontology contains 25 curated accounting concepts, all 162 services, all 622 API operations, 213 resource models, 23 enumerations, 2,479 resource properties, 162 endpoint resource groupings, 138 discovered API schema records (129 object schemas, 3 primitive types, 2 media types and 4 framework types), 31 endpoint-response-derived models and two additional ResourceModel field-table models, typed reference edges, evidence status and explicit unresolved references (two framework model references and three nested transaction-detail references). Operation request/response contracts are split into deterministic bundles.
 
 - [Ontology data](https://github.com/zharia/sage-one-accounting-api/blob/main/contracts/ontology/ontology.json)
 - [JSON Schema](https://github.com/zharia/sage-one-accounting-api/blob/main/contracts/ontology/ontology.schema.json)
