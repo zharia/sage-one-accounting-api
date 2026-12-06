@@ -18185,6 +18185,16 @@
       "target": "sage:model/AccountantEventRequestModel"
     },
     {
+      "source": "sage:operation/POST-AccountantEvent-GetEventsInDateRange",
+      "slot": "response.itemModelName",
+      "target": "sage:model/AccountantEvent"
+    },
+    {
+      "source": "sage:operation/POST-AccountantEvent-GetEventsInDateRange",
+      "slot": "response.field.Results",
+      "target": "sage:model/AccountantEvent"
+    },
+    {
       "source": "sage:operation/POST-AccountantNote-Save",
       "slot": "request.modelName",
       "target": "sage:model/AccountantNoteRequestModel"
@@ -18383,6 +18393,16 @@
       "source": "sage:operation/GET-AccountBalance-GetAccountBudgetsById_budgetId",
       "slot": "response.field.Results",
       "target": "sage:model/AccountBalance"
+    },
+    {
+      "source": "sage:operation/GET-AccountBalance-GetAccountBudgets",
+      "slot": "response.itemModelName",
+      "target": "sage:model/BudgetAccountBalance"
+    },
+    {
+      "source": "sage:operation/GET-AccountBalance-GetAccountBudgets",
+      "slot": "response.field.Results",
+      "target": "sage:model/BudgetAccountBalance"
     },
     {
       "source": "sage:operation/GET-AccountCategory-Get",
@@ -21845,6 +21865,16 @@
       "target": "sage:model/HttpRequestMessage"
     },
     {
+      "source": "sage:operation/GET-ReportingGroup-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/ReportingGroup"
+    },
+    {
+      "source": "sage:operation/GET-ReportingGroup-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/ReportingGroup"
+    },
+    {
       "source": "sage:operation/GET-SageIdUser-SageIdWithEmail_username",
       "slot": "response.modelName",
       "target": "sage:model/UserExistance"
@@ -21853,6 +21883,16 @@
       "source": "sage:operation/POST-SalesByItem-Get",
       "slot": "request.modelName",
       "target": "sage:model/SalesByItemRequestModel"
+    },
+    {
+      "source": "sage:operation/POST-SalesByItem-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/SalesByItem"
+    },
+    {
+      "source": "sage:operation/POST-SalesByItem-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/SalesByItem"
     },
     {
       "source": "sage:operation/POST-SalesBySalesRepresentative-Get",
@@ -23905,6 +23945,16 @@
       "target": "sage:model/TopCustomersBySalesRequestModel"
     },
     {
+      "source": "sage:operation/POST-TopCustomersBySales-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/TopCustomersBySales"
+    },
+    {
+      "source": "sage:operation/POST-TopCustomersBySales-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/TopCustomersBySales"
+    },
+    {
       "source": "sage:operation/POST-TopPurchasedItems-Get",
       "slot": "request.modelName",
       "target": "sage:model/TopPurchasedItemRequestModel"
@@ -24569,18 +24619,6 @@
   ],
   "unresolvedOperationReferences": [
     {
-      "source": "sage:operation/POST-AccountantEvent-GetEventsInDateRange",
-      "slot": "response.itemModelName",
-      "name": "AccountantEvent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-AccountantEvent-GetEventsInDateRange",
-      "slot": "response.field.Results",
-      "name": "AccountantEvent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-AccountantNoteAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
@@ -24590,18 +24628,6 @@
       "source": "sage:operation/GET-AccountantNoteAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountBalance-GetAccountBudgets",
-      "slot": "response.itemModelName",
-      "name": "BudgetAccountBalance",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountBalance-GetAccountBudgets",
-      "slot": "response.field.Results",
-      "name": "BudgetAccountBalance",
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
@@ -24845,30 +24871,6 @@
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/GET-ReportingGroup-Get",
-      "slot": "response.itemModelName",
-      "name": "ReportingGroup",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ReportingGroup-Get",
-      "slot": "response.field.Results",
-      "name": "ReportingGroup",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SalesByItem-Get",
-      "slot": "response.itemModelName",
-      "name": "SalesByItem",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SalesByItem-Get",
-      "slot": "response.field.Results",
-      "name": "SalesByItem",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/GET-SalesOrder-Export-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
@@ -25067,18 +25069,6 @@
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/POST-TopCustomersBySales-Get",
-      "slot": "response.itemModelName",
-      "name": "TopCustomersBySales",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopCustomersBySales-Get",
-      "slot": "response.field.Results",
-      "name": "TopCustomersBySales",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-TopPurchasedItems-Get",
       "slot": "response.itemModelName",
       "name": "TopPurchasedItem",
@@ -25176,10 +25166,10 @@
     }
   ],
   "operationReferenceStatistics": {
-    "modelReferenceCount": 1175,
+    "modelReferenceCount": 1185,
     "enumReferenceCount": 123,
     "schemaModelReferenceCount": 263,
-    "unresolvedReferenceCount": 101
+    "unresolvedReferenceCount": 91
   },
   "schemaModels": {
     "file": "schema-models.json",
