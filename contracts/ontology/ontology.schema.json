@@ -15,7 +15,9 @@
     "classes",
     "relations",
     "axioms",
-    "statistics"
+    "statistics",
+    "operationCatalog",
+    "duplicatePropertyNames"
   ],
   "properties": {
     "schemaVersion": {
@@ -260,7 +262,10 @@
         "serviceCount",
         "modelCount",
         "propertyCount",
-        "conceptCount"
+        "conceptCount",
+        "operationCount",
+        "schemaModelCount",
+        "duplicatePropertyNameCount"
       ],
       "properties": {
         "serviceCount": {
@@ -276,6 +281,97 @@
           "minimum": 0
         },
         "conceptCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operationCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "schemaModelCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicatePropertyNameCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "duplicatePropertyNames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "model",
+          "property",
+          "occurrences",
+          "indexBase",
+          "reason"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "property": {
+            "type": "string"
+          },
+          "occurrences": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2
+          },
+          "indexBase": {
+            "type": "integer",
+            "const": 0
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "operationCatalog": {
+      "type": "object",
+      "required": [
+        "index",
+        "schema",
+        "count",
+        "termIdPattern",
+        "contractChunks",
+        "schemaModels",
+        "schemaModelCount"
+      ],
+      "properties": {
+        "index": {
+          "type": "string"
+        },
+        "schema": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "termIdPattern": {
+          "type": "string"
+        },
+        "contractChunks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "schemaModels": {
+          "type": "string"
+        },
+        "schemaModelCount": {
           "type": "integer",
           "minimum": 0
         }
