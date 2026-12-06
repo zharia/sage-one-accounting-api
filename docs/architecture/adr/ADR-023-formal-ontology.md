@@ -18,7 +18,7 @@ Maintain a formal ontology as a separate semantic and structural layer:
 2. **Sage services and endpoint resource groupings** — source-defined service descriptions and the resource grouping used by the endpoint catalogue.
 3. **Sage resource models and enumerations** — exact captured property/type/flag structures and literal enum values.
 4. **API operations** — all discovered endpoints as first-class terms, including method, route, service, resource, request/response schema, auth, paging, OData, file handling and documented verification status.
-5. **Operation schema-name records** — response envelopes and projections discoverable from endpoint schema definitions but not present in the ResourceModel snapshots.
+5. **Operation schema-name records** — non-ResourceModel names found in endpoint schema definitions. They are classified as object schemas, primitive types, media types or framework types; the category does not imply a business-domain concept.
 
 The ontology is versioned, namespaced and machine-readable. The validator compares structural data against the committed source snapshots and endpoint catalogue. The validator is part of the mandatory `pnpm verify` path.
 
