@@ -33332,7 +33332,7 @@
         },
         {
           "name": "UID",
-          "type": "globally unique identifier",
+          "type": "string",
           "modelRef": null,
           "isCollection": false,
           "required": false,
@@ -34283,7 +34283,7 @@
         },
         {
           "name": "Date",
-          "type": "nullable date",
+          "type": "date",
           "modelRef": null,
           "isCollection": false,
           "required": false,
