@@ -8,13 +8,13 @@ description: Formal semantic definitions and verifiable accounting concepts for 
 
 The SDK's ontology makes its domain vocabulary explicit and distinguishes accounting meaning from Sage's API representation.
 
-[Read the ontology specification]({{ '/ontology/README/' | relative_url }})
+[Read the ontology specification](https://github.com/zharia/sage-one-accounting-api/blob/main/docs/ontology/README.md)
 
 The machine-readable ontology contains curated accounting concepts, the discovered Sage services and resource models, captured enumerations, property-level structure, reference edges, evidence status and unresolved references.
 
-- [Ontology data]({{ '/contracts/ontology/ontology.json' | relative_url }})
-- [JSON Schema]({{ '/contracts/ontology/ontology.schema.json' | relative_url }})
-- [Validator source]({{ '/scripts/ontology/validate-ontology.ts' | relative_url }})
+- [Ontology data](https://github.com/zharia/sage-one-accounting-api/blob/main/contracts/ontology/ontology.json)
+- [JSON Schema](https://github.com/zharia/sage-one-accounting-api/blob/main/contracts/ontology/ontology.schema.json)
+- [Validator source](https://github.com/zharia/sage-one-accounting-api/blob/main/scripts/ontology/validate-ontology.ts)
 
 Run the repository's ontology validation locally:
 
