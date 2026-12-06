@@ -21230,6 +21230,16 @@
       "target": "sage:model/OutstandingCustomerDocumentRequestModel"
     },
     {
+      "source": "sage:operation/POST-OutstandingCustomerDocument-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/OutstandingCustomerDocument"
+    },
+    {
+      "source": "sage:operation/POST-OutstandingCustomerDocument-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/OutstandingCustomerDocument"
+    },
+    {
       "source": "sage:operation/POST-OutstandingSupplierDocument-Get",
       "slot": "request.modelName",
       "target": "sage:model/OutstandingSupplierDocumentRequestModel"
@@ -22130,6 +22140,16 @@
       "target": "sage:model/SalesRepresentativeNote"
     },
     {
+      "source": "sage:operation/GET-ScheduleFrequency-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/ScheduleFrequency"
+    },
+    {
+      "source": "sage:operation/GET-ScheduleFrequency-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/ScheduleFrequency"
+    },
+    {
       "source": "sage:operation/GET-SecretarialCompanyRole-Get",
       "slot": "response.itemModelName",
       "target": "sage:model/SecretarialCompanyRole"
@@ -22770,6 +22790,16 @@
       "target": "sage:model/SupplierPurchaseHistoryRequestModel"
     },
     {
+      "source": "sage:operation/POST-SupplierPurchaseHistory-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/SupplierPurchaseHistory"
+    },
+    {
+      "source": "sage:operation/POST-SupplierPurchaseHistory-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/SupplierPurchaseHistory"
+    },
+    {
       "source": "sage:operation/GET-SupplierReturn-Get_includeDetail",
       "slot": "response.itemModelName",
       "target": "sage:model/SupplierReturn"
@@ -22913,6 +22943,16 @@
       "source": "sage:operation/POST-SupplierStatement-Get",
       "slot": "request.modelName",
       "target": "sage:model/SupplierStatementRequestModel"
+    },
+    {
+      "source": "sage:operation/POST-SupplierStatement-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/SupplierStatement"
+    },
+    {
+      "source": "sage:operation/POST-SupplierStatement-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/SupplierStatement"
     },
     {
       "source": "sage:operation/POST-SupplierTransactionListing-GetSupplierTransactionListingReportingDetail",
@@ -23960,14 +24000,44 @@
       "target": "sage:model/TopPurchasedItemRequestModel"
     },
     {
+      "source": "sage:operation/POST-TopPurchasedItems-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/TopPurchasedItem"
+    },
+    {
+      "source": "sage:operation/POST-TopPurchasedItems-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/TopPurchasedItem"
+    },
+    {
       "source": "sage:operation/POST-TopSellingItems-Get",
       "slot": "request.modelName",
       "target": "sage:model/TopSellingItemRequestModel"
     },
     {
+      "source": "sage:operation/POST-TopSellingItems-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/TopSellingItem"
+    },
+    {
+      "source": "sage:operation/POST-TopSellingItems-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/TopSellingItem"
+    },
+    {
       "source": "sage:operation/POST-TopSellingItemsByValueOnHand-Get",
       "slot": "request.modelName",
       "target": "sage:model/TopSellingItemByValueOnHandRequestModel"
+    },
+    {
+      "source": "sage:operation/POST-TopSellingItemsByValueOnHand-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/TopSellingItemByValueOnHand"
+    },
+    {
+      "source": "sage:operation/POST-TopSellingItemsByValueOnHand-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/TopSellingItemByValueOnHand"
     },
     {
       "source": "sage:operation/POST-TopSuppliersByOutstandingBalance-Get",
@@ -23988,6 +24058,16 @@
       "source": "sage:operation/POST-TopSuppliersByPurchases-Get",
       "slot": "request.modelName",
       "target": "sage:model/TopSuppliersByPurchasesRequestModel"
+    },
+    {
+      "source": "sage:operation/POST-TopSuppliersByPurchases-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/TopSuppliersByPurchases"
+    },
+    {
+      "source": "sage:operation/POST-TopSuppliersByPurchases-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/TopSuppliersByPurchases"
     },
     {
       "source": "sage:operation/POST-TrialBalance-Export",
@@ -24673,36 +24753,12 @@
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/POST-OutstandingCustomerDocument-Get",
-      "slot": "response.itemModelName",
-      "name": "OutstandingCustomerDocument",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-OutstandingCustomerDocument-Get",
-      "slot": "response.field.Results",
-      "name": "OutstandingCustomerDocument",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-PriceListingReport-Get",
       "slot": "response.field.PriceListReportLineItems",
       "name": "PriceListReportLineItem",
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/GET-ScheduleFrequency-Get",
-      "slot": "response.itemModelName",
-      "name": "ScheduleFrequency",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ScheduleFrequency-Get",
-      "slot": "response.field.Results",
-      "name": "ScheduleFrequency",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/GET-SecretarialStakeHolder-Get",
       "slot": "response.itemModelName",
       "name": "SecretarialStakeHolder",
@@ -24712,30 +24768,6 @@
       "source": "sage:operation/GET-SecretarialStakeHolder-Get",
       "slot": "response.field.Results",
       "name": "SecretarialStakeHolder",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierPurchaseHistory-Get",
-      "slot": "response.itemModelName",
-      "name": "SupplierPurchaseHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierPurchaseHistory-Get",
-      "slot": "response.field.Results",
-      "name": "SupplierPurchaseHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierStatement-Get",
-      "slot": "response.itemModelName",
-      "name": "SupplierStatement",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierStatement-Get",
-      "slot": "response.field.Results",
-      "name": "SupplierStatement",
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
@@ -24754,54 +24786,6 @@
       "source": "sage:operation/POST-TimeTrackingTimesheet-GetTimesheetSummaryDetail",
       "slot": "response.field.Results",
       "name": "TimeTrackingSummaryEntry",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopPurchasedItems-Get",
-      "slot": "response.itemModelName",
-      "name": "TopPurchasedItem",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopPurchasedItems-Get",
-      "slot": "response.field.Results",
-      "name": "TopPurchasedItem",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopSellingItems-Get",
-      "slot": "response.itemModelName",
-      "name": "TopSellingItem",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopSellingItems-Get",
-      "slot": "response.field.Results",
-      "name": "TopSellingItem",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopSellingItemsByValueOnHand-Get",
-      "slot": "response.itemModelName",
-      "name": "TopSellingItemByValueOnHand",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopSellingItemsByValueOnHand-Get",
-      "slot": "response.field.Results",
-      "name": "TopSellingItemByValueOnHand",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopSuppliersByPurchases-Get",
-      "slot": "response.itemModelName",
-      "name": "TopSuppliersByPurchases",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopSuppliersByPurchases-Get",
-      "slot": "response.field.Results",
-      "name": "TopSuppliersByPurchases",
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
@@ -24854,10 +24838,10 @@
     }
   ],
   "operationReferenceStatistics": {
-    "modelReferenceCount": 1185,
+    "modelReferenceCount": 1201,
     "enumReferenceCount": 123,
     "schemaModelReferenceCount": 315,
-    "unresolvedReferenceCount": 39
+    "unresolvedReferenceCount": 23
   },
   "schemaModels": {
     "file": "schema-models.json",
