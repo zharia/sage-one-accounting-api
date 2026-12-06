@@ -139,6 +139,18 @@
               "documentationUrl": {
                 "type": "string",
                 "format": "uri"
+              },
+              "queryParameters": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/apiParameter"
+                }
+              },
+              "pathParameters": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/apiParameter"
+                }
               }
             },
             "additionalProperties": false
@@ -574,10 +586,16 @@
                 "minLength": 1
               },
               "queryParameters": {
-                "type": "array"
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/apiParameter"
+                }
               },
               "pathParameters": {
-                "type": "array"
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/apiParameter"
+                }
               },
               "requestContentType": {
                 "type": [
@@ -1018,5 +1036,59 @@
       },
       "additionalProperties": false
     }
-  ]
+  ],
+  "$defs": {
+    "apiParameter": {
+      "type": "object",
+      "required": [
+        "name",
+        "type",
+        "modelRef",
+        "isCollection",
+        "required",
+        "readOnly",
+        "nullable",
+        "annotations",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modelRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "isCollection": {
+          "type": "boolean"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "readOnly": {
+          "type": "boolean"
+        },
+        "nullable": {
+          "type": "boolean"
+        },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
 }
