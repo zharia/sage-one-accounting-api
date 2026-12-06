@@ -6495,7 +6495,7 @@
     "ExchangeRateResponse": [
       {
         "name": "IsBaseCurrency",
-        "type": "bool",
+        "type": "boolean",
         "modelRef": null,
         "isCollection": false,
         "required": false,
@@ -6550,7 +6550,7 @@
       },
       {
         "name": "HasActivity",
-        "type": "bool",
+        "type": "boolean",
         "modelRef": null,
         "isCollection": false,
         "required": false,
@@ -6561,7 +6561,7 @@
       },
       {
         "name": "IsFutureRate",
-        "type": "bool",
+        "type": "boolean",
         "modelRef": null,
         "isCollection": false,
         "required": false,
@@ -6572,7 +6572,7 @@
       },
       {
         "name": "RateInverse",
-        "type": "decimal",
+        "type": "number",
         "modelRef": null,
         "isCollection": false,
         "required": false,
@@ -6583,7 +6583,7 @@
       },
       {
         "name": "OriginalRateInverse",
-        "type": "decimal",
+        "type": "number",
         "modelRef": null,
         "isCollection": false,
         "required": false,
@@ -6594,7 +6594,7 @@
       },
       {
         "name": "GroupId",
-        "type": "globally unique identifier",
+        "type": "string",
         "modelRef": null,
         "isCollection": false,
         "required": false,
@@ -6605,7 +6605,7 @@
       },
       {
         "name": "RateDate",
-        "type": "date",
+        "type": "string",
         "modelRef": null,
         "isCollection": false,
         "required": false,
@@ -6616,7 +6616,7 @@
       },
       {
         "name": "ExchangeRateId",
-        "type": "integer",
+        "type": "number",
         "modelRef": null,
         "isCollection": false,
         "required": false,
@@ -6627,7 +6627,7 @@
       },
       {
         "name": "CurrencyId",
-        "type": "integer",
+        "type": "number",
         "modelRef": null,
         "isCollection": false,
         "required": false,
@@ -6638,7 +6638,7 @@
       },
       {
         "name": "Rate",
-        "type": "decimal",
+        "type": "number",
         "modelRef": null,
         "isCollection": false,
         "required": false,
@@ -6649,7 +6649,7 @@
       },
       {
         "name": "OriginalRate",
-        "type": "decimal",
+        "type": "number",
         "modelRef": null,
         "isCollection": false,
         "required": false,
@@ -6660,7 +6660,7 @@
       },
       {
         "name": "HasManualRate",
-        "type": "bool",
+        "type": "boolean",
         "modelRef": null,
         "isCollection": false,
         "required": false,
@@ -6981,7 +6981,7 @@
     "ExchangeRateResponse": {
       "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ExchangeRates-Get_date_currencyIds",
       "retrievedAt": "2026-12-06T12:55:00Z",
-      "sourceKind": "endpoint-response-field-table-and-example"
+      "sourceKind": "endpoint-response-example"
     }
   },
   "enums": {
