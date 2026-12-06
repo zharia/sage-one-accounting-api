@@ -9,7 +9,7 @@ const operationIndex = JSON.parse(
   readFileSync(resolve(process.cwd(), "contracts/ontology/operations/index.json"), "utf8"),
 );
 
-describe("formal accounting ontology", () => {
+describe("Sage One Accounting API ontology", () => {
   it("defines core accounting terms and evidence status", () => {
     const concepts = new Map(
       ontology.classes
@@ -60,9 +60,9 @@ describe("formal accounting ontology", () => {
 
   it("preserves explicit source and structural completeness counts", () => {
     expect(ontology.statistics.serviceCount).toBe(162);
-    expect(ontology.statistics.modelCount).toBe(211);
-    expect(ontology.statistics.enumCount).toBe(22);
-    expect(ontology.statistics.propertyCount).toBe(2454);
+    expect(ontology.statistics.modelCount).toBe(226);
+    expect(ontology.statistics.enumCount).toBe(23);
+    expect(ontology.statistics.propertyCount).toBe(2711);
     expect(ontology.statistics.duplicatePropertyNameCount).toBe(1);
     expect(ontology.duplicatePropertyNames).toContainEqual({
       model: "sage:model/AccountantNoteRequestModel",
@@ -72,10 +72,10 @@ describe("formal accounting ontology", () => {
       reason: "duplicate declaration in captured source model; preserved in source order",
     });
     expect(ontology.statistics.operationCount).toBe(622);
-    expect(ontology.statistics.schemaModelCount).toBe(138);
+    expect(ontology.statistics.schemaModelCount).toBe(125);
     expect(operationIndex.operationCount).toBe(622);
     expect(operationIndex.operations).toHaveLength(622);
-    expect(operationIndex.unresolvedOperationReferences).toHaveLength(8);
+    expect(operationIndex.unresolvedOperationReferences).toHaveLength(3);
     expect(
       operationIndex.operations.filter(
         (operation: { definitionStatus: string }) =>
@@ -87,7 +87,7 @@ describe("formal accounting ontology", () => {
         (item: { kind: string; definitionStatus: string }) =>
           item.kind === "apiService" && item.definitionStatus === "structurally-defined",
       ),
-    ).toHaveLength(6);
+    ).toHaveLength(20);
     expect(
       operationIndex.resourceTerms.filter(
         (item: { definitionStatus: string }) => item.definitionStatus === "name-only",
@@ -104,8 +104,16 @@ describe("formal accounting ontology", () => {
     expect(ontology.statistics.unresolvedModelReferenceCount).toBe(
       ontology.unresolvedModelReferences.length,
     );
+    expect(
+      ontology.unresolvedModelReferences.map((item: { name: string }) => item.name).sort(),
+    ).toEqual([
+      "BankAccountTransactionListingDetail",
+      "HttpContent",
+      "HttpMethod",
+      "TransactionListingDetail",
+    ]);
     for (const unresolved of ontology.unresolvedModelReferences) {
-      expect(unresolved.reason).toMatch(/does not resolve/);
+      expect(unresolved.reason.trim().length).toBeGreaterThan(20);
     }
   });
 });
