@@ -33388,6 +33388,731 @@
           "description": ""
         }
       ]
+    },
+    {
+      "id": "sage:model/UserDefinedField",
+      "label": "UserDefinedField",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 14 captured fields (ID, UserDefinedType, TextField1, TextField2, TextField3, NumberField1, NumberField2, NumberField3, and 6 further fields). Sage API response item returned by GET /UserDefinedField/Get. The public response example exposes the user-defined-field identifier/type and three each of text, number, boolean and date-named value slots. The example serializes every value slot as a string, so the ontology preserves that observed wire type rather than inferring types from property names. The model is structurally-defined from the public endpoint response table/example, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-UserDefinedField-Get"
+      },
+      "properties": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "UserDefinedType",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "TextField1",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "TextField2",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "TextField3",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "NumberField1",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "NumberField2",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "NumberField3",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "BoolField1",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "BoolField2",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "BoolField3",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DateField1",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DateField2",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DateField3",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/TrialBalanceExportMapping",
+      "label": "TrialBalanceExportMapping",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 6 captured fields (ID, AccountId, AccountNumber, AccountTypeId, TrialBalanceAccountTypeId, ExportCode). Sage API response item returned by GET /TrialBalanceExportMapping/Get. The public response example exposes mapping identity, account identity/number, account type identifiers and export code. The model is structurally-defined from the public endpoint response table/example, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-TrialBalanceExportMapping-Get"
+      },
+      "properties": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "AccountId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "AccountNumber",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "AccountTypeId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "TrialBalanceAccountTypeId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "ExportCode",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/VAT201Data",
+      "label": "VAT201Data",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 6 captured fields (VatCode, VatCodeDescription, Total, Vat, VatType, SortInd). Sage API response item returned by POST /VAT201Report/Get. The public response table defines VAT code, code description, total, VAT amount, VAT type and sort index. The model is structurally-defined from the public endpoint response table/example, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-VAT201Report-Get"
+      },
+      "properties": [
+        {
+          "name": "VatCode",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "VatCodeDescription",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Total",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Vat",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "VatType",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "SortInd",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/PriceListReportLineItem",
+      "label": "PriceListReportLineItem",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 4 captured fields (AdditionalPriceListID, UnitPrice, UnitPriceInclusive, UnitPriceExclusive). Nested Sage API price-list report item shown in the Price Listing Report response example. It exposes an additional price-list identifier and inclusive/exclusive unit-price values. The model is structurally-defined from the public endpoint response table/example, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-PriceListingReport-Get"
+      },
+      "properties": [
+        {
+          "name": "AdditionalPriceListID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "UnitPrice",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "UnitPriceInclusive",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "UnitPriceExclusive",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/SecretarialStakeHolder",
+      "label": "SecretarialStakeHolder",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 30 captured fields (ID, Name, IDNumber, DateOfBirth, Nationality, TaxNumber, HasOwnership, OwnershipAppointmentDate, and 22 further fields). Sage API response item returned by GET /SecretarialStakeHolder/Get. The public response example exposes stakeholder identity, personal/tax details, ownership dates and amount, active/person flags, postal/physical/business addresses and contact details. The model is structurally-defined from the public endpoint response table/example, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-SecretarialStakeHolder-Get"
+      },
+      "properties": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "IDNumber",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DateOfBirth",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Nationality",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "TaxNumber",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "HasOwnership",
+          "type": "bool",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "OwnershipAppointmentDate",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "OwnershipResignationDate",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "OwnershipHoldingAmount",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Active",
+          "type": "bool",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "IsPerson",
+          "type": "bool",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PostalAddress01",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PostalAddress02",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PostalAddress03",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PostalAddress04",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PostalAddress05",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PhysicalAddress01",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PhysicalAddress02",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PhysicalAddress03",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PhysicalAddress04",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PhysicalAddress05",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "BusinessAddress01",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "BusinessAddress02",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "BusinessAddress03",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "BusinessAddress04",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "BusinessAddress05",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Telephone",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Mobile",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Email",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
     }
   ],
   "relations": [
@@ -34258,8 +34983,8 @@
   ],
   "statistics": {
     "serviceCount": 162,
-    "modelCount": 204,
-    "propertyCount": 2380,
+    "modelCount": 209,
+    "propertyCount": 2440,
     "conceptCount": 25,
     "unresolvedModelReferenceCount": 3,
     "enumCount": 22,
@@ -34267,10 +34992,10 @@
     "enumReferenceCount": 24,
     "operationCount": 622,
     "schemaModelCount": 138,
-    "operationModelReferenceCount": 1201,
+    "operationModelReferenceCount": 1212,
     "operationEnumReferenceCount": 123,
     "operationSchemaModelReferenceCount": 315,
-    "unresolvedOperationReferenceCount": 23,
+    "unresolvedOperationReferenceCount": 12,
     "duplicatePropertyNameCount": 1
   },
   "modelReferenceEdges": [
@@ -35020,10 +35745,10 @@
     ],
     "sampleJsonPolicy": "Excluded from the ontology because Sage sample payloads are illustrative, not normative model definitions.",
     "operationReferenceStatistics": {
-      "modelReferenceCount": 1201,
+      "modelReferenceCount": 1212,
       "enumReferenceCount": 123,
       "schemaModelReferenceCount": 315,
-      "unresolvedReferenceCount": 23
+      "unresolvedReferenceCount": 12
     },
     "schemaModels": "operations/schema-models.json",
     "schemaModelCount": 137
