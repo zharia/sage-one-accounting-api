@@ -547,8 +547,12 @@ const expectedSchemaModelList = [...expectedSchemaModels.values()].sort((a, b) =
   a.name.localeCompare(b.name),
 );
 assert.deepEqual(
-  schemaModelDocument.models.map(({ definition: _definition, ...item }) => item),
-  expectedSchemaModelList.map(({ definition: _definition, ...item }) => item),
+  schemaModelDocument.models.map(
+    ({ definition: _definition, ...item }) => item,
+  ),
+  expectedSchemaModelList.map(
+    ({ definition: _definition, ...item }) => item,
+  ),
   "Operation schema model structure drift",
 );
 for (const item of schemaModelDocument.models) {
