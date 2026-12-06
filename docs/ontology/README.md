@@ -124,6 +124,12 @@ The validator is intentionally strict about internal consistency and intentional
 The ontology is not a synonym dictionary or a loose glossary. It is the checkable contract between domain language, source evidence and software representation.
 
 
-## Verification
+## M011 acceptance and verification
 
-The public Sage API v2.0.0 alignment audit passes full Nix verification and the Node 24/26 CI matrix on [commit 2b2feb9](https://github.com/zharia/sage-one-accounting-api/commit/2b2feb901110e0c54c62cbc7986c0afaa2a0ee96) ([CI run 47651433031](https://github.com/zharia/sage-one-accounting-api/actions/runs/47651433031)). Security and Documentation workflows pass on the same head ([47651432901](https://github.com/zharia/sage-one-accounting-api/actions/runs/47651432901), [47651432937](https://github.com/zharia/sage-one-accounting-api/actions/runs/47651432937)).
+M011 was accepted and merged to main in [PR #19](https://github.com/zharia/sage-one-accounting-api/pull/19), merge commit [f3664ab](https://github.com/zharia/sage-one-accounting-api/commit/f3664ab). The API-alignment audit passed Nix verification and the Node 24/26 CI matrix on [commit 2b2feb9](https://github.com/zharia/sage-one-accounting-api/commit/2b2feb901110e0c54c62cbc7986c0afaa2a0ee96) ([CI run 47651433031](https://github.com/zharia/sage-one-accounting-api/actions/runs/47651433031)); Security and Documentation workflows passed on that audit head ([47651432901](https://github.com/zharia/sage-one-accounting-api/actions/runs/47651432901), [47651432937](https://github.com/zharia/sage-one-accounting-api/actions/runs/47651432937)). PR #19 is the accepted integration point.
+
+### Remaining source gaps
+
+The unresolved registers are intentional. Three operation-schema references remain across BankAccountTransactionListingDetail and TransactionListingDetail; four resource-property references remain for BankAccountTransactionListingDetail, TransactionListingDetail, HttpContent and HttpMethod. Do not infer nested fields or framework semantics from names. Reopen only when a primary Sage source or sufficiently explicit controlled live evidence becomes available. The ontology's role is to make unknowns inspectable, not to conceal them with plausible-looking definitions.
+
+M011 acceptance is not live API verification. All 622 operations being represented in the ontology does not mean all 622 have been exercised against Sage. Live compatibility remains M008 WP008.4; engineering-quality hardening remains M010; the stable SDK release remains gated by M008 and M010 acceptance.
