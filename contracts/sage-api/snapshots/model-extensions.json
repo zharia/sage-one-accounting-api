@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "apiVersion": "2.0.0",
   "note": "Additive Sage API model discovery. ResourceModel field tables and enumeration tables are admitted directly. Where a ResourceModel page is unavailable, public endpoint response field tables/examples may supply a structurally-defined response model; such models retain endpoint-page provenance and are not promoted to source-defined prose definitions. Unresolved pages remain reported rather than guessed.",
-  "generatedAt": "2026-11-29T16:59:04.959Z",
+  "generatedAt": "2026-12-06T13:00:00Z",
   "models": {
     "AccountBalance": [
       {
@@ -7894,8 +7894,7 @@
       ],
       "source": {
         "url": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TaxReportingType",
-        "retrievedAt": "2026-12-06T12:55:00Z",
-        "sha256": ""
+        "retrievedAt": "2026-12-06T12:55:00Z"
       }
     }
   },
