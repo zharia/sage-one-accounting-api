@@ -60,9 +60,9 @@ describe("formal accounting ontology", () => {
 
   it("preserves explicit source and structural completeness counts", () => {
     expect(ontology.statistics.serviceCount).toBe(162);
-    expect(ontology.statistics.modelCount).toBe(180);
+    expect(ontology.statistics.modelCount).toBe(211);
     expect(ontology.statistics.enumCount).toBe(22);
-    expect(ontology.statistics.propertyCount).toBe(2200);
+    expect(ontology.statistics.propertyCount).toBe(2454);
     expect(ontology.statistics.duplicatePropertyNameCount).toBe(1);
     expect(ontology.duplicatePropertyNames).toContainEqual({
       model: "sage:model/AccountantNoteRequestModel",
@@ -72,9 +72,27 @@ describe("formal accounting ontology", () => {
       reason: "duplicate declaration in captured source model; preserved in source order",
     });
     expect(ontology.statistics.operationCount).toBe(622);
-    expect(ontology.statistics.schemaModelCount).toBe(137);
+    expect(ontology.statistics.schemaModelCount).toBe(138);
     expect(operationIndex.operationCount).toBe(622);
     expect(operationIndex.operations).toHaveLength(622);
+    expect(operationIndex.unresolvedOperationReferences).toHaveLength(8);
+    expect(
+      operationIndex.operations.filter(
+        (operation: { definitionStatus: string }) =>
+          operation.definitionStatus === "structurally-defined",
+      ),
+    ).toHaveLength(45);
+    expect(
+      ontology.classes.filter(
+        (item: { kind: string; definitionStatus: string }) =>
+          item.kind === "apiService" && item.definitionStatus === "structurally-defined",
+      ),
+    ).toHaveLength(6);
+    expect(
+      operationIndex.resourceTerms.filter(
+        (item: { definitionStatus: string }) => item.definitionStatus === "name-only",
+      ),
+    ).toHaveLength(0);
     expect(operationIndex.serviceOperationEdges).toHaveLength(622);
     expect(operationIndex.resourceOperationEdges).toHaveLength(622);
     expect(
