@@ -211,9 +211,10 @@ const validateDeclaredShape = (
 ): void => {
   const alternatives = schema["oneOf"] as Record<string, unknown>[] | undefined;
   if (alternatives) {
-    const selected = alternatives.find((alternative) =>
-      value === null ? alternative["type"] === "null" : alternative["type"] === "object",
-    );
+    const selected = alternatives.find((alternative) => {
+      if (value === null) return alternative["type"] === "null";
+      return alternative["type"] === "object";
+    });
     assert.ok(selected, `No matching schema alternative at ${path}`);
     validateDeclaredShape(selected, value, path);
     return;
@@ -221,38 +222,44 @@ const validateDeclaredShape = (
 
   if (Array.isArray(value)) {
     const itemSchema = schema["items"] as Record<string, unknown> | undefined;
-    if (itemSchema)
-      value.forEach((item, index) =>
-        validateDeclaredShape(itemSchema, item, `${path}[${index}]`),
-      );
+    if (itemSchema) {
+      value.forEach((item, index) => {
+        validateDeclaredShape(itemSchema, item, `${path}[${index}]`);
+      });
+    }
     return;
   }
 
   if (typeof value !== "object" || value === null) return;
   const document = value as Record<string, unknown>;
   const properties = (schema["properties"] ?? {}) as Record<string, Record<string, unknown>>;
-  for (const key of (schema["required"] ?? []) as string[])
+  for (const key of (schema["required"] ?? []) as string[]) {
     assert.ok(Object.hasOwn(document, key), `Missing required property ${path}.${key}`);
-  if (schema["additionalProperties"] === false)
-    for (const key of Object.keys(document))
+  }
+  if (schema["additionalProperties"] === false) {
+    for (const key of Object.keys(document)) {
       assert.ok(Object.hasOwn(properties, key), `Undeclared property ${path}.${key}`);
+    }
+  }
   for (const [key, child] of Object.entries(document)) {
     const childSchema = properties[key];
-    if (childSchema) validateDeclaredShape(childSchema, child, `${path}.${key}`);
+    if (childSchema) {
+      validateDeclaredShape(childSchema, child, `${path}.${key}`);
+    }
   }
 };
 
 validateDeclaredShape(ontologySchema, ontology, "ontology");
-const operationIndexSchema = operationSchema.oneOf.find((item) =>
-  (item["properties"] as Record<string, Record<string, unknown>>)["kind"]?.["const"] ===
-  "operationCatalogue",
-);
+const operationIndexSchema = operationSchema.oneOf.find((item) => {
+  const properties = item["properties"] as Record<string, Record<string, unknown>>;
+  return properties["kind"]?.["const"] === "operationCatalogue";
+});
 assert.ok(operationIndexSchema, "Missing operation catalogue schema branch");
 validateDeclaredShape(operationIndexSchema, operationIndex, "operation index");
-const schemaModelsSchema = operationSchema.oneOf.find((item) =>
-  (item["properties"] as Record<string, Record<string, unknown>>)["kind"]?.["const"] ===
-  "operationSchemaModels",
-);
+const schemaModelsSchema = operationSchema.oneOf.find((item) => {
+  const properties = item["properties"] as Record<string, Record<string, unknown>>;
+  return properties["kind"]?.["const"] === "operationSchemaModels";
+});
 assert.ok(schemaModelsSchema, "Missing schema-model catalogue schema branch");
 validateDeclaredShape(schemaModelsSchema, schemaModelDocument, "schema models");
 
@@ -558,11 +565,10 @@ for (const chunkInfo of operationIndex.chunks) {
   const chunk = readJson<{ operations: OperationContract[] }>(
     `contracts/ontology/operations/${chunkInfo.file}`,
   );
-  const contractSchema = operationSchema.oneOf.find(
-    (item) =>
-      (item["properties"] as Record<string, Record<string, unknown>>)["kind"]?.["const"] ===
-      "operationContracts",
-  );
+  const contractSchema = operationSchema.oneOf.find((item) => {
+    const properties = item["properties"] as Record<string, Record<string, unknown>>;
+    return properties["kind"]?.["const"] === "operationContracts";
+  });
   assert.ok(contractSchema, "Missing operation contract schema branch");
   validateDeclaredShape(contractSchema, chunk, chunkInfo.file);
   assert.equal(chunk.operations.length, chunkInfo.count);
