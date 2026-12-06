@@ -24459,2325 +24459,2208 @@
   ],
   "unresolvedOperationReferences": [
     {
-      "source": "sage:operation/GET-Account-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccount",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Account-GetPayrollTypeOfAccounts",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccount",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Account-GetServiceAccounts",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccount",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Account-GetWithSystemAccounts",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccount",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Account-GetAccountsByCategoryId-id",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccount",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Account-GetChartofAccounts",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccount",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-AccountantEvent-GetEventsInDateRange",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountantEvent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-AccountantEvent-GetEventsInDateRange",
       "slot": "response.itemModelName",
       "name": "AccountantEvent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-AccountantEvent-GetEventsInDateRange",
       "slot": "response.field.Results",
       "name": "AccountantEvent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountantNote-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountantNote",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountantNote-GetLatest_count",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountantNote",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-AccountantNoteAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-AccountantNoteAttachment-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-AccountantNoteAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountantNoteAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-AccountantNoteAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountantTask-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountantTask",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-AccountantTask-GetTasksForSpecificDate",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountantTask",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountantTask-GetLatest_count",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountantTask",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountantTaskRecurrence-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountantTaskRecurrence",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-AccountBalance-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountBalance",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountBalance-GetAccountBudgetsById_budgetId",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountBalance",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountBalance-GetAccountBudgets",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfBudgetAccountBalance",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-AccountBalance-GetAccountBudgets",
       "slot": "response.itemModelName",
       "name": "BudgetAccountBalance",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-AccountBalance-GetAccountBudgets",
       "slot": "response.field.Results",
       "name": "BudgetAccountBalance",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountCategory-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountCategory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountNote-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountNote",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-AccountNoteAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-AccountNoteAttachment-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-AccountNoteAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountNoteAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-AccountNoteAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountOpeningBalance-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountOpeningBalance",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountPayment-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountPayment",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountReceipt-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountReceipt",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AdditionalItemPrice-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAdditionalItemPrice",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AdditionalPriceList-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAdditionalPriceList",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-AdditionalPriceList-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAdditionalPriceList",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-AdditionalPriceList-AllowDelete",
-      "slot": "response.modelName",
-      "name": "boolean",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Allocation-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAllocation",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-Allocation-GetCustomerAllocationsAndOutstandingDocuments",
-      "slot": "response.modelName",
-      "name": "AllocatedCustomerDocument",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-Allocation-GetCustomerAllocationsAndOutstandingDocuments",
-      "slot": "response.itemModelName",
-      "name": "AllocatedCustomerDocument",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-Allocation-GetSupplierAllocationsAndOutstandingDocuments",
-      "slot": "response.modelName",
-      "name": "AllocatedSupplierDocument",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-Allocation-GetSupplierAllocationsAndOutstandingDocuments",
-      "slot": "response.itemModelName",
-      "name": "AllocatedSupplierDocument",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AnalysisCategory-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAnalysisCategory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-AnalysisCategory-AllowDelete",
-      "slot": "response.modelName",
-      "name": "boolean",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AnalysisType-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAnalysisType",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Asset-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAsset",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AssetCategory-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAssetCategory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AssetLocation-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAssetLocation",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AssetNote-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAssetNote",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-BalanceSheet-Get",
-      "slot": "response.modelName",
-      "name": "BalanceSheetReportingLevel",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-BalanceSheet-Get",
-      "slot": "response.itemModelName",
-      "name": "BalanceSheetReportingLevel",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-BalanceSheet-Get",
-      "slot": "response.field.Children",
-      "name": "BalanceSheetReportingLevel",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-BankAccount-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfBankAccount",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-BankAccountCategory-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-BankAccountCategory-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-BankAccountCategory-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfBankAccountCategory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-BankAccountNote-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfAccountNote",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-BankAccountNoteAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-BankAccountNoteAttachment-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-BankAccountNoteAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-BankAccountNoteAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-BankAccountNoteAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-BankAccountOpeningBalance-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfBankAccountOpeningBalance",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-BankAccountTransactionListing-GetBankAccountTransactionListingReportingDetail",
-      "slot": "response.modelName",
-      "name": "BankAccountTransactionListing",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-BankAccountTransactionListing-GetBankAccountTransactionListingReportingDetail",
-      "slot": "response.itemModelName",
-      "name": "BankAccountTransactionListing",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-BankAccountTransactionListing-GetBankAccountTransactionListingReportingDetail",
       "slot": "response.field.Transactions",
       "name": "BankAccountTransactionListingDetail",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-BankImportMapping-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfBankImportMapping",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-BankStatementTransaction-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfBankStatementTransaction",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-BankStatementTransaction-Get",
       "slot": "response.itemModelName",
       "name": "BankStatementTransaction",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-BankStatementTransaction-Get",
       "slot": "response.field.Results",
       "name": "BankStatementTransaction",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-BankTransaction-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfBaseBankTransaction",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-BankTransactionAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-BankTransactionAttachment-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-BankTransactionAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-BankTransactionAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-BankTransactionAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-BASReport-Get",
       "slot": "response.field.TaxReportingType",
       "name": "TaxReportingType",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Budget-Get_includeDetail",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfBudget",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
       "slot": "response.field.Periods",
       "name": "PeriodGrouping",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
       "slot": "response.field.SalesLines",
       "name": "ComparativeProfitAndLossStatementLine",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
       "slot": "response.field.CostOfSalesLines",
       "name": "ComparativeProfitAndLossStatementLine",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
       "slot": "response.field.OtherIncomeLines",
       "name": "ComparativeProfitAndLossStatementLine",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
       "slot": "response.field.ExpenseLines",
       "name": "ComparativeProfitAndLossStatementLine",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CashMovement-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCashMovement",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-CashMovement-Get",
       "slot": "response.itemModelName",
       "name": "CashMovement",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-CashMovement-Get",
       "slot": "response.field.Results",
       "name": "CashMovement",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-City-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCity",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Company-Get_includeStatus",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCompany",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Company-GetUserCompanyCount",
-      "slot": "response.modelName",
-      "name": "number",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CompanyEntityType-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCompanyEntityType",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CompanyNote-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCompanyNote",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CompanyNote-GetCompanyNotes-id",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCompanyNote",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/DELETE-CoreTokens-Delete_token",
-      "slot": "response.modelName",
-      "name": "IHttpActionResult",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CRMActivity-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCRMActivity",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CRMActivityCategory-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCRMActivityCategory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Currency-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCurrencyResponse",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-Currency-Get",
       "slot": "response.itemModelName",
       "name": "CurrencyResponse",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-Currency-Get",
       "slot": "response.field.Results",
       "name": "CurrencyResponse",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Currency-Get-id",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCurrencyResponse",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-Currency-Get-id",
       "slot": "response.itemModelName",
       "name": "CurrencyResponse",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-Currency-Get-id",
       "slot": "response.field.Results",
       "name": "CurrencyResponse",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Customer-Get_includeSalesRepDetails",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCustomer",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerAdditionalContactDetail-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCustomerAdditionalContactDetail",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerAdditionalContactOptions-SaveList",
-      "slot": "response.modelName",
-      "name": "IHttpActionResult",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerAdjustment-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCustomerAdjustment",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-CustomerAgeing-GetSummary",
       "slot": "response.field.AgeingTransactions",
       "name": "AgeingTransaction",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerAgeing-GetDetail",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCustomerAgeing",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerCategory-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCustomerCategory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerNote-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCustomerNote",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerNoteAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerNoteAttachment-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-CustomerNoteAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerNoteAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-CustomerNoteAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerOpeningBalance-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCustomerOpeningBalance",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerReceipt-Get_includeCustomerDetails_includeBankAccountDetails",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCustomerReceipt",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerReceipt-Export-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-CustomerReceipt-Export-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerReturn-Get_includeDetail_includeCustomerDetails",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCustomerReturn",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerReturn-Export-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-CustomerReturn-Export-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerReturnAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerReturnAttachment-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-CustomerReturnAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerReturnAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-CustomerReturnAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerSalesHistory-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCustomerSalesHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-CustomerSalesHistory-Get",
       "slot": "response.itemModelName",
       "name": "CustomerSalesHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-CustomerSalesHistory-Get",
       "slot": "response.field.Results",
       "name": "CustomerSalesHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerStatement-Export",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-CustomerStatement-Export",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerTransactionListing-GetCustomerTransactionListingReportingDetail",
-      "slot": "response.modelName",
-      "name": "TransactionListing",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerTransactionListing-GetCustomerTransactionListingReportingDetail",
-      "slot": "response.itemModelName",
-      "name": "TransactionListing",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-CustomerTransactionListing-GetCustomerTransactionListingReportingDetail",
       "slot": "response.field.Transactions",
       "name": "TransactionListingDetail",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerWriteOff-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCustomerWriteOff",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerZone-GetCustomerZoneInvoiceUrl",
-      "slot": "response.modelName",
-      "name": "string",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerZone-GetCustomerZoneQuoteUrl",
-      "slot": "response.modelName",
-      "name": "string",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-DashboardDebtorsManager-GetDashboardTiles",
-      "slot": "response.modelName",
-      "name": "IHttpActionResult",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-DashboardDebtorsManager-GetDashboardReminders",
-      "slot": "response.modelName",
-      "name": "IHttpActionResult",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-DashboardDebtorsManager-GetLongestOverdue",
-      "slot": "response.modelName",
-      "name": "IHttpActionResult",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-DateFormat-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfDateFormat",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-DetailedLedgerTransaction-Get",
-      "slot": "response.modelName",
-      "name": "DetailedLedgerTransaction",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-DetailedLedgerTransaction-Get",
-      "slot": "response.itemModelName",
-      "name": "DetailedLedgerTransaction",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/DELETE-DocumentFileAttachment-Delete",
-      "slot": "response.modelName",
-      "name": "string",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-DocumentHeaderNote-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfDocumentHeaderNote",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-DocumentHistory-Get_documentHeaderId_documentTypeId",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfDocumentHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-DocumentHistory-Get_documentHeaderId_documentTypeId",
       "slot": "response.itemModelName",
       "name": "DocumentHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-DocumentHistory-Get_documentHeaderId_documentTypeId",
       "slot": "response.field.Results",
       "name": "DocumentHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-DocumentMessage-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfDocumentMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-DocumentNumber-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfDocumentNumber",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-DocumentUserDefinedFields-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfDocumentUserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-DocumentUserDefinedFields-Get",
       "slot": "response.itemModelName",
       "name": "DocumentUserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-DocumentUserDefinedFields-Get",
       "slot": "response.field.Results",
       "name": "DocumentUserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-DocumentUserDefinedFields-GetEntries",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfDocumentUserDefinedFieldsEntry",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-EmailSignatureTemplate-Get_includeDefaults",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfEmailSignatureTemplate",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-EmailSignatureTemplate-EmailSignatureTemplateInUse-id",
-      "slot": "response.modelName",
-      "name": "boolean",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-EmailTemplatePlaceHolder-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfEmailTemplatePlaceHolder",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-EmailTemplatePlaceHolder-Get",
       "slot": "response.itemModelName",
       "name": "EmailTemplatePlaceHolder",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-EmailTemplatePlaceHolder-Get",
       "slot": "response.field.Results",
       "name": "EmailTemplatePlaceHolder",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ExchangeRates-Get_date_currencyIds",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfExchangeRateResponse",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-ExchangeRates-Get_date_currencyIds",
       "slot": "response.itemModelName",
       "name": "ExchangeRateResponse",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-ExchangeRates-Get_date_currencyIds",
       "slot": "response.field.Results",
       "name": "ExchangeRateResponse",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-FinalAccounts-LinkToFinalAccountsOnlineByCompanyId_companyId",
-      "slot": "response.modelName",
-      "name": "string",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-FinalAccounts-LinkToFinalAccountsOnline",
-      "slot": "response.modelName",
-      "name": "string",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-FinancialYear-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfFinancialYear",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-FinancialYear-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-FinancialYear-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-FinancialYear-AddNextFinancialYear",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-FinancialYear-AddNextFinancialYear",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-IncomeVsExpense-Get",
       "slot": "response.field.Periods",
       "name": "IncomeVsExpensesPeriodGrouping",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Item-Get_includeAdditionalItemPrices_includeAttachments",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ItemAdjustment-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfItemAdjustment",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ItemAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-ItemAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-ItemAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-ItemAttachment-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-ItemAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ItemBundle-Get_includeDetail",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfItemBundle",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ItemCategory-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfItemCategory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-ItemMovement-Get",
-      "slot": "response.modelName",
-      "name": "ItemMovement",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-ItemMovement-Get",
-      "slot": "response.itemModelName",
-      "name": "ItemMovement",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ItemNote-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfItemNote",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-ItemNoteAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ItemNoteAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-ItemNoteAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ItemOpeningBalance-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfItemOpeningBalance",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ItemReportGroup-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfItemReportGroup",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-ItemReportGroup-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-ItemReportGroup-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-JournalEntry-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfJournalEntry",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-Localization-Get",
-      "slot": "request.modelName",
-      "name": "number",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-Localization-Get",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-Localization-Get",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-Login-Validate",
-      "slot": "response.modelName",
-      "name": "boolean",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-OutstandingCustomerDocument-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfOutstandingCustomerDocument",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-OutstandingCustomerDocument-Get",
       "slot": "response.itemModelName",
       "name": "OutstandingCustomerDocument",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-OutstandingCustomerDocument-Get",
       "slot": "response.field.Results",
       "name": "OutstandingCustomerDocument",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-OutstandingSupplierDocument-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfOutstandingSupplierDocument",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-Payroll-ReceivePayrollWebhook",
-      "slot": "request.modelName",
-      "name": "Object",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-Payroll-ReceivePayrollWebhook",
-      "slot": "response.modelName",
-      "name": "IHttpActionResult",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-PriceListingReport-Get",
-      "slot": "response.modelName",
-      "name": "PriceListReportLine",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-PriceListingReport-Get",
-      "slot": "response.itemModelName",
-      "name": "PriceListReportLine",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-PriceListingReport-Get",
       "slot": "response.field.PriceListReportLineItems",
       "name": "PriceListReportLineItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ProcessBankAndCreditCardMapping-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfProcessBankAndCreditCardMapping",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-ProfitAndLoss-Get",
-      "slot": "response.modelName",
-      "name": "ProfitAndLossReportingLevel",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-ProfitAndLoss-Get",
-      "slot": "response.itemModelName",
-      "name": "ProfitAndLossReportingLevel",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-ProfitAndLoss-Get",
-      "slot": "response.field.Children",
-      "name": "ProfitAndLossReportingLevel",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-PurchaseOrder-Get_includeDetail_includeSupplierDetails",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfPurchaseOrder",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-PurchaseOrder-Export-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-PurchaseOrder-Export-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-PurchaseOrderAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-PurchaseOrderAttachment-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-PurchaseOrderAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-PurchaseOrderAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-PurchaseOrderAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-PurchasesByItem-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfPurchasesByItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Quote-Get_includeDetail_includeCustomerDetails",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfQuote",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Quote-Export-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-Quote-Export-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-QuoteAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-QuoteAttachment-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-QuoteAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-QuoteAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-QuoteAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-RecurringJournal-Get_includeDetail",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfRecurringJournal",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/DELETE-RecurringJournal-Delete-id",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/DELETE-RecurringJournal-Delete-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ReportingGroup-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfReportingGroup",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-ReportingGroup-Get",
       "slot": "response.itemModelName",
       "name": "ReportingGroup",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-ReportingGroup-Get",
       "slot": "response.field.Results",
       "name": "ReportingGroup",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SalesByItem-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSalesByItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-SalesByItem-Get",
       "slot": "response.itemModelName",
       "name": "SalesByItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-SalesByItem-Get",
       "slot": "response.field.Results",
       "name": "SalesByItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SalesBySalesRepresentative-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSalesBySalesRepresentative",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SalesOrder-Get_includeDetail_includeCustomerDetails",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSalesOrder",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SalesOrder-Export-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-SalesOrder-Export-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SalesOrderAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SalesOrderAttachment-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-SalesOrderAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SalesOrderAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-SalesOrderAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SalesRepresentative-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSalesRepresentative",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SalesRepresentative-HasActivity-id",
-      "slot": "response.modelName",
-      "name": "boolean",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SalesRepresentativeNote-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSalesRepresentativeNote",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ScheduleFrequency-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfScheduleFrequency",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-ScheduleFrequency-Get",
       "slot": "response.itemModelName",
       "name": "ScheduleFrequency",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-ScheduleFrequency-Get",
       "slot": "response.field.Results",
       "name": "ScheduleFrequency",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SecretarialCompanyRole-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSecretarialCompanyRole",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SecretarialShareClass-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSecretarialShareClass",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SecretarialShareholder-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSecretarialShareholder",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SecretarialStakeHolder-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSecretarialStakeHolder",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-SecretarialStakeHolder-Get",
       "slot": "response.itemModelName",
       "name": "SecretarialStakeHolder",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-SecretarialStakeHolder-Get",
       "slot": "response.field.Results",
       "name": "SecretarialStakeHolder",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Supplier-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSupplier",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierAdditionalContactDetail-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSupplierAdditionalContactDetail",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierAdjustment-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSupplierAdjustment",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-SupplierAgeing-GetSummary",
       "slot": "response.field.AgeingTransactions",
       "name": "AgeingTransaction",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierAgeing-GetDetail",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSupplierAgeing",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierBankDetail-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSupplierBankDetail",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierCategory-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSupplierCategory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierInvoice-Get_includeDetail_includeSupplierDetails",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSupplierInvoice",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierInvoice-Export-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-SupplierInvoice-Export-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierInvoiceAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierInvoiceAttachment-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-SupplierInvoiceAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierInvoiceAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-SupplierInvoiceAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierNote-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSupplierNote",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierNoteAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierNoteAttachment-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-SupplierNoteAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierNoteAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-SupplierNoteAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierOpeningBalance-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSupplierOpeningBalance",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierPayment-Get_includeSupplierDetails_includeBankAccountDetails",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSupplierPayment",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierPayment-Export-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-SupplierPayment-Export-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierPurchaseHistory-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSupplierPurchaseHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-SupplierPurchaseHistory-Get",
       "slot": "response.itemModelName",
       "name": "SupplierPurchaseHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-SupplierPurchaseHistory-Get",
       "slot": "response.field.Results",
       "name": "SupplierPurchaseHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierReturn-Get_includeDetail",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSupplierReturn",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierReturn-Export-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-SupplierReturn-Export-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierReturnAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierReturnAttachment-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-SupplierReturnAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierReturnAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-SupplierReturnAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierStatement-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSupplierStatement",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-SupplierStatement-Get",
       "slot": "response.itemModelName",
       "name": "SupplierStatement",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-SupplierStatement-Get",
       "slot": "response.field.Results",
       "name": "SupplierStatement",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierTransactionListing-GetSupplierTransactionListingReportingDetail",
-      "slot": "response.modelName",
-      "name": "TransactionListing",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierTransactionListing-GetSupplierTransactionListingReportingDetail",
-      "slot": "response.itemModelName",
-      "name": "TransactionListing",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-SupplierTransactionListing-GetSupplierTransactionListingReportingDetail",
       "slot": "response.field.Transactions",
       "name": "TransactionListingDetail",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupportLoginAudit-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-SupportLoginAudit-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TakeOnBalance-Get",
-      "slot": "request.modelName",
-      "name": "string",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TaxAdjustment-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTaxAdjustment",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/DELETE-TaxAdjustment-Delete-id",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/DELETE-TaxAdjustment-Delete-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TaxInvoice-Get_includeDetail_includeCustomerDetails",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTaxInvoice",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TaxInvoice-Export-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-TaxInvoice-Export-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TaxInvoiceAttachment-Save",
-      "slot": "request.modelName",
-      "name": "multipart/form-data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TaxInvoiceAttachment-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TaxInvoiceAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TaxInvoiceAttachment-Download-id",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-TaxInvoiceAttachment-Download-id",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TaxPeriod-HasUnreportedTransactions",
-      "slot": "response.modelName",
-      "name": "boolean",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TaxPeriod-HasPreviousTransactions",
-      "slot": "request.modelName",
-      "name": "string",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TaxPeriod-HasPreviousTransactions",
-      "slot": "response.modelName",
-      "name": "boolean",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TaxPeriod-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTaxPeriod",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TaxType-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTaxType",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Test-Get",
-      "slot": "response.modelName",
-      "name": "IHttpActionResult",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Test-Policy",
-      "slot": "response.modelName",
-      "name": "IHttpActionResult",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingCustomer-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCustomer",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingExpense-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTimeTrackingExpense",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingExpense-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TimeTrackingExpense-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-Get_includeDetail",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTimeTrackingProject",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingProject-GetByIdsWithTasks",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTimeTrackingProject",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectListingSummary",
-      "slot": "response.modelName",
-      "name": "TimeTrackingProjectListingSummary",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectListingSummary",
-      "slot": "response.itemModelName",
-      "name": "TimeTrackingProjectListingSummary",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetActiveProjects",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTimeTrackingProject",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingProject-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TimeTrackingProject-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectInvoices-id",
-      "slot": "response.modelName",
-      "name": "TimeTrackingProjectInvoice",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectInvoices-id",
-      "slot": "response.itemModelName",
-      "name": "TimeTrackingProjectInvoice",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectExpenses-id",
-      "slot": "response.modelName",
-      "name": "TimeTrackingExpenseExtended",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectExpenses-id",
-      "slot": "response.itemModelName",
-      "name": "TimeTrackingExpenseExtended",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectSummary-id_methodId",
-      "slot": "response.modelName",
-      "name": "TimeTrackingProjectSummary",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectSummary-id_methodId",
-      "slot": "response.itemModelName",
-      "name": "TimeTrackingProjectSummary",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingTask-Get_includeProjectTasks",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTimeTrackingTask",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingTask-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TimeTrackingTask-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingTask-SaveAndUpdateProjectTaskRate",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TimeTrackingTask-SaveAndUpdateProjectTaskRate",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingTask-CheckForRecurringInvoices-id",
-      "slot": "response.modelName",
-      "name": "boolean",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingTask-CheckForRecurringInvoicesByTasksAndProject",
-      "slot": "response.modelName",
-      "name": "boolean",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingTimesheet-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTimeTrackingTimesheet",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingTimesheet-Save",
-      "slot": "response.modelName",
-      "name": "HttpResponseMessage",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TimeTrackingTimesheet-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingTimesheet-GetWeeklyByDateAndUser",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTimeTrackingTimesheet",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingTimesheet-GetWeeklyByDate",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTimeTrackingTimesheet",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingTimesheet-GetWrittenOffByProjects",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTimeTrackingTimesheet",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingTimesheet-GetTimesheetSummaryDetail",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTimeTrackingSummaryEntry",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TimeTrackingTimesheet-GetTimesheetSummaryDetail",
       "slot": "response.itemModelName",
       "name": "TimeTrackingSummaryEntry",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TimeTrackingTimesheet-GetTimesheetSummaryDetail",
       "slot": "response.field.Results",
       "name": "TimeTrackingSummaryEntry",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingUser-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTimeTrackingUser",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ToDoList-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfToDoListItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-ToDoList-Get",
       "slot": "response.itemModelName",
       "name": "ToDoListItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-ToDoList-Get",
       "slot": "response.field.Results",
       "name": "ToDoListItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopCustomersByOutstandingBalance-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfCustomer",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopCustomersBySales-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTopCustomersBySales",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TopCustomersBySales-Get",
       "slot": "response.itemModelName",
       "name": "TopCustomersBySales",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TopCustomersBySales-Get",
       "slot": "response.field.Results",
       "name": "TopCustomersBySales",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopPurchasedItems-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTopPurchasedItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TopPurchasedItems-Get",
       "slot": "response.itemModelName",
       "name": "TopPurchasedItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TopPurchasedItems-Get",
       "slot": "response.field.Results",
       "name": "TopPurchasedItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopSellingItems-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTopSellingItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TopSellingItems-Get",
       "slot": "response.itemModelName",
       "name": "TopSellingItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TopSellingItems-Get",
       "slot": "response.field.Results",
       "name": "TopSellingItem",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopSellingItemsByValueOnHand-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTopSellingItemByValueOnHand",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TopSellingItemsByValueOnHand-Get",
       "slot": "response.itemModelName",
       "name": "TopSellingItemByValueOnHand",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TopSellingItemsByValueOnHand-Get",
       "slot": "response.field.Results",
       "name": "TopSellingItemByValueOnHand",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopSuppliersByOutstandingBalance-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfSupplier",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TopSuppliersByPurchases-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTopSuppliersByPurchases",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TopSuppliersByPurchases-Get",
       "slot": "response.itemModelName",
       "name": "TopSuppliersByPurchases",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/POST-TopSuppliersByPurchases-Get",
       "slot": "response.field.Results",
       "name": "TopSuppliersByPurchases",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TrialBalance-Export",
-      "slot": "response.modelName",
-      "name": "application/octet-stream",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TrialBalanceExportMapping-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfTrialBalanceExportMapping",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-TrialBalanceExportMapping-Get",
       "slot": "response.itemModelName",
       "name": "TrialBalanceExportMapping",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-TrialBalanceExportMapping-Get",
       "slot": "response.field.Results",
       "name": "TrialBalanceExportMapping",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-UserDefinedField-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfUserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-UserDefinedField-Get",
       "slot": "response.itemModelName",
       "name": "UserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-UserDefinedField-Get",
       "slot": "response.field.Results",
       "name": "UserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-UserDefinedField-Get-id",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfUserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-UserDefinedField-Get-id",
       "slot": "response.itemModelName",
       "name": "UserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-UserDefinedField-Get-id",
       "slot": "response.field.Results",
       "name": "UserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-VAT201Report-Get",
-      "slot": "response.modelName",
-      "name": "MetaDataResponseOfVAT201Data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-VAT201Report-Get",
       "slot": "response.itemModelName",
       "name": "VAT201Data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
       "source": "sage:operation/GET-VAT201Report-Get",
       "slot": "response.field.Results",
       "name": "VAT201Data",
-      "reason": "operation schema reference does not resolve to a captured resource model or enum; no target definition is invented"
+      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     }
   ],
   "operationReferenceStatistics": {
     "modelReferenceCount": 1153,
     "enumReferenceCount": 123,
-    "unresolvedReferenceCount": 386
-  }
+    "schemaModelReferenceCount": 263,
+    "unresolvedReferenceCount": 123
+  },
+  "schemaModels": {
+    "file": "schema-models.json",
+    "count": 137,
+    "ids": [
+      "sage:apiSchemaModel/AllocatedCustomerDocument",
+      "sage:apiSchemaModel/AllocatedSupplierDocument",
+      "sage:apiSchemaModel/application/octet-stream",
+      "sage:apiSchemaModel/BalanceSheetReportingLevel",
+      "sage:apiSchemaModel/BankAccountTransactionListing",
+      "sage:apiSchemaModel/boolean",
+      "sage:apiSchemaModel/DetailedLedgerTransaction",
+      "sage:apiSchemaModel/HttpResponseMessage",
+      "sage:apiSchemaModel/IHttpActionResult",
+      "sage:apiSchemaModel/ItemMovement",
+      "sage:apiSchemaModel/MetaDataResponseOfAccount",
+      "sage:apiSchemaModel/MetaDataResponseOfAccountantEvent",
+      "sage:apiSchemaModel/MetaDataResponseOfAccountantNote",
+      "sage:apiSchemaModel/MetaDataResponseOfAccountantTask",
+      "sage:apiSchemaModel/MetaDataResponseOfAccountantTaskRecurrence",
+      "sage:apiSchemaModel/MetaDataResponseOfAccountBalance",
+      "sage:apiSchemaModel/MetaDataResponseOfAccountCategory",
+      "sage:apiSchemaModel/MetaDataResponseOfAccountNote",
+      "sage:apiSchemaModel/MetaDataResponseOfAccountOpeningBalance",
+      "sage:apiSchemaModel/MetaDataResponseOfAccountPayment",
+      "sage:apiSchemaModel/MetaDataResponseOfAccountReceipt",
+      "sage:apiSchemaModel/MetaDataResponseOfAdditionalItemPrice",
+      "sage:apiSchemaModel/MetaDataResponseOfAdditionalPriceList",
+      "sage:apiSchemaModel/MetaDataResponseOfAllocation",
+      "sage:apiSchemaModel/MetaDataResponseOfAnalysisCategory",
+      "sage:apiSchemaModel/MetaDataResponseOfAnalysisType",
+      "sage:apiSchemaModel/MetaDataResponseOfAsset",
+      "sage:apiSchemaModel/MetaDataResponseOfAssetCategory",
+      "sage:apiSchemaModel/MetaDataResponseOfAssetLocation",
+      "sage:apiSchemaModel/MetaDataResponseOfAssetNote",
+      "sage:apiSchemaModel/MetaDataResponseOfBankAccount",
+      "sage:apiSchemaModel/MetaDataResponseOfBankAccountCategory",
+      "sage:apiSchemaModel/MetaDataResponseOfBankAccountOpeningBalance",
+      "sage:apiSchemaModel/MetaDataResponseOfBankImportMapping",
+      "sage:apiSchemaModel/MetaDataResponseOfBankStatementTransaction",
+      "sage:apiSchemaModel/MetaDataResponseOfBaseBankTransaction",
+      "sage:apiSchemaModel/MetaDataResponseOfBudget",
+      "sage:apiSchemaModel/MetaDataResponseOfBudgetAccountBalance",
+      "sage:apiSchemaModel/MetaDataResponseOfCashMovement",
+      "sage:apiSchemaModel/MetaDataResponseOfCity",
+      "sage:apiSchemaModel/MetaDataResponseOfCompany",
+      "sage:apiSchemaModel/MetaDataResponseOfCompanyEntityType",
+      "sage:apiSchemaModel/MetaDataResponseOfCompanyNote",
+      "sage:apiSchemaModel/MetaDataResponseOfCRMActivity",
+      "sage:apiSchemaModel/MetaDataResponseOfCRMActivityCategory",
+      "sage:apiSchemaModel/MetaDataResponseOfCurrencyResponse",
+      "sage:apiSchemaModel/MetaDataResponseOfCustomer",
+      "sage:apiSchemaModel/MetaDataResponseOfCustomerAdditionalContactDetail",
+      "sage:apiSchemaModel/MetaDataResponseOfCustomerAdjustment",
+      "sage:apiSchemaModel/MetaDataResponseOfCustomerAgeing",
+      "sage:apiSchemaModel/MetaDataResponseOfCustomerCategory",
+      "sage:apiSchemaModel/MetaDataResponseOfCustomerNote",
+      "sage:apiSchemaModel/MetaDataResponseOfCustomerOpeningBalance",
+      "sage:apiSchemaModel/MetaDataResponseOfCustomerReceipt",
+      "sage:apiSchemaModel/MetaDataResponseOfCustomerReturn",
+      "sage:apiSchemaModel/MetaDataResponseOfCustomerSalesHistory",
+      "sage:apiSchemaModel/MetaDataResponseOfCustomerWriteOff",
+      "sage:apiSchemaModel/MetaDataResponseOfDateFormat",
+      "sage:apiSchemaModel/MetaDataResponseOfDocumentHeaderNote",
+      "sage:apiSchemaModel/MetaDataResponseOfDocumentHistory",
+      "sage:apiSchemaModel/MetaDataResponseOfDocumentMessage",
+      "sage:apiSchemaModel/MetaDataResponseOfDocumentNumber",
+      "sage:apiSchemaModel/MetaDataResponseOfDocumentUserDefinedField",
+      "sage:apiSchemaModel/MetaDataResponseOfDocumentUserDefinedFieldsEntry",
+      "sage:apiSchemaModel/MetaDataResponseOfEmailSignatureTemplate",
+      "sage:apiSchemaModel/MetaDataResponseOfEmailTemplatePlaceHolder",
+      "sage:apiSchemaModel/MetaDataResponseOfExchangeRateResponse",
+      "sage:apiSchemaModel/MetaDataResponseOfFinancialYear",
+      "sage:apiSchemaModel/MetaDataResponseOfItem",
+      "sage:apiSchemaModel/MetaDataResponseOfItemAdjustment",
+      "sage:apiSchemaModel/MetaDataResponseOfItemBundle",
+      "sage:apiSchemaModel/MetaDataResponseOfItemCategory",
+      "sage:apiSchemaModel/MetaDataResponseOfItemNote",
+      "sage:apiSchemaModel/MetaDataResponseOfItemOpeningBalance",
+      "sage:apiSchemaModel/MetaDataResponseOfItemReportGroup",
+      "sage:apiSchemaModel/MetaDataResponseOfJournalEntry",
+      "sage:apiSchemaModel/MetaDataResponseOfOutstandingCustomerDocument",
+      "sage:apiSchemaModel/MetaDataResponseOfOutstandingSupplierDocument",
+      "sage:apiSchemaModel/MetaDataResponseOfProcessBankAndCreditCardMapping",
+      "sage:apiSchemaModel/MetaDataResponseOfPurchaseOrder",
+      "sage:apiSchemaModel/MetaDataResponseOfPurchasesByItem",
+      "sage:apiSchemaModel/MetaDataResponseOfQuote",
+      "sage:apiSchemaModel/MetaDataResponseOfRecurringJournal",
+      "sage:apiSchemaModel/MetaDataResponseOfReportingGroup",
+      "sage:apiSchemaModel/MetaDataResponseOfSalesByItem",
+      "sage:apiSchemaModel/MetaDataResponseOfSalesBySalesRepresentative",
+      "sage:apiSchemaModel/MetaDataResponseOfSalesOrder",
+      "sage:apiSchemaModel/MetaDataResponseOfSalesRepresentative",
+      "sage:apiSchemaModel/MetaDataResponseOfSalesRepresentativeNote",
+      "sage:apiSchemaModel/MetaDataResponseOfScheduleFrequency",
+      "sage:apiSchemaModel/MetaDataResponseOfSecretarialCompanyRole",
+      "sage:apiSchemaModel/MetaDataResponseOfSecretarialShareClass",
+      "sage:apiSchemaModel/MetaDataResponseOfSecretarialShareholder",
+      "sage:apiSchemaModel/MetaDataResponseOfSecretarialStakeHolder",
+      "sage:apiSchemaModel/MetaDataResponseOfSupplier",
+      "sage:apiSchemaModel/MetaDataResponseOfSupplierAdditionalContactDetail",
+      "sage:apiSchemaModel/MetaDataResponseOfSupplierAdjustment",
+      "sage:apiSchemaModel/MetaDataResponseOfSupplierAgeing",
+      "sage:apiSchemaModel/MetaDataResponseOfSupplierBankDetail",
+      "sage:apiSchemaModel/MetaDataResponseOfSupplierCategory",
+      "sage:apiSchemaModel/MetaDataResponseOfSupplierInvoice",
+      "sage:apiSchemaModel/MetaDataResponseOfSupplierNote",
+      "sage:apiSchemaModel/MetaDataResponseOfSupplierOpeningBalance",
+      "sage:apiSchemaModel/MetaDataResponseOfSupplierPayment",
+      "sage:apiSchemaModel/MetaDataResponseOfSupplierPurchaseHistory",
+      "sage:apiSchemaModel/MetaDataResponseOfSupplierReturn",
+      "sage:apiSchemaModel/MetaDataResponseOfSupplierStatement",
+      "sage:apiSchemaModel/MetaDataResponseOfTaxAdjustment",
+      "sage:apiSchemaModel/MetaDataResponseOfTaxInvoice",
+      "sage:apiSchemaModel/MetaDataResponseOfTaxPeriod",
+      "sage:apiSchemaModel/MetaDataResponseOfTaxType",
+      "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingExpense",
+      "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingProject",
+      "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingSummaryEntry",
+      "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingTask",
+      "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingTimesheet",
+      "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingUser",
+      "sage:apiSchemaModel/MetaDataResponseOfToDoListItem",
+      "sage:apiSchemaModel/MetaDataResponseOfTopCustomersBySales",
+      "sage:apiSchemaModel/MetaDataResponseOfTopPurchasedItem",
+      "sage:apiSchemaModel/MetaDataResponseOfTopSellingItem",
+      "sage:apiSchemaModel/MetaDataResponseOfTopSellingItemByValueOnHand",
+      "sage:apiSchemaModel/MetaDataResponseOfTopSuppliersByPurchases",
+      "sage:apiSchemaModel/MetaDataResponseOfTrialBalanceExportMapping",
+      "sage:apiSchemaModel/MetaDataResponseOfUserDefinedField",
+      "sage:apiSchemaModel/MetaDataResponseOfVAT201Data",
+      "sage:apiSchemaModel/multipart/form-data",
+      "sage:apiSchemaModel/number",
+      "sage:apiSchemaModel/Object",
+      "sage:apiSchemaModel/PriceListReportLine",
+      "sage:apiSchemaModel/ProfitAndLossReportingLevel",
+      "sage:apiSchemaModel/string",
+      "sage:apiSchemaModel/TimeTrackingExpenseExtended",
+      "sage:apiSchemaModel/TimeTrackingProjectInvoice",
+      "sage:apiSchemaModel/TimeTrackingProjectListingSummary",
+      "sage:apiSchemaModel/TimeTrackingProjectSummary",
+      "sage:apiSchemaModel/TransactionListing"
+    ]
+  },
+  "operationSchemaModelEdges": [
+    {
+      "source": "sage:operation/GET-Account-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccount"
+    },
+    {
+      "source": "sage:operation/GET-Account-GetPayrollTypeOfAccounts",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccount"
+    },
+    {
+      "source": "sage:operation/GET-Account-GetServiceAccounts",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccount"
+    },
+    {
+      "source": "sage:operation/GET-Account-GetWithSystemAccounts",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccount"
+    },
+    {
+      "source": "sage:operation/GET-Account-GetAccountsByCategoryId-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccount"
+    },
+    {
+      "source": "sage:operation/GET-Account-GetChartofAccounts",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccount"
+    },
+    {
+      "source": "sage:operation/POST-AccountantEvent-GetEventsInDateRange",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountantEvent"
+    },
+    {
+      "source": "sage:operation/GET-AccountantNote-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountantNote"
+    },
+    {
+      "source": "sage:operation/GET-AccountantNote-GetLatest_count",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountantNote"
+    },
+    {
+      "source": "sage:operation/POST-AccountantNoteAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/POST-AccountantNoteAttachment-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-AccountantNoteAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-AccountantTask-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountantTask"
+    },
+    {
+      "source": "sage:operation/POST-AccountantTask-GetTasksForSpecificDate",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountantTask"
+    },
+    {
+      "source": "sage:operation/GET-AccountantTask-GetLatest_count",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountantTask"
+    },
+    {
+      "source": "sage:operation/GET-AccountantTaskRecurrence-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountantTaskRecurrence"
+    },
+    {
+      "source": "sage:operation/POST-AccountBalance-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountBalance"
+    },
+    {
+      "source": "sage:operation/GET-AccountBalance-GetAccountBudgetsById_budgetId",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountBalance"
+    },
+    {
+      "source": "sage:operation/GET-AccountBalance-GetAccountBudgets",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfBudgetAccountBalance"
+    },
+    {
+      "source": "sage:operation/GET-AccountCategory-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountCategory"
+    },
+    {
+      "source": "sage:operation/GET-AccountNote-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountNote"
+    },
+    {
+      "source": "sage:operation/POST-AccountNoteAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/POST-AccountNoteAttachment-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-AccountNoteAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-AccountOpeningBalance-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountOpeningBalance"
+    },
+    {
+      "source": "sage:operation/GET-AccountPayment-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountPayment"
+    },
+    {
+      "source": "sage:operation/GET-AccountReceipt-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountReceipt"
+    },
+    {
+      "source": "sage:operation/GET-AdditionalItemPrice-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAdditionalItemPrice"
+    },
+    {
+      "source": "sage:operation/GET-AdditionalPriceList-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAdditionalPriceList"
+    },
+    {
+      "source": "sage:operation/POST-AdditionalPriceList-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAdditionalPriceList"
+    },
+    {
+      "source": "sage:operation/POST-AdditionalPriceList-AllowDelete",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/boolean"
+    },
+    {
+      "source": "sage:operation/GET-Allocation-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAllocation"
+    },
+    {
+      "source": "sage:operation/POST-Allocation-GetCustomerAllocationsAndOutstandingDocuments",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/AllocatedCustomerDocument"
+    },
+    {
+      "source": "sage:operation/POST-Allocation-GetCustomerAllocationsAndOutstandingDocuments",
+      "slot": "response.itemModelName",
+      "target": "sage:apiSchemaModel/AllocatedCustomerDocument"
+    },
+    {
+      "source": "sage:operation/POST-Allocation-GetSupplierAllocationsAndOutstandingDocuments",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/AllocatedSupplierDocument"
+    },
+    {
+      "source": "sage:operation/POST-Allocation-GetSupplierAllocationsAndOutstandingDocuments",
+      "slot": "response.itemModelName",
+      "target": "sage:apiSchemaModel/AllocatedSupplierDocument"
+    },
+    {
+      "source": "sage:operation/GET-AnalysisCategory-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAnalysisCategory"
+    },
+    {
+      "source": "sage:operation/POST-AnalysisCategory-AllowDelete",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/boolean"
+    },
+    {
+      "source": "sage:operation/GET-AnalysisType-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAnalysisType"
+    },
+    {
+      "source": "sage:operation/GET-Asset-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAsset"
+    },
+    {
+      "source": "sage:operation/GET-AssetCategory-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAssetCategory"
+    },
+    {
+      "source": "sage:operation/GET-AssetLocation-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAssetLocation"
+    },
+    {
+      "source": "sage:operation/GET-AssetNote-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAssetNote"
+    },
+    {
+      "source": "sage:operation/POST-BalanceSheet-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/BalanceSheetReportingLevel"
+    },
+    {
+      "source": "sage:operation/POST-BalanceSheet-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:apiSchemaModel/BalanceSheetReportingLevel"
+    },
+    {
+      "source": "sage:operation/POST-BalanceSheet-Get",
+      "slot": "response.field.Children",
+      "target": "sage:apiSchemaModel/BalanceSheetReportingLevel"
+    },
+    {
+      "source": "sage:operation/GET-BankAccount-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfBankAccount"
+    },
+    {
+      "source": "sage:operation/POST-BankAccountCategory-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-BankAccountCategory-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfBankAccountCategory"
+    },
+    {
+      "source": "sage:operation/GET-BankAccountNote-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfAccountNote"
+    },
+    {
+      "source": "sage:operation/POST-BankAccountNoteAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/POST-BankAccountNoteAttachment-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-BankAccountNoteAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-BankAccountOpeningBalance-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfBankAccountOpeningBalance"
+    },
+    {
+      "source": "sage:operation/POST-BankAccountTransactionListing-GetBankAccountTransactionListingReportingDetail",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/BankAccountTransactionListing"
+    },
+    {
+      "source": "sage:operation/POST-BankAccountTransactionListing-GetBankAccountTransactionListingReportingDetail",
+      "slot": "response.itemModelName",
+      "target": "sage:apiSchemaModel/BankAccountTransactionListing"
+    },
+    {
+      "source": "sage:operation/GET-BankImportMapping-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfBankImportMapping"
+    },
+    {
+      "source": "sage:operation/GET-BankStatementTransaction-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfBankStatementTransaction"
+    },
+    {
+      "source": "sage:operation/GET-BankTransaction-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfBaseBankTransaction"
+    },
+    {
+      "source": "sage:operation/POST-BankTransactionAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/POST-BankTransactionAttachment-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-BankTransactionAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-Budget-Get_includeDetail",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfBudget"
+    },
+    {
+      "source": "sage:operation/POST-CashMovement-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCashMovement"
+    },
+    {
+      "source": "sage:operation/GET-City-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCity"
+    },
+    {
+      "source": "sage:operation/GET-Company-Get_includeStatus",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCompany"
+    },
+    {
+      "source": "sage:operation/GET-Company-GetUserCompanyCount",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/number"
+    },
+    {
+      "source": "sage:operation/GET-CompanyEntityType-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCompanyEntityType"
+    },
+    {
+      "source": "sage:operation/GET-CompanyNote-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCompanyNote"
+    },
+    {
+      "source": "sage:operation/GET-CompanyNote-GetCompanyNotes-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCompanyNote"
+    },
+    {
+      "source": "sage:operation/DELETE-CoreTokens-Delete_token",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/IHttpActionResult"
+    },
+    {
+      "source": "sage:operation/GET-CRMActivity-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCRMActivity"
+    },
+    {
+      "source": "sage:operation/GET-CRMActivityCategory-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCRMActivityCategory"
+    },
+    {
+      "source": "sage:operation/GET-Currency-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCurrencyResponse"
+    },
+    {
+      "source": "sage:operation/GET-Currency-Get-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCurrencyResponse"
+    },
+    {
+      "source": "sage:operation/GET-Customer-Get_includeSalesRepDetails",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCustomer"
+    },
+    {
+      "source": "sage:operation/GET-CustomerAdditionalContactDetail-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCustomerAdditionalContactDetail"
+    },
+    {
+      "source": "sage:operation/POST-CustomerAdditionalContactOptions-SaveList",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/IHttpActionResult"
+    },
+    {
+      "source": "sage:operation/GET-CustomerAdjustment-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCustomerAdjustment"
+    },
+    {
+      "source": "sage:operation/POST-CustomerAgeing-GetDetail",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCustomerAgeing"
+    },
+    {
+      "source": "sage:operation/GET-CustomerCategory-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCustomerCategory"
+    },
+    {
+      "source": "sage:operation/GET-CustomerNote-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCustomerNote"
+    },
+    {
+      "source": "sage:operation/POST-CustomerNoteAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/POST-CustomerNoteAttachment-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-CustomerNoteAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-CustomerOpeningBalance-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCustomerOpeningBalance"
+    },
+    {
+      "source": "sage:operation/GET-CustomerReceipt-Get_includeCustomerDetails_includeBankAccountDetails",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCustomerReceipt"
+    },
+    {
+      "source": "sage:operation/GET-CustomerReceipt-Export-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-CustomerReturn-Get_includeDetail_includeCustomerDetails",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCustomerReturn"
+    },
+    {
+      "source": "sage:operation/GET-CustomerReturn-Export-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-CustomerReturnAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/POST-CustomerReturnAttachment-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-CustomerReturnAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-CustomerSalesHistory-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCustomerSalesHistory"
+    },
+    {
+      "source": "sage:operation/POST-CustomerStatement-Export",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-CustomerTransactionListing-GetCustomerTransactionListingReportingDetail",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/TransactionListing"
+    },
+    {
+      "source": "sage:operation/POST-CustomerTransactionListing-GetCustomerTransactionListingReportingDetail",
+      "slot": "response.itemModelName",
+      "target": "sage:apiSchemaModel/TransactionListing"
+    },
+    {
+      "source": "sage:operation/GET-CustomerWriteOff-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCustomerWriteOff"
+    },
+    {
+      "source": "sage:operation/POST-CustomerZone-GetCustomerZoneInvoiceUrl",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/string"
+    },
+    {
+      "source": "sage:operation/POST-CustomerZone-GetCustomerZoneQuoteUrl",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/string"
+    },
+    {
+      "source": "sage:operation/GET-DashboardDebtorsManager-GetDashboardTiles",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/IHttpActionResult"
+    },
+    {
+      "source": "sage:operation/GET-DashboardDebtorsManager-GetDashboardReminders",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/IHttpActionResult"
+    },
+    {
+      "source": "sage:operation/GET-DashboardDebtorsManager-GetLongestOverdue",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/IHttpActionResult"
+    },
+    {
+      "source": "sage:operation/GET-DateFormat-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfDateFormat"
+    },
+    {
+      "source": "sage:operation/POST-DetailedLedgerTransaction-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/DetailedLedgerTransaction"
+    },
+    {
+      "source": "sage:operation/POST-DetailedLedgerTransaction-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:apiSchemaModel/DetailedLedgerTransaction"
+    },
+    {
+      "source": "sage:operation/DELETE-DocumentFileAttachment-Delete",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/string"
+    },
+    {
+      "source": "sage:operation/GET-DocumentHeaderNote-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfDocumentHeaderNote"
+    },
+    {
+      "source": "sage:operation/GET-DocumentHistory-Get_documentHeaderId_documentTypeId",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfDocumentHistory"
+    },
+    {
+      "source": "sage:operation/GET-DocumentMessage-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfDocumentMessage"
+    },
+    {
+      "source": "sage:operation/GET-DocumentNumber-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfDocumentNumber"
+    },
+    {
+      "source": "sage:operation/GET-DocumentUserDefinedFields-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfDocumentUserDefinedField"
+    },
+    {
+      "source": "sage:operation/GET-DocumentUserDefinedFields-GetEntries",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfDocumentUserDefinedFieldsEntry"
+    },
+    {
+      "source": "sage:operation/GET-EmailSignatureTemplate-Get_includeDefaults",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfEmailSignatureTemplate"
+    },
+    {
+      "source": "sage:operation/GET-EmailSignatureTemplate-EmailSignatureTemplateInUse-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/boolean"
+    },
+    {
+      "source": "sage:operation/GET-EmailTemplatePlaceHolder-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfEmailTemplatePlaceHolder"
+    },
+    {
+      "source": "sage:operation/GET-ExchangeRates-Get_date_currencyIds",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfExchangeRateResponse"
+    },
+    {
+      "source": "sage:operation/POST-FinalAccounts-LinkToFinalAccountsOnlineByCompanyId_companyId",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/string"
+    },
+    {
+      "source": "sage:operation/POST-FinalAccounts-LinkToFinalAccountsOnline",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/string"
+    },
+    {
+      "source": "sage:operation/GET-FinancialYear-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfFinancialYear"
+    },
+    {
+      "source": "sage:operation/POST-FinancialYear-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/POST-FinancialYear-AddNextFinancialYear",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-Item-Get_includeAdditionalItemPrices_includeAttachments",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfItem"
+    },
+    {
+      "source": "sage:operation/GET-ItemAdjustment-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfItemAdjustment"
+    },
+    {
+      "source": "sage:operation/GET-ItemAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-ItemAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/POST-ItemAttachment-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-ItemBundle-Get_includeDetail",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfItemBundle"
+    },
+    {
+      "source": "sage:operation/GET-ItemCategory-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfItemCategory"
+    },
+    {
+      "source": "sage:operation/POST-ItemMovement-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/ItemMovement"
+    },
+    {
+      "source": "sage:operation/POST-ItemMovement-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:apiSchemaModel/ItemMovement"
+    },
+    {
+      "source": "sage:operation/GET-ItemNote-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfItemNote"
+    },
+    {
+      "source": "sage:operation/POST-ItemNoteAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/GET-ItemNoteAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-ItemOpeningBalance-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfItemOpeningBalance"
+    },
+    {
+      "source": "sage:operation/GET-ItemReportGroup-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfItemReportGroup"
+    },
+    {
+      "source": "sage:operation/POST-ItemReportGroup-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-JournalEntry-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfJournalEntry"
+    },
+    {
+      "source": "sage:operation/POST-Localization-Get",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/number"
+    },
+    {
+      "source": "sage:operation/POST-Localization-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/POST-Login-Validate",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/boolean"
+    },
+    {
+      "source": "sage:operation/POST-OutstandingCustomerDocument-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfOutstandingCustomerDocument"
+    },
+    {
+      "source": "sage:operation/POST-OutstandingSupplierDocument-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfOutstandingSupplierDocument"
+    },
+    {
+      "source": "sage:operation/POST-Payroll-ReceivePayrollWebhook",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/Object"
+    },
+    {
+      "source": "sage:operation/POST-Payroll-ReceivePayrollWebhook",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/IHttpActionResult"
+    },
+    {
+      "source": "sage:operation/POST-PriceListingReport-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/PriceListReportLine"
+    },
+    {
+      "source": "sage:operation/POST-PriceListingReport-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:apiSchemaModel/PriceListReportLine"
+    },
+    {
+      "source": "sage:operation/GET-ProcessBankAndCreditCardMapping-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfProcessBankAndCreditCardMapping"
+    },
+    {
+      "source": "sage:operation/POST-ProfitAndLoss-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/ProfitAndLossReportingLevel"
+    },
+    {
+      "source": "sage:operation/POST-ProfitAndLoss-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:apiSchemaModel/ProfitAndLossReportingLevel"
+    },
+    {
+      "source": "sage:operation/POST-ProfitAndLoss-Get",
+      "slot": "response.field.Children",
+      "target": "sage:apiSchemaModel/ProfitAndLossReportingLevel"
+    },
+    {
+      "source": "sage:operation/GET-PurchaseOrder-Get_includeDetail_includeSupplierDetails",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfPurchaseOrder"
+    },
+    {
+      "source": "sage:operation/GET-PurchaseOrder-Export-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-PurchaseOrderAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/POST-PurchaseOrderAttachment-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-PurchaseOrderAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-PurchasesByItem-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfPurchasesByItem"
+    },
+    {
+      "source": "sage:operation/GET-Quote-Get_includeDetail_includeCustomerDetails",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfQuote"
+    },
+    {
+      "source": "sage:operation/GET-Quote-Export-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-QuoteAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/POST-QuoteAttachment-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-QuoteAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-RecurringJournal-Get_includeDetail",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfRecurringJournal"
+    },
+    {
+      "source": "sage:operation/DELETE-RecurringJournal-Delete-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-ReportingGroup-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfReportingGroup"
+    },
+    {
+      "source": "sage:operation/POST-SalesByItem-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSalesByItem"
+    },
+    {
+      "source": "sage:operation/POST-SalesBySalesRepresentative-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSalesBySalesRepresentative"
+    },
+    {
+      "source": "sage:operation/GET-SalesOrder-Get_includeDetail_includeCustomerDetails",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSalesOrder"
+    },
+    {
+      "source": "sage:operation/GET-SalesOrder-Export-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-SalesOrderAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/POST-SalesOrderAttachment-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-SalesOrderAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-SalesRepresentative-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSalesRepresentative"
+    },
+    {
+      "source": "sage:operation/GET-SalesRepresentative-HasActivity-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/boolean"
+    },
+    {
+      "source": "sage:operation/GET-SalesRepresentativeNote-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSalesRepresentativeNote"
+    },
+    {
+      "source": "sage:operation/GET-ScheduleFrequency-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfScheduleFrequency"
+    },
+    {
+      "source": "sage:operation/GET-SecretarialCompanyRole-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSecretarialCompanyRole"
+    },
+    {
+      "source": "sage:operation/GET-SecretarialShareClass-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSecretarialShareClass"
+    },
+    {
+      "source": "sage:operation/GET-SecretarialShareholder-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSecretarialShareholder"
+    },
+    {
+      "source": "sage:operation/GET-SecretarialStakeHolder-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSecretarialStakeHolder"
+    },
+    {
+      "source": "sage:operation/GET-Supplier-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSupplier"
+    },
+    {
+      "source": "sage:operation/GET-SupplierAdditionalContactDetail-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSupplierAdditionalContactDetail"
+    },
+    {
+      "source": "sage:operation/GET-SupplierAdjustment-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSupplierAdjustment"
+    },
+    {
+      "source": "sage:operation/POST-SupplierAgeing-GetDetail",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSupplierAgeing"
+    },
+    {
+      "source": "sage:operation/GET-SupplierBankDetail-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSupplierBankDetail"
+    },
+    {
+      "source": "sage:operation/GET-SupplierCategory-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSupplierCategory"
+    },
+    {
+      "source": "sage:operation/GET-SupplierInvoice-Get_includeDetail_includeSupplierDetails",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSupplierInvoice"
+    },
+    {
+      "source": "sage:operation/GET-SupplierInvoice-Export-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-SupplierInvoiceAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/POST-SupplierInvoiceAttachment-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-SupplierInvoiceAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-SupplierNote-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSupplierNote"
+    },
+    {
+      "source": "sage:operation/POST-SupplierNoteAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/POST-SupplierNoteAttachment-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-SupplierNoteAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-SupplierOpeningBalance-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSupplierOpeningBalance"
+    },
+    {
+      "source": "sage:operation/GET-SupplierPayment-Get_includeSupplierDetails_includeBankAccountDetails",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSupplierPayment"
+    },
+    {
+      "source": "sage:operation/GET-SupplierPayment-Export-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-SupplierPurchaseHistory-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSupplierPurchaseHistory"
+    },
+    {
+      "source": "sage:operation/GET-SupplierReturn-Get_includeDetail",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSupplierReturn"
+    },
+    {
+      "source": "sage:operation/GET-SupplierReturn-Export-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-SupplierReturnAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/POST-SupplierReturnAttachment-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-SupplierReturnAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-SupplierStatement-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSupplierStatement"
+    },
+    {
+      "source": "sage:operation/POST-SupplierTransactionListing-GetSupplierTransactionListingReportingDetail",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/TransactionListing"
+    },
+    {
+      "source": "sage:operation/POST-SupplierTransactionListing-GetSupplierTransactionListingReportingDetail",
+      "slot": "response.itemModelName",
+      "target": "sage:apiSchemaModel/TransactionListing"
+    },
+    {
+      "source": "sage:operation/POST-SupportLoginAudit-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/POST-TakeOnBalance-Get",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/string"
+    },
+    {
+      "source": "sage:operation/GET-TaxAdjustment-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTaxAdjustment"
+    },
+    {
+      "source": "sage:operation/DELETE-TaxAdjustment-Delete-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-TaxInvoice-Get_includeDetail_includeCustomerDetails",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTaxInvoice"
+    },
+    {
+      "source": "sage:operation/GET-TaxInvoice-Export-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-TaxInvoiceAttachment-Save",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/multipart/form-data"
+    },
+    {
+      "source": "sage:operation/POST-TaxInvoiceAttachment-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-TaxInvoiceAttachment-Download-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-TaxPeriod-HasUnreportedTransactions",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/boolean"
+    },
+    {
+      "source": "sage:operation/POST-TaxPeriod-HasPreviousTransactions",
+      "slot": "request.modelName",
+      "target": "sage:apiSchemaModel/string"
+    },
+    {
+      "source": "sage:operation/POST-TaxPeriod-HasPreviousTransactions",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/boolean"
+    },
+    {
+      "source": "sage:operation/GET-TaxPeriod-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTaxPeriod"
+    },
+    {
+      "source": "sage:operation/GET-TaxType-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTaxType"
+    },
+    {
+      "source": "sage:operation/GET-Test-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/IHttpActionResult"
+    },
+    {
+      "source": "sage:operation/GET-Test-Policy",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/IHttpActionResult"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingCustomer-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCustomer"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingExpense-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingExpense"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingExpense-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-Get_includeDetail",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingProject"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingProject-GetByIdsWithTasks",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingProject"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectListingSummary",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/TimeTrackingProjectListingSummary"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectListingSummary",
+      "slot": "response.itemModelName",
+      "target": "sage:apiSchemaModel/TimeTrackingProjectListingSummary"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetActiveProjects",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingProject"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingProject-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectInvoices-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/TimeTrackingProjectInvoice"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectInvoices-id",
+      "slot": "response.itemModelName",
+      "target": "sage:apiSchemaModel/TimeTrackingProjectInvoice"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectExpenses-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/TimeTrackingExpenseExtended"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectExpenses-id",
+      "slot": "response.itemModelName",
+      "target": "sage:apiSchemaModel/TimeTrackingExpenseExtended"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectSummary-id_methodId",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/TimeTrackingProjectSummary"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectSummary-id_methodId",
+      "slot": "response.itemModelName",
+      "target": "sage:apiSchemaModel/TimeTrackingProjectSummary"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingTask-Get_includeProjectTasks",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingTask"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingTask-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingTask-SaveAndUpdateProjectTaskRate",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingTask-CheckForRecurringInvoices-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/boolean"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingTask-CheckForRecurringInvoicesByTasksAndProject",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/boolean"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingTimesheet-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingTimesheet"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingTimesheet-Save",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingTimesheet-GetWeeklyByDateAndUser",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingTimesheet"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingTimesheet-GetWeeklyByDate",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingTimesheet"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingTimesheet-GetWrittenOffByProjects",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingTimesheet"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingTimesheet-GetTimesheetSummaryDetail",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingSummaryEntry"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingUser-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingUser"
+    },
+    {
+      "source": "sage:operation/GET-ToDoList-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfToDoListItem"
+    },
+    {
+      "source": "sage:operation/POST-TopCustomersByOutstandingBalance-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfCustomer"
+    },
+    {
+      "source": "sage:operation/POST-TopCustomersBySales-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTopCustomersBySales"
+    },
+    {
+      "source": "sage:operation/POST-TopPurchasedItems-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTopPurchasedItem"
+    },
+    {
+      "source": "sage:operation/POST-TopSellingItems-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTopSellingItem"
+    },
+    {
+      "source": "sage:operation/POST-TopSellingItemsByValueOnHand-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTopSellingItemByValueOnHand"
+    },
+    {
+      "source": "sage:operation/POST-TopSuppliersByOutstandingBalance-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfSupplier"
+    },
+    {
+      "source": "sage:operation/POST-TopSuppliersByPurchases-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTopSuppliersByPurchases"
+    },
+    {
+      "source": "sage:operation/POST-TrialBalance-Export",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-TrialBalanceExportMapping-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfTrialBalanceExportMapping"
+    },
+    {
+      "source": "sage:operation/GET-UserDefinedField-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfUserDefinedField"
+    },
+    {
+      "source": "sage:operation/GET-UserDefinedField-Get-id",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfUserDefinedField"
+    },
+    {
+      "source": "sage:operation/GET-VAT201Report-Get",
+      "slot": "response.modelName",
+      "target": "sage:apiSchemaModel/MetaDataResponseOfVAT201Data"
+    }
+  ]
 }
