@@ -519,28 +519,32 @@ for (const endpoint of catalogue.endpoints) {
     ["request", endpoint.requestSchema],
     ["response", endpoint.responseSchema],
   ] as const) {
-    if (!schema?.modelName || modelNames.has(schema.modelName) || enumNames.has(schema.modelName))
-      continue;
-    const name = schema.modelName;
-    const properties = normalizeSchema(schema)?.fields ?? [];
-    const signature = JSON.stringify(properties);
-    if (!expectedSchemaModels.has(name)) {
-      const category = schemaNameCategory(name);
-      expectedSchemaModels.set(name, {
-        id: `sage:apiSchemaModel/${name}`,
-        name,
-        kind: "apiSchemaModel",
-        category,
-        definition: `Sage operation schema name ${name} (${category}), derived from endpoint schema definitions.`,
-        definitionStatus: "structurally-defined",
-        variants: [],
-        sources: [],
-      });
+    if (
+      schema?.modelName &&
+      !modelNames.has(schema.modelName) &&
+      !enumNames.has(schema.modelName)
+    ) {
+      const name = schema.modelName;
+      const properties = normalizeSchema(schema)?.fields ?? [];
+      const signature = JSON.stringify(properties);
+      if (!expectedSchemaModels.has(name)) {
+        const category = schemaNameCategory(name);
+        expectedSchemaModels.set(name, {
+          id: `sage:apiSchemaModel/${name}`,
+          name,
+          kind: "apiSchemaModel",
+          category,
+          definition: `Sage operation schema name ${name} (${category}), derived from endpoint schema definitions.`,
+          definitionStatus: "structurally-defined",
+          variants: [],
+          sources: [],
+        });
+      }
+      const item = expectedSchemaModels.get(name)!;
+      if (!item.variants.some((variant) => variant.signature === signature))
+        item.variants.push({ signature, properties });
+      item.sources.push({ operationId: endpoint.id, direction });
     }
-    const item = expectedSchemaModels.get(name)!;
-    if (!item.variants.some((variant) => variant.signature === signature))
-      item.variants.push({ signature, properties });
-    item.sources.push({ operationId: endpoint.id, direction });
     for (const field of schema.fields || []) {
       const fieldName = field.modelRef;
       if (
