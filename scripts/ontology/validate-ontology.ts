@@ -661,8 +661,9 @@ const expectedResourceTerms = resourceNames.map((name) => {
     kind: "apiResource",
     definition: service?.description
       ? `Endpoint catalogue resource grouping ${name}. Source service description: ${service.description}`
-      : `Endpoint catalogue resource grouping ${name}; no further definition is supplied.`,
-    definitionStatus: service?.description ? "source-defined" : "name-only",
+      : (byId.get(`sage:service/${name}`)?.definition ??
+        `Endpoint catalogue resource grouping ${name}; no further definition is supplied.`),
+    definitionStatus: service?.description ? "source-defined" : "structurally-defined",
     serviceId: service?.serviceId ?? null,
     modelClass: modelNames.has(name) ? `sage:model/${name}` : null,
   };
