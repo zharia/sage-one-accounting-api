@@ -41,6 +41,41 @@ assert.equal(ontology.statistics.modelCount, modelClasses.length);
 assert.equal(ontology.statistics.enumCount, enumClasses.length);
 assert.equal(ontology.statistics.conceptCount, conceptClasses.length);
 
+const expectedModels = { ...resources, ...extensions.models };
+for (const [name, rawProperties] of Object.entries(expectedModels)) {
+  const model = byId.get(`sage:model/${name}`);
+  assert.ok(model, `Missing source model class: ${name}`);
+  const expectedProperties = rawProperties.map((property) => ({
+    name: property.name,
+    type: property.type,
+    modelRef: property.modelRef ?? null,
+    isCollection: property.isCollection,
+    required: property.required,
+    readOnly: property.readOnly,
+    nullable: property.nullable,
+    annotations: property.annotations ?? [],
+    description: property.description ?? "",
+  }));
+  assert.deepEqual(model.properties, expectedProperties, `Source property drift: ${name}`);
+}
+for (const [name, rawEnum] of Object.entries(extensions.enums)) {
+  const item = byId.get(`sage:enum/${name}`);
+  assert.ok(item, `Missing source enumeration: ${name}`);
+  assert.deepEqual(item.values, rawEnum.values.map((value) => ({
+    name: value.name,
+    value: value.value,
+    description: value.description ?? "",
+  })), `Source enum drift: ${name}`);
+}
+for (const service of catalogue.services) {
+  const item = byId.get(`sage:service/${service.serviceId}`);
+  assert.ok(item, `Missing source service: ${service.serviceId}`);
+  assert.equal(item.label, service.serviceTitle);
+  assert.equal(item.requiresAuthentication, service.requiresAuthentication);
+  assert.equal(item.operationCount, service.operationCount);
+  assert.equal(item.definition, service.description || `Sage API service ${service.serviceId}; no further service definition was present in the endpoint catalogue.`);
+}
+
 const modelNames = new Set(modelClasses.map((model) => model.label));
 const enumNames = new Set(enumClasses.map((item) => item.id.slice("sage:enum/".length)));
 const unresolvedByKey = new Set(ontology.unresolvedModelReferences.map((item) => `${item.source}|${item.property}|${item.name}`));
