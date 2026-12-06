@@ -12,7 +12,8 @@
       "id": "sage:apiSchemaModel/AllocatedCustomerDocument",
       "name": "AllocatedCustomerDocument",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 49 captured fields: ID, Date, Inclusive, DiscountPercentage, TaxReference, DocumentNumber, Reference, Message, Discount, Exclusive, and 39 further fields. Used by POST /Allocation/GetCustomerAllocationsAndOutstandingDocuments. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name AllocatedCustomerDocument (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -621,14 +622,14 @@
           "operationId": "POST-Allocation-GetCustomerAllocationsAndOutstandingDocuments",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/AllocatedSupplierDocument",
       "name": "AllocatedSupplierDocument",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 47 captured fields: ID, Date, Inclusive, DiscountPercentage, TaxReference, DocumentNumber, Reference, Message, Discount, Exclusive, and 37 further fields. Used by POST /Allocation/GetSupplierAllocationsAndOutstandingDocuments. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name AllocatedSupplierDocument (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -1215,14 +1216,14 @@
           "operationId": "POST-Allocation-GetSupplierAllocationsAndOutstandingDocuments",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/application/octet-stream",
       "name": "application/octet-stream",
       "kind": "apiSchemaModel",
-      "definition": "HTTP media type used by Sage API operations that return or accept binary file content.",
+      "category": "media-type",
+      "definition": "Sage operation schema name application/octet-stream (media-type), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -1417,14 +1418,14 @@
           "operationId": "POST-TrialBalance-Export",
           "direction": "response"
         }
-      ],
-      "category": "media-type"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/BalanceSheetReportingLevel",
       "name": "BalanceSheetReportingLevel",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 12 captured fields: ID, Description, Category, CategoryId, AccountTypeId, Children, ReportingLevelType, AccountCategoryId, AccountCategoryOrder, AccountNumber, and 2 further fields. Used by POST /BalanceSheet/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name BalanceSheetReportingLevel (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -1573,14 +1574,14 @@
           "operationId": "POST-BalanceSheet-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/BankAccountTransactionListing",
       "name": "BankAccountTransactionListing",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 8 captured fields: ID, OpeningBalanceDate, OpeningBalance, ClosingBalanceDate, ClosingBalance, Transactions, Name, CurrencySymbol. Used by POST /BankAccountTransactionListing/GetBankAccountTransactionListingReportingDetail. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name BankAccountTransactionListing (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -1682,14 +1683,14 @@
           "operationId": "POST-BankAccountTransactionListing-GetBankAccountTransactionListingReportingDetail",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/boolean",
       "name": "boolean",
       "kind": "apiSchemaModel",
-      "definition": "Primitive schema token boolean used by Sage API operation contracts to declare a scalar value type. It does not define a Sage business resource.",
+      "category": "primitive",
+      "definition": "Sage operation schema name boolean (primitive), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -1734,14 +1735,14 @@
           "operationId": "POST-TimeTrackingTask-CheckForRecurringInvoicesByTasksAndProject",
           "direction": "response"
         }
-      ],
-      "category": "primitive"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/DetailedLedgerTransaction",
       "name": "DetailedLedgerTransaction",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 20 captured fields: ID, Date, TransactionTypeId, Reference, Description, AccountId, AccountDescription, ContraAccountId, ContraAccountDescription, Debit, and 10 further fields. Used by POST /DetailedLedgerTransaction/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name DetailedLedgerTransaction (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -1975,8 +1976,7 @@
           "operationId": "POST-DetailedLedgerTransaction-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/HttpContent",
@@ -2206,7 +2206,8 @@
       "id": "sage:apiSchemaModel/HttpResponseMessage",
       "name": "HttpResponseMessage",
       "kind": "apiSchemaModel",
-      "definition": "Framework-level type name HttpResponseMessage surfaced in a Sage API operation contract. The public Sage specification does not provide a Sage-specific business definition for this framework type.",
+      "category": "framework-type",
+      "definition": "Sage operation schema name HttpResponseMessage (framework-type), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2401,14 +2402,14 @@
           "operationId": "POST-TimeTrackingTimesheet-Save",
           "direction": "response"
         }
-      ],
-      "category": "framework-type"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/IHttpActionResult",
       "name": "IHttpActionResult",
       "kind": "apiSchemaModel",
-      "definition": "Framework-level type name IHttpActionResult surfaced in a Sage API operation contract. The public Sage specification does not provide a Sage-specific business definition for this framework type.",
+      "category": "framework-type",
+      "definition": "Sage operation schema name IHttpActionResult (framework-type), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2449,14 +2450,14 @@
           "operationId": "GET-Test-Policy",
           "direction": "response"
         }
-      ],
-      "category": "framework-type"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/ItemMovement",
       "name": "ItemMovement",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 9 captured fields: ID, Date, Reference, Quantity, DocumentTypeId, Name, DocumentNumber, ItemCode, ItemDescription. Used by POST /ItemMovement/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name ItemMovement (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2569,14 +2570,14 @@
           "operationId": "POST-ItemMovement-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccount",
       "name": "MetaDataResponseOfAccount",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /Account/Get; GET /Account/GetPayrollTypeOfAccounts; GET /Account/GetServiceAccounts. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAccount (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2643,14 +2644,14 @@
           "operationId": "GET-Account-GetChartofAccounts",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountantEvent",
       "name": "MetaDataResponseOfAccountantEvent",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /AccountantEvent/GetEventsInDateRange. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountantEvent (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2697,14 +2698,14 @@
           "operationId": "POST-AccountantEvent-GetEventsInDateRange",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountantNote",
       "name": "MetaDataResponseOfAccountantNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AccountantNote/Get; GET /AccountantNote/GetLatest. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountantNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2755,14 +2756,14 @@
           "operationId": "GET-AccountantNote-GetLatest_count",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountantTask",
       "name": "MetaDataResponseOfAccountantTask",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AccountantTask/Get; POST /AccountantTask/GetTasksForSpecificDate; GET /AccountantTask/GetLatest. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountantTask (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2817,14 +2818,14 @@
           "operationId": "GET-AccountantTask-GetLatest_count",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountantTaskRecurrence",
       "name": "MetaDataResponseOfAccountantTaskRecurrence",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AccountantTaskRecurrence/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountantTaskRecurrence (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2871,14 +2872,14 @@
           "operationId": "GET-AccountantTaskRecurrence-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountBalance",
       "name": "MetaDataResponseOfAccountBalance",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /AccountBalance/Get; GET /AccountBalance/GetAccountBudgetsById. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountBalance (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2929,14 +2930,14 @@
           "operationId": "GET-AccountBalance-GetAccountBudgetsById_budgetId",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountCategory",
       "name": "MetaDataResponseOfAccountCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AccountCategory/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -2983,14 +2984,14 @@
           "operationId": "GET-AccountCategory-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountNote",
       "name": "MetaDataResponseOfAccountNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AccountNote/Get; GET /BankAccountNote/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3041,14 +3042,14 @@
           "operationId": "GET-BankAccountNote-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountOpeningBalance",
       "name": "MetaDataResponseOfAccountOpeningBalance",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AccountOpeningBalance/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountOpeningBalance (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3095,14 +3096,14 @@
           "operationId": "GET-AccountOpeningBalance-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountPayment",
       "name": "MetaDataResponseOfAccountPayment",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AccountPayment/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountPayment (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3149,14 +3150,14 @@
           "operationId": "GET-AccountPayment-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAccountReceipt",
       "name": "MetaDataResponseOfAccountReceipt",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AccountReceipt/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAccountReceipt (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3203,14 +3204,14 @@
           "operationId": "GET-AccountReceipt-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAdditionalItemPrice",
       "name": "MetaDataResponseOfAdditionalItemPrice",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AdditionalItemPrice/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAdditionalItemPrice (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3257,14 +3258,14 @@
           "operationId": "GET-AdditionalItemPrice-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAdditionalPriceList",
       "name": "MetaDataResponseOfAdditionalPriceList",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AdditionalPriceList/Get; POST /AdditionalPriceList/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAdditionalPriceList (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3315,14 +3316,14 @@
           "operationId": "POST-AdditionalPriceList-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAllocation",
       "name": "MetaDataResponseOfAllocation",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /Allocation/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAllocation (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3369,14 +3370,14 @@
           "operationId": "GET-Allocation-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAnalysisCategory",
       "name": "MetaDataResponseOfAnalysisCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AnalysisCategory/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAnalysisCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3423,14 +3424,14 @@
           "operationId": "GET-AnalysisCategory-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAnalysisType",
       "name": "MetaDataResponseOfAnalysisType",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AnalysisType/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAnalysisType (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3477,14 +3478,14 @@
           "operationId": "GET-AnalysisType-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAsset",
       "name": "MetaDataResponseOfAsset",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /Asset/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAsset (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3531,14 +3532,14 @@
           "operationId": "GET-Asset-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAssetCategory",
       "name": "MetaDataResponseOfAssetCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AssetCategory/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAssetCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3585,14 +3586,14 @@
           "operationId": "GET-AssetCategory-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAssetLocation",
       "name": "MetaDataResponseOfAssetLocation",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AssetLocation/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAssetLocation (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3639,14 +3640,14 @@
           "operationId": "GET-AssetLocation-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfAssetNote",
       "name": "MetaDataResponseOfAssetNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AssetNote/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfAssetNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3693,14 +3694,14 @@
           "operationId": "GET-AssetNote-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBankAccount",
       "name": "MetaDataResponseOfBankAccount",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /BankAccount/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfBankAccount (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3747,14 +3748,14 @@
           "operationId": "GET-BankAccount-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBankAccountCategory",
       "name": "MetaDataResponseOfBankAccountCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /BankAccountCategory/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfBankAccountCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3801,14 +3802,14 @@
           "operationId": "GET-BankAccountCategory-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBankAccountOpeningBalance",
       "name": "MetaDataResponseOfBankAccountOpeningBalance",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /BankAccountOpeningBalance/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfBankAccountOpeningBalance (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3855,14 +3856,14 @@
           "operationId": "GET-BankAccountOpeningBalance-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBankImportMapping",
       "name": "MetaDataResponseOfBankImportMapping",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /BankImportMapping/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfBankImportMapping (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3909,14 +3910,14 @@
           "operationId": "GET-BankImportMapping-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBankStatementTransaction",
       "name": "MetaDataResponseOfBankStatementTransaction",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /BankStatementTransaction/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfBankStatementTransaction (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -3963,14 +3964,14 @@
           "operationId": "GET-BankStatementTransaction-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBaseBankTransaction",
       "name": "MetaDataResponseOfBaseBankTransaction",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /BankTransaction/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfBaseBankTransaction (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4017,14 +4018,14 @@
           "operationId": "GET-BankTransaction-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBudget",
       "name": "MetaDataResponseOfBudget",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /Budget/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfBudget (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4071,14 +4072,14 @@
           "operationId": "GET-Budget-Get_includeDetail",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfBudgetAccountBalance",
       "name": "MetaDataResponseOfBudgetAccountBalance",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /AccountBalance/GetAccountBudgets. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfBudgetAccountBalance (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4125,14 +4126,14 @@
           "operationId": "GET-AccountBalance-GetAccountBudgets",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCashMovement",
       "name": "MetaDataResponseOfCashMovement",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /CashMovement/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCashMovement (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4179,14 +4180,14 @@
           "operationId": "POST-CashMovement-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCity",
       "name": "MetaDataResponseOfCity",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /City/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCity (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4233,14 +4234,14 @@
           "operationId": "GET-City-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCompany",
       "name": "MetaDataResponseOfCompany",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /Company/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCompany (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4287,14 +4288,14 @@
           "operationId": "GET-Company-Get_includeStatus",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCompanyEntityType",
       "name": "MetaDataResponseOfCompanyEntityType",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /CompanyEntityType/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCompanyEntityType (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4341,14 +4342,14 @@
           "operationId": "GET-CompanyEntityType-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCompanyNote",
       "name": "MetaDataResponseOfCompanyNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /CompanyNote/Get; GET /CompanyNote/GetCompanyNotes/{id}. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCompanyNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4399,14 +4400,14 @@
           "operationId": "GET-CompanyNote-GetCompanyNotes-id",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCRMActivity",
       "name": "MetaDataResponseOfCRMActivity",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /CRMActivity/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCRMActivity (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4453,14 +4454,14 @@
           "operationId": "GET-CRMActivity-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCRMActivityCategory",
       "name": "MetaDataResponseOfCRMActivityCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /CRMActivityCategory/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCRMActivityCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4507,14 +4508,14 @@
           "operationId": "GET-CRMActivityCategory-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCurrencyResponse",
       "name": "MetaDataResponseOfCurrencyResponse",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /Currency/Get; GET /Currency/Get/{id}. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCurrencyResponse (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4565,14 +4566,14 @@
           "operationId": "GET-Currency-Get-id",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomer",
       "name": "MetaDataResponseOfCustomer",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /Customer/Get; GET /TimeTrackingCustomer/Get; POST /TopCustomersByOutstandingBalance/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomer (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4627,14 +4628,14 @@
           "operationId": "POST-TopCustomersByOutstandingBalance-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerAdditionalContactDetail",
       "name": "MetaDataResponseOfCustomerAdditionalContactDetail",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /CustomerAdditionalContactDetail/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerAdditionalContactDetail (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4681,14 +4682,14 @@
           "operationId": "GET-CustomerAdditionalContactDetail-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerAdjustment",
       "name": "MetaDataResponseOfCustomerAdjustment",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /CustomerAdjustment/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerAdjustment (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4735,14 +4736,14 @@
           "operationId": "GET-CustomerAdjustment-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerAgeing",
       "name": "MetaDataResponseOfCustomerAgeing",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /CustomerAgeing/GetDetail. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerAgeing (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4789,14 +4790,14 @@
           "operationId": "POST-CustomerAgeing-GetDetail",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerCategory",
       "name": "MetaDataResponseOfCustomerCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /CustomerCategory/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4843,14 +4844,14 @@
           "operationId": "GET-CustomerCategory-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerNote",
       "name": "MetaDataResponseOfCustomerNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /CustomerNote/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4897,14 +4898,14 @@
           "operationId": "GET-CustomerNote-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerOpeningBalance",
       "name": "MetaDataResponseOfCustomerOpeningBalance",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /CustomerOpeningBalance/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerOpeningBalance (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -4951,14 +4952,14 @@
           "operationId": "GET-CustomerOpeningBalance-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerReceipt",
       "name": "MetaDataResponseOfCustomerReceipt",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /CustomerReceipt/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerReceipt (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5005,14 +5006,14 @@
           "operationId": "GET-CustomerReceipt-Get_includeCustomerDetails_includeBankAccountDetails",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerReturn",
       "name": "MetaDataResponseOfCustomerReturn",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /CustomerReturn/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerReturn (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5059,14 +5060,14 @@
           "operationId": "GET-CustomerReturn-Get_includeDetail_includeCustomerDetails",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerSalesHistory",
       "name": "MetaDataResponseOfCustomerSalesHistory",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /CustomerSalesHistory/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerSalesHistory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5113,14 +5114,14 @@
           "operationId": "POST-CustomerSalesHistory-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfCustomerWriteOff",
       "name": "MetaDataResponseOfCustomerWriteOff",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /CustomerWriteOff/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfCustomerWriteOff (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5167,14 +5168,14 @@
           "operationId": "GET-CustomerWriteOff-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfDateFormat",
       "name": "MetaDataResponseOfDateFormat",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /DateFormat/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfDateFormat (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5221,14 +5222,14 @@
           "operationId": "GET-DateFormat-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfDocumentHeaderNote",
       "name": "MetaDataResponseOfDocumentHeaderNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /DocumentHeaderNote/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfDocumentHeaderNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5275,14 +5276,14 @@
           "operationId": "GET-DocumentHeaderNote-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfDocumentHistory",
       "name": "MetaDataResponseOfDocumentHistory",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /DocumentHistory/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfDocumentHistory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5329,14 +5330,14 @@
           "operationId": "GET-DocumentHistory-Get_documentHeaderId_documentTypeId",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfDocumentMessage",
       "name": "MetaDataResponseOfDocumentMessage",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /DocumentMessage/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfDocumentMessage (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5383,14 +5384,14 @@
           "operationId": "GET-DocumentMessage-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfDocumentNumber",
       "name": "MetaDataResponseOfDocumentNumber",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /DocumentNumber/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfDocumentNumber (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5437,14 +5438,14 @@
           "operationId": "GET-DocumentNumber-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfDocumentUserDefinedField",
       "name": "MetaDataResponseOfDocumentUserDefinedField",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /DocumentUserDefinedFields/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfDocumentUserDefinedField (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5491,14 +5492,14 @@
           "operationId": "GET-DocumentUserDefinedFields-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfDocumentUserDefinedFieldsEntry",
       "name": "MetaDataResponseOfDocumentUserDefinedFieldsEntry",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /DocumentUserDefinedFields/GetEntries. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfDocumentUserDefinedFieldsEntry (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5545,14 +5546,14 @@
           "operationId": "GET-DocumentUserDefinedFields-GetEntries",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfEmailSignatureTemplate",
       "name": "MetaDataResponseOfEmailSignatureTemplate",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /EmailSignatureTemplate/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfEmailSignatureTemplate (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5599,14 +5600,14 @@
           "operationId": "GET-EmailSignatureTemplate-Get_includeDefaults",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfEmailTemplatePlaceHolder",
       "name": "MetaDataResponseOfEmailTemplatePlaceHolder",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /EmailTemplatePlaceHolder/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfEmailTemplatePlaceHolder (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5653,14 +5654,14 @@
           "operationId": "GET-EmailTemplatePlaceHolder-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfExchangeRateResponse",
       "name": "MetaDataResponseOfExchangeRateResponse",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /ExchangeRates/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfExchangeRateResponse (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5707,14 +5708,14 @@
           "operationId": "GET-ExchangeRates-Get_date_currencyIds",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfFinancialYear",
       "name": "MetaDataResponseOfFinancialYear",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /FinancialYear/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfFinancialYear (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5761,14 +5762,14 @@
           "operationId": "GET-FinancialYear-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfItem",
       "name": "MetaDataResponseOfItem",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /Item/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfItem (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5815,14 +5816,14 @@
           "operationId": "GET-Item-Get_includeAdditionalItemPrices_includeAttachments",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfItemAdjustment",
       "name": "MetaDataResponseOfItemAdjustment",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /ItemAdjustment/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfItemAdjustment (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5869,14 +5870,14 @@
           "operationId": "GET-ItemAdjustment-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfItemBundle",
       "name": "MetaDataResponseOfItemBundle",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /ItemBundle/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfItemBundle (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5923,14 +5924,14 @@
           "operationId": "GET-ItemBundle-Get_includeDetail",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfItemCategory",
       "name": "MetaDataResponseOfItemCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /ItemCategory/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfItemCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -5977,14 +5978,14 @@
           "operationId": "GET-ItemCategory-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfItemNote",
       "name": "MetaDataResponseOfItemNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /ItemNote/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfItemNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6031,14 +6032,14 @@
           "operationId": "GET-ItemNote-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfItemOpeningBalance",
       "name": "MetaDataResponseOfItemOpeningBalance",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /ItemOpeningBalance/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfItemOpeningBalance (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6085,14 +6086,14 @@
           "operationId": "GET-ItemOpeningBalance-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfItemReportGroup",
       "name": "MetaDataResponseOfItemReportGroup",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /ItemReportGroup/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfItemReportGroup (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6139,14 +6140,14 @@
           "operationId": "GET-ItemReportGroup-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfJournalEntry",
       "name": "MetaDataResponseOfJournalEntry",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /JournalEntry/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfJournalEntry (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6193,14 +6194,14 @@
           "operationId": "GET-JournalEntry-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfOutstandingCustomerDocument",
       "name": "MetaDataResponseOfOutstandingCustomerDocument",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /OutstandingCustomerDocument/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfOutstandingCustomerDocument (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6247,14 +6248,14 @@
           "operationId": "POST-OutstandingCustomerDocument-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfOutstandingSupplierDocument",
       "name": "MetaDataResponseOfOutstandingSupplierDocument",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /OutstandingSupplierDocument/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfOutstandingSupplierDocument (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6301,14 +6302,14 @@
           "operationId": "POST-OutstandingSupplierDocument-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfProcessBankAndCreditCardMapping",
       "name": "MetaDataResponseOfProcessBankAndCreditCardMapping",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /ProcessBankAndCreditCardMapping/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfProcessBankAndCreditCardMapping (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6355,14 +6356,14 @@
           "operationId": "GET-ProcessBankAndCreditCardMapping-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfPurchaseOrder",
       "name": "MetaDataResponseOfPurchaseOrder",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /PurchaseOrder/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfPurchaseOrder (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6409,14 +6410,14 @@
           "operationId": "GET-PurchaseOrder-Get_includeDetail_includeSupplierDetails",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfPurchasesByItem",
       "name": "MetaDataResponseOfPurchasesByItem",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /PurchasesByItem/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfPurchasesByItem (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6463,14 +6464,14 @@
           "operationId": "POST-PurchasesByItem-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfQuote",
       "name": "MetaDataResponseOfQuote",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /Quote/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfQuote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6517,14 +6518,14 @@
           "operationId": "GET-Quote-Get_includeDetail_includeCustomerDetails",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfRecurringJournal",
       "name": "MetaDataResponseOfRecurringJournal",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /RecurringJournal/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfRecurringJournal (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6571,14 +6572,14 @@
           "operationId": "GET-RecurringJournal-Get_includeDetail",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfReportingGroup",
       "name": "MetaDataResponseOfReportingGroup",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /ReportingGroup/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfReportingGroup (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6625,14 +6626,14 @@
           "operationId": "GET-ReportingGroup-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSalesByItem",
       "name": "MetaDataResponseOfSalesByItem",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /SalesByItem/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSalesByItem (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6679,14 +6680,14 @@
           "operationId": "POST-SalesByItem-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSalesBySalesRepresentative",
       "name": "MetaDataResponseOfSalesBySalesRepresentative",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /SalesBySalesRepresentative/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSalesBySalesRepresentative (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6733,14 +6734,14 @@
           "operationId": "POST-SalesBySalesRepresentative-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSalesOrder",
       "name": "MetaDataResponseOfSalesOrder",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SalesOrder/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSalesOrder (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6787,14 +6788,14 @@
           "operationId": "GET-SalesOrder-Get_includeDetail_includeCustomerDetails",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSalesRepresentative",
       "name": "MetaDataResponseOfSalesRepresentative",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SalesRepresentative/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSalesRepresentative (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6841,14 +6842,14 @@
           "operationId": "GET-SalesRepresentative-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSalesRepresentativeNote",
       "name": "MetaDataResponseOfSalesRepresentativeNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SalesRepresentativeNote/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSalesRepresentativeNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6895,14 +6896,14 @@
           "operationId": "GET-SalesRepresentativeNote-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfScheduleFrequency",
       "name": "MetaDataResponseOfScheduleFrequency",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /ScheduleFrequency/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfScheduleFrequency (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -6949,14 +6950,14 @@
           "operationId": "GET-ScheduleFrequency-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSecretarialCompanyRole",
       "name": "MetaDataResponseOfSecretarialCompanyRole",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SecretarialCompanyRole/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSecretarialCompanyRole (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7003,14 +7004,14 @@
           "operationId": "GET-SecretarialCompanyRole-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSecretarialShareClass",
       "name": "MetaDataResponseOfSecretarialShareClass",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SecretarialShareClass/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSecretarialShareClass (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7057,14 +7058,14 @@
           "operationId": "GET-SecretarialShareClass-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSecretarialShareholder",
       "name": "MetaDataResponseOfSecretarialShareholder",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SecretarialShareholder/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSecretarialShareholder (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7111,14 +7112,14 @@
           "operationId": "GET-SecretarialShareholder-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSecretarialStakeHolder",
       "name": "MetaDataResponseOfSecretarialStakeHolder",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SecretarialStakeHolder/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSecretarialStakeHolder (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7165,14 +7166,14 @@
           "operationId": "GET-SecretarialStakeHolder-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplier",
       "name": "MetaDataResponseOfSupplier",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /Supplier/Get; POST /TopSuppliersByOutstandingBalance/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplier (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7223,14 +7224,14 @@
           "operationId": "POST-TopSuppliersByOutstandingBalance-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierAdditionalContactDetail",
       "name": "MetaDataResponseOfSupplierAdditionalContactDetail",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SupplierAdditionalContactDetail/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierAdditionalContactDetail (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7277,14 +7278,14 @@
           "operationId": "GET-SupplierAdditionalContactDetail-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierAdjustment",
       "name": "MetaDataResponseOfSupplierAdjustment",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SupplierAdjustment/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierAdjustment (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7331,14 +7332,14 @@
           "operationId": "GET-SupplierAdjustment-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierAgeing",
       "name": "MetaDataResponseOfSupplierAgeing",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /SupplierAgeing/GetDetail. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierAgeing (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7385,14 +7386,14 @@
           "operationId": "POST-SupplierAgeing-GetDetail",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierBankDetail",
       "name": "MetaDataResponseOfSupplierBankDetail",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SupplierBankDetail/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierBankDetail (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7439,14 +7440,14 @@
           "operationId": "GET-SupplierBankDetail-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierCategory",
       "name": "MetaDataResponseOfSupplierCategory",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SupplierCategory/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierCategory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7493,14 +7494,14 @@
           "operationId": "GET-SupplierCategory-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierInvoice",
       "name": "MetaDataResponseOfSupplierInvoice",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SupplierInvoice/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierInvoice (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7547,14 +7548,14 @@
           "operationId": "GET-SupplierInvoice-Get_includeDetail_includeSupplierDetails",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierNote",
       "name": "MetaDataResponseOfSupplierNote",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SupplierNote/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierNote (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7601,14 +7602,14 @@
           "operationId": "GET-SupplierNote-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierOpeningBalance",
       "name": "MetaDataResponseOfSupplierOpeningBalance",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SupplierOpeningBalance/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierOpeningBalance (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7655,14 +7656,14 @@
           "operationId": "GET-SupplierOpeningBalance-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierPayment",
       "name": "MetaDataResponseOfSupplierPayment",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SupplierPayment/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierPayment (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7709,14 +7710,14 @@
           "operationId": "GET-SupplierPayment-Get_includeSupplierDetails_includeBankAccountDetails",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierPurchaseHistory",
       "name": "MetaDataResponseOfSupplierPurchaseHistory",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /SupplierPurchaseHistory/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierPurchaseHistory (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7763,14 +7764,14 @@
           "operationId": "POST-SupplierPurchaseHistory-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierReturn",
       "name": "MetaDataResponseOfSupplierReturn",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /SupplierReturn/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierReturn (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7817,14 +7818,14 @@
           "operationId": "GET-SupplierReturn-Get_includeDetail",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfSupplierStatement",
       "name": "MetaDataResponseOfSupplierStatement",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /SupplierStatement/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfSupplierStatement (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7871,14 +7872,14 @@
           "operationId": "POST-SupplierStatement-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTaxAdjustment",
       "name": "MetaDataResponseOfTaxAdjustment",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /TaxAdjustment/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTaxAdjustment (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7925,14 +7926,14 @@
           "operationId": "GET-TaxAdjustment-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTaxInvoice",
       "name": "MetaDataResponseOfTaxInvoice",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /TaxInvoice/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTaxInvoice (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -7979,14 +7980,14 @@
           "operationId": "GET-TaxInvoice-Get_includeDetail_includeCustomerDetails",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTaxPeriod",
       "name": "MetaDataResponseOfTaxPeriod",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /TaxPeriod/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTaxPeriod (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8033,14 +8034,14 @@
           "operationId": "GET-TaxPeriod-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTaxType",
       "name": "MetaDataResponseOfTaxType",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /TaxType/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTaxType (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8087,14 +8088,14 @@
           "operationId": "GET-TaxType-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingExpense",
       "name": "MetaDataResponseOfTimeTrackingExpense",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /TimeTrackingExpense/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTimeTrackingExpense (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8141,14 +8142,14 @@
           "operationId": "GET-TimeTrackingExpense-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingProject",
       "name": "MetaDataResponseOfTimeTrackingProject",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /TimeTrackingProject/Get; POST /TimeTrackingProject/GetByIdsWithTasks; GET /TimeTrackingProject/GetActiveProjects. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTimeTrackingProject (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8203,14 +8204,14 @@
           "operationId": "GET-TimeTrackingProject-GetActiveProjects",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingSummaryEntry",
       "name": "MetaDataResponseOfTimeTrackingSummaryEntry",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /TimeTrackingTimesheet/GetTimesheetSummaryDetail. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTimeTrackingSummaryEntry (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8257,14 +8258,14 @@
           "operationId": "POST-TimeTrackingTimesheet-GetTimesheetSummaryDetail",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingTask",
       "name": "MetaDataResponseOfTimeTrackingTask",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /TimeTrackingTask/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTimeTrackingTask (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8311,14 +8312,14 @@
           "operationId": "GET-TimeTrackingTask-Get_includeProjectTasks",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingTimesheet",
       "name": "MetaDataResponseOfTimeTrackingTimesheet",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /TimeTrackingTimesheet/Get; POST /TimeTrackingTimesheet/GetWeeklyByDateAndUser; POST /TimeTrackingTimesheet/GetWeeklyByDate. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTimeTrackingTimesheet (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8377,14 +8378,14 @@
           "operationId": "POST-TimeTrackingTimesheet-GetWrittenOffByProjects",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingUser",
       "name": "MetaDataResponseOfTimeTrackingUser",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /TimeTrackingUser/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTimeTrackingUser (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8431,14 +8432,14 @@
           "operationId": "GET-TimeTrackingUser-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfToDoListItem",
       "name": "MetaDataResponseOfToDoListItem",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /ToDoList/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfToDoListItem (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8485,14 +8486,14 @@
           "operationId": "GET-ToDoList-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTopCustomersBySales",
       "name": "MetaDataResponseOfTopCustomersBySales",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /TopCustomersBySales/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTopCustomersBySales (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8539,14 +8540,14 @@
           "operationId": "POST-TopCustomersBySales-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTopPurchasedItem",
       "name": "MetaDataResponseOfTopPurchasedItem",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /TopPurchasedItems/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTopPurchasedItem (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8593,14 +8594,14 @@
           "operationId": "POST-TopPurchasedItems-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTopSellingItem",
       "name": "MetaDataResponseOfTopSellingItem",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /TopSellingItems/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTopSellingItem (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8647,14 +8648,14 @@
           "operationId": "POST-TopSellingItems-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTopSellingItemByValueOnHand",
       "name": "MetaDataResponseOfTopSellingItemByValueOnHand",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /TopSellingItemsByValueOnHand/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTopSellingItemByValueOnHand (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8701,14 +8702,14 @@
           "operationId": "POST-TopSellingItemsByValueOnHand-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTopSuppliersByPurchases",
       "name": "MetaDataResponseOfTopSuppliersByPurchases",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by POST /TopSuppliersByPurchases/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTopSuppliersByPurchases (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8755,14 +8756,14 @@
           "operationId": "POST-TopSuppliersByPurchases-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfTrialBalanceExportMapping",
       "name": "MetaDataResponseOfTrialBalanceExportMapping",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /TrialBalanceExportMapping/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfTrialBalanceExportMapping (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8809,14 +8810,14 @@
           "operationId": "GET-TrialBalanceExportMapping-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfUserDefinedField",
       "name": "MetaDataResponseOfUserDefinedField",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /UserDefinedField/Get; GET /UserDefinedField/Get/{id}. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfUserDefinedField (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8867,14 +8868,14 @@
           "operationId": "GET-UserDefinedField-Get-id",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/MetaDataResponseOfVAT201Data",
       "name": "MetaDataResponseOfVAT201Data",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 3 captured fields: TotalResults, ReturnedResults, Results. Used by GET /VAT201Report/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name MetaDataResponseOfVAT201Data (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8921,14 +8922,14 @@
           "operationId": "GET-VAT201Report-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/multipart/form-data",
       "name": "multipart/form-data",
       "kind": "apiSchemaModel",
-      "definition": "HTTP media type used by Sage API operations that submit multipart form data, including file uploads.",
+      "category": "media-type",
+      "definition": "Sage operation schema name multipart/form-data (media-type), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -8997,14 +8998,14 @@
           "operationId": "POST-TaxInvoiceAttachment-Save",
           "direction": "request"
         }
-      ],
-      "category": "media-type"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/number",
       "name": "number",
       "kind": "apiSchemaModel",
-      "definition": "Primitive schema token number used by Sage API operation contracts to declare a scalar value type. It does not define a Sage business resource.",
+      "category": "primitive",
+      "definition": "Sage operation schema name number (primitive), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -9021,14 +9022,14 @@
           "operationId": "POST-Localization-Get",
           "direction": "request"
         }
-      ],
-      "category": "primitive"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/Object",
       "name": "Object",
       "kind": "apiSchemaModel",
-      "definition": "Framework-level type name Object surfaced in a Sage API operation contract. The public Sage specification does not provide a Sage-specific business definition for this framework type.",
+      "category": "framework-type",
+      "definition": "Sage operation schema name Object (framework-type), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -9041,14 +9042,14 @@
           "operationId": "POST-Payroll-ReceivePayrollWebhook",
           "direction": "request"
         }
-      ],
-      "category": "framework-type"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/PriceListReportLine",
       "name": "PriceListReportLine",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 6 captured fields: ID, Code, Description, CategoryDescription, Unit, PriceListReportLineItems. Used by POST /PriceListingReport/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name PriceListReportLine (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -9128,14 +9129,14 @@
           "operationId": "POST-PriceListingReport-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/ProfitAndLossReportingLevel",
       "name": "ProfitAndLossReportingLevel",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 13 captured fields: ID, Description, Category, CategoryId, AccountTypeId, Children, ReportingLevelType, AccountCategoryId, AccountCategoryOrder, AccountNumber, and 3 further fields. Used by POST /ProfitAndLoss/Get. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name ProfitAndLossReportingLevel (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -9295,14 +9296,14 @@
           "operationId": "POST-ProfitAndLoss-Get",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/string",
       "name": "string",
       "kind": "apiSchemaModel",
-      "definition": "Primitive schema token string used by Sage API operation contracts to declare a scalar value type. It does not define a Sage business resource.",
+      "category": "primitive",
+      "definition": "Sage operation schema name string (primitive), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -9339,14 +9340,14 @@
           "operationId": "POST-TaxPeriod-HasPreviousTransactions",
           "direction": "request"
         }
-      ],
-      "category": "primitive"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/TimeTrackingExpenseExtended",
       "name": "TimeTrackingExpenseExtended",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 18 captured fields: ID, TimeTrackingProjectId, DocumentHeaderId, BillingMethod, Date, Payee, Description, Expense, Recharge, MarkupPercentage, and 8 further fields. Used by GET /TimeTrackingProject/GetProjectExpenses/{id}. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name TimeTrackingExpenseExtended (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -9558,14 +9559,14 @@
           "operationId": "GET-TimeTrackingProject-GetProjectExpenses-id",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/TimeTrackingProjectInvoice",
       "name": "TimeTrackingProjectInvoice",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 13 captured fields: DocumentHeaderId, Date, DocumentNumber, Reference, Status, Paid, DueDate, DocumentTypeId, ProjectExclusive, ProjectTotal, and 3 further fields. Used by GET /TimeTrackingProject/GetProjectInvoices/{id}. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name TimeTrackingProjectInvoice (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -9722,14 +9723,14 @@
           "operationId": "GET-TimeTrackingProject-GetProjectInvoices-id",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/TimeTrackingProjectListingSummary",
       "name": "TimeTrackingProjectListingSummary",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 23 captured fields: ID, TimeTrackingProjectId, Name, CustomerID, CustomerName, Active, Billable, BillingMethod, BillableHours, ToBeInvoiced, and 13 further fields. Used by GET /TimeTrackingProject/GetProjectListingSummary. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name TimeTrackingProjectListingSummary (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -9996,14 +9997,14 @@
           "operationId": "GET-TimeTrackingProject-GetProjectListingSummary",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/TimeTrackingProjectSummary",
       "name": "TimeTrackingProjectSummary",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 6 captured fields: BillableHours, NonBillableHours, DayPart, MonthWeekPart, YearPart, Date. Used by GET /TimeTrackingProject/GetProjectSummary/{id}. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name TimeTrackingProjectSummary (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -10083,14 +10084,14 @@
           "operationId": "GET-TimeTrackingProject-GetProjectSummary-id_methodId",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     },
     {
       "id": "sage:apiSchemaModel/TransactionListing",
       "name": "TransactionListing",
       "kind": "apiSchemaModel",
-      "definition": "Sage API operation transport object schema with 8 captured fields: ID, Name, CurrencySymbol, OpeningBalanceDate, OpeningBalance, ClosingBalanceDate, ClosingBalance, Transactions. Used by POST /CustomerTransactionListing/GetCustomerTransactionListingReportingDetail; POST /SupplierTransactionListing/GetSupplierTransactionListingReportingDetail. This describes a request/response wire shape, not a separate business resource.",
+      "category": "object-schema",
+      "definition": "Sage operation schema name TransactionListing (object-schema), derived from endpoint schema definitions.",
       "definitionStatus": "structurally-defined",
       "variants": [
         {
@@ -10196,8 +10197,7 @@
           "operationId": "POST-SupplierTransactionListing-GetSupplierTransactionListingReportingDetail",
           "direction": "response"
         }
-      ],
-      "category": "object-schema"
+      ]
     }
   ]
 }
