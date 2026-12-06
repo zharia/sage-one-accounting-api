@@ -28,7 +28,7 @@ Make domain definitions, Sage API representations and semantic relationships exp
 - [x] All 162 services are represented.
 - [x] All 622 endpoint operations are represented and linked to service/resource terms.
 - [x] All captured resource models, enum values and field flags are represented without wire-name normalisation.
-- [x] Supplemental model provenance now covers 31 endpoint-response-derived models and two additional models recovered from public ResourceModel field tables; provenance remains explicit.
+- [x] Supplemental model provenance now covers 44 endpoint-response-derived models and two models recovered from public ResourceModel field tables; provenance remains explicit.
 - [x] Forty-five operations with no public prose description have structural definitions derived from their documented route and request/response contract.
 - [x] All six services without public prose descriptions have structural definitions based on their exposed routes and available contracts.
 - [x] Query/path parameter objects are covered by a shared, strongly typed JSON Schema definition.
@@ -50,11 +50,11 @@ The original ontology baseline passed full verification, Node 24 and Node 26 CI 
 - 162 endpoint resource groupings
 - 213 resource model definitions
 - 23 enumerations
-- 2,479 ResourceModel properties
+- 2,711 ResourceModel properties
 - 622 API operations
-- 138 API schema records (129 object schemas, 3 primitive types, 2 media types and 4 framework types)
+- 125 API schema records (116 object schemas, 3 primitive types, 2 media types and 4 framework types)
 - 3 operation-schema references explicitly unresolved across two names
-- 2 resource-model references explicitly unresolved (HttpContent and HttpMethod)
+- 4 resource-model property references explicitly unresolved (HttpContent, HttpMethod, BankAccountTransactionListingDetail and TransactionListingDetail)
 
 Counts are derived from the committed discovery snapshots and checked by the validator. They are not asserted as timeless facts about future Sage API versions. The 25 curated accounting concepts are a supporting vocabulary for this API only, not a universal ontology.
 
