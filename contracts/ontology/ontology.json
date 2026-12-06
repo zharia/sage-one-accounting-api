@@ -764,7 +764,7 @@
       "id": "sage:service/CoreEvents",
       "label": "Core Events",
       "kind": "apiService",
-      "definition": "Sage API service exposing PUT /CoreEvents/Subscribe. The public specification does not describe the event subscription payload or delivery semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Core Events. Its documented operation surface is PUT /CoreEvents/Subscribe. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "requiresAuthentication": false,
       "operationCount": 1,
@@ -777,7 +777,7 @@
       "id": "sage:service/CoreTokens",
       "label": "Core Tokens",
       "kind": "apiService",
-      "definition": "Sage API service exposing DELETE /CoreTokens/Delete, with the token supplied as a query parameter. The public specification does not define further token lifecycle semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Core Tokens. Its documented operation surface is DELETE /CoreTokens/Delete. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "requiresAuthentication": false,
       "operationCount": 1,
@@ -1453,7 +1453,7 @@
       "id": "sage:service/Payroll",
       "label": "Payroll",
       "kind": "apiService",
-      "definition": "Sage API service exposing POST /Payroll/ReceivePayrollWebhook. The endpoint is marked experimental and accepts an untyped request body; the public specification does not define the webhook payload or delivery semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Payroll. Its documented operation surface is POST /Payroll/ReceivePayrollWebhook. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "requiresAuthentication": false,
       "operationCount": 1,
@@ -1609,7 +1609,7 @@
       "id": "sage:service/SageIdUser",
       "label": "Sage Id User",
       "kind": "apiService",
-      "definition": "Sage API service exposing GET /SageIdUser/SageIdWithEmail. Its captured response contains the boolean field UserInSageId; the public specification does not define further identity or account-linking semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Sage Id User. Its documented operation surface is GET /SageIdUser/SageIdWithEmail. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "requiresAuthentication": false,
       "operationCount": 1,
@@ -1986,7 +1986,7 @@
       "id": "sage:service/SupportLoginAudit",
       "label": "Support Login Audit",
       "kind": "apiService",
-      "definition": "Sage API service exposing POST /SupportLoginAudit/Save. Its captured request records username, support-request UID, company and user identifiers, title, URL and creation date; the public specification does not define audit-retention semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Support Login Audit. Its documented operation surface is POST /SupportLoginAudit/Save. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "requiresAuthentication": false,
       "operationCount": 1,
@@ -2090,7 +2090,7 @@
       "id": "sage:service/Test",
       "label": "Test",
       "kind": "apiService",
-      "definition": "Sage API service exposing GET /Test/Get and GET /Test/Policy. The public specification provides no operation descriptions or typed response schemas sufficient to infer their purpose.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Test. Its documented operation surface is GET /Test/Get; GET /Test/Policy. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "requiresAuthentication": false,
       "operationCount": 2,
@@ -34293,6 +34293,335 @@
           "description": ""
         }
       ]
+    },
+    {
+      "id": "sage:model/DocumentHistory",
+      "label": "DocumentHistory",
+      "kind": "resourceModel",
+      "definition": "A Sage One Accounting API model with 8 captured fields (DocumentHistoryId, CompanyId, DocumentHeaderId, Date, UserId, Username, Change, Detail). Its public ResourceModel field table defines the wire structure; no additional business semantics are asserted.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=DocumentHistory"
+      },
+      "properties": [
+        {
+          "name": "DocumentHistoryId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "CompanyId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DocumentHeaderId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Date",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "UserId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Username",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Change",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": "String length: inclusive between 0 and 255"
+        },
+        {
+          "name": "Detail",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/ExchangeRateResponse",
+      "label": "ExchangeRateResponse",
+      "kind": "resourceModel",
+      "definition": "A Sage One Accounting API model with 17 captured fields (IsBaseCurrency, BaseCurrencyCode, CurrencyCode, CurrencyDescription, CurrencySymbol, HasActivity, IsFutureRate, RateInverse, and 9 further fields). Its public endpoint response field table and example defines the wire structure; no additional business semantics are asserted.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ExchangeRates-Get_date_currencyIds"
+      },
+      "properties": [
+        {
+          "name": "IsBaseCurrency",
+          "type": "bool",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "BaseCurrencyCode",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "CurrencyCode",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "CurrencyDescription",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "CurrencySymbol",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "HasActivity",
+          "type": "bool",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "IsFutureRate",
+          "type": "bool",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "RateInverse",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "OriginalRateInverse",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "GroupId",
+          "type": "globally unique identifier",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "RateDate",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "ExchangeRateId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "CurrencyId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Rate",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "OriginalRate",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "HasManualRate",
+          "type": "bool",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Note",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/TaxReportingType",
+      "label": "Tax Reporting Type",
+      "kind": "enumeration",
+      "definition": "The Sage One Accounting API enumeration identifying the BAS/tax reporting mode. The public ResourceModel page defines None (0), SimpleBAS (1) and SST (2); no further tax treatment is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TaxReportingType"
+      },
+      "values": [
+        {
+          "name": "None",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "SimpleBAS",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "SST",
+          "value": 2,
+          "description": ""
+        }
+      ]
     }
   ],
   "relations": [
@@ -35091,22 +35420,16 @@
   ],
   "unresolvedModelReferences": [
     {
-      "source": "sage:model/BASReport",
-      "property": "TaxReportingType",
-      "name": "TaxReportingType",
-      "reason": "The public BASReport response table exposes TaxReportingType as a report field and its example returns 0. The linked ResourceModel page is unavailable, so this reference does not resolve to a captured enum or model definition."
-    },
-    {
       "source": "sage:model/HttpRequestMessage",
       "property": "Content",
       "name": "HttpContent",
-      "reason": "Framework-level HttpContent reference used by HttpRequestMessage.Content. It does not resolve to a Sage business model; no Sage-specific schema is published in the captured API contract."
+      "reason": "Framework-level HttpContent reference exposed by Sage's generated API documentation; it is not a Sage business resource model."
     },
     {
       "source": "sage:model/HttpRequestMessage",
       "property": "Method",
       "name": "HttpMethod",
-      "reason": "Framework-level HttpMethod reference used by HttpRequestMessage.Method. It does not resolve to a Sage business model; no Sage-specific schema is published in the captured API contract."
+      "reason": "Framework-level HttpMethod reference exposed by Sage's generated API documentation; it is not a Sage business resource model."
     }
   ],
   "axioms": [
@@ -35163,19 +35486,19 @@
   ],
   "statistics": {
     "serviceCount": 162,
-    "modelCount": 211,
-    "propertyCount": 2454,
+    "modelCount": 213,
+    "propertyCount": 2479,
     "conceptCount": 25,
-    "unresolvedModelReferenceCount": 3,
-    "enumCount": 22,
+    "unresolvedModelReferenceCount": 2,
+    "enumCount": 23,
     "modelReferenceCount": 109,
-    "enumReferenceCount": 24,
+    "enumReferenceCount": 25,
     "operationCount": 622,
     "schemaModelCount": 138,
-    "operationModelReferenceCount": 1216,
-    "operationEnumReferenceCount": 123,
+    "operationModelReferenceCount": 1220,
+    "operationEnumReferenceCount": 124,
     "operationSchemaModelReferenceCount": 315,
-    "unresolvedOperationReferenceCount": 8,
+    "unresolvedOperationReferenceCount": 3,
     "duplicatePropertyNameCount": 1
   },
   "modelReferenceEdges": [
@@ -35732,6 +36055,11 @@
       "target": "sage:enum/AccountType"
     },
     {
+      "source": "sage:model/BASReport",
+      "property": "TaxReportingType",
+      "target": "sage:enum/TaxReportingType"
+    },
+    {
       "source": "sage:model/BankAccount",
       "property": "PaymentMethod",
       "target": "sage:enum/PaymentMethod"
@@ -35925,13 +36253,13 @@
     ],
     "sampleJsonPolicy": "Excluded from the ontology because Sage sample payloads are illustrative, not normative model definitions.",
     "operationReferenceStatistics": {
-      "modelReferenceCount": 1216,
-      "enumReferenceCount": 123,
+      "modelReferenceCount": 1220,
+      "enumReferenceCount": 124,
       "schemaModelReferenceCount": 315,
-      "unresolvedReferenceCount": 8
+      "unresolvedReferenceCount": 3
     },
     "schemaModels": "operations/schema-models.json",
-    "schemaModelCount": 137
+    "schemaModelCount": 138
   },
   "duplicatePropertyNames": [
     {
