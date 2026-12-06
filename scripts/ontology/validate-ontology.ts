@@ -232,7 +232,10 @@ const validateSchemaShape = (value: unknown, schema: JsonSchema, path: string): 
           return false;
         }
       }
-      return branch.type !== "object" || (typeof value === "object" && value !== null);
+      if (branch.type === "null") return value === null;
+      if (branch.type === "object")
+        return typeof value === "object" && value !== null && !Array.isArray(value);
+      return true;
     });
     assert.equal(matches.length, 1, `Expected exactly one schema branch at ${path}`);
     validateSchemaShape(value, matches[0]!, path);
@@ -240,14 +243,26 @@ const validateSchemaShape = (value: unknown, schema: JsonSchema, path: string): 
   }
 
   const types = Array.isArray(schema.type) ? schema.type : schema.type ? [schema.type] : [];
-  const validType = (type: string): boolean =>
-    type === "null" ? value === null :
-    type === "object" ? typeof value === "object" && value !== null && !Array.isArray(value) :
-    type === "array" ? Array.isArray(value) :
-    type === "integer" ? typeof value === "number" && Number.isInteger(value) :
-    type === "number" ? typeof value === "number" :
-    type === "boolean" ? typeof value === "boolean" :
-    type === "string" ? typeof value === "string" : false;
+  const validType = (type: string): boolean => {
+    switch (type) {
+      case "null":
+        return value === null;
+      case "object":
+        return typeof value === "object" && value !== null && !Array.isArray(value);
+      case "array":
+        return Array.isArray(value);
+      case "integer":
+        return typeof value === "number" && Number.isInteger(value);
+      case "number":
+        return typeof value === "number";
+      case "boolean":
+        return typeof value === "boolean";
+      case "string":
+        return typeof value === "string";
+      default:
+        return false;
+    }
+  };
   if (types.length > 0) assert.ok(types.some(validType), `Invalid type at ${path}`);
   if ("const" in schema) assert.equal(value, schema.const, `Invalid constant at ${path}`);
   if (schema.enum) assert.ok(schema.enum.includes(value), `Invalid enum value at ${path}`);
