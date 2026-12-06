@@ -118,7 +118,7 @@ const conceptClasses = classes.filter((item) => item.kind === "accountingConcept
 assert.equal(serviceClasses.length, catalogue.totalServices);
 assert.equal(modelClasses.length, Object.keys(resources).length + Object.keys(extensions.models).filter((name) => !(name in resources)).length);
 assert.equal(enumClasses.length, Object.keys(extensions.enums).length);
-assert.equal(ontology.statistics.propertyCount, modelClasses.reduce((total, model) => total + (model.properties?.length ?? 0), 0);
+assert.equal(ontology.statistics.propertyCount, modelClasses.reduce((total, model) => total + (model.properties?.length ?? 0), 0));
 assert.equal(ontology.statistics.serviceCount, serviceClasses.length);
 assert.equal(ontology.statistics.modelCount, modelClasses.length);
 assert.equal(ontology.statistics.enumCount, enumClasses.length);
