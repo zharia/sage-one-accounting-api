@@ -129,6 +129,7 @@ type SchemaModel = {
   id: string;
   name: string;
   kind: string;
+  category: "object-schema" | "primitive" | "media-type" | "framework-type";
   definition: string;
   definitionStatus: string;
   variants: { signature: string; properties: Property[] }[];
@@ -547,16 +548,25 @@ for (const endpoint of catalogue.endpoints) {
     const name = schema.modelName;
     const properties = normalizeSchema(schema)?.fields ?? [];
     const signature = JSON.stringify(properties);
-    if (!expectedSchemaModels.has(name))
+    if (!expectedSchemaModels.has(name)) {
+      const category: SchemaModel["category"] = ["boolean", "number", "string"].includes(name)
+        ? "primitive"
+        : ["application/octet-stream", "multipart/form-data"].includes(name)
+          ? "media-type"
+          : ["HttpResponseMessage", "IHttpActionResult", "Object"].includes(name)
+            ? "framework-type"
+            : "object-schema";
       expectedSchemaModels.set(name, {
         id: `sage:apiSchemaModel/${name}`,
         name,
         kind: "apiSchemaModel",
-        definition: `Sage operation schema model ${name}, derived from endpoint schema definitions.`,
+        category,
+        definition: `Sage operation schema name ${name} (${category}), derived from endpoint schema definitions.`,
         definitionStatus: "structurally-defined",
         variants: [],
         sources: [],
       });
+    }
     const item = expectedSchemaModels.get(name)!;
     if (!item.variants.some((variant) => variant.signature === signature))
       item.variants.push({ signature, properties });
