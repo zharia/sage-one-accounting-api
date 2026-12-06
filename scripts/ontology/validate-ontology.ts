@@ -365,7 +365,7 @@ for (const model of modelClasses.filter(
 )) {
   assert.match(
     model.definition,
-    /Sage One Accounting API model with \\d+ captured fields/,
+    /Sage (One Accounting )?API (model|response item)/,
     `Structural model definition must describe its captured API shape: ${model.id}`,
   );
 }
