@@ -34302,7 +34302,8 @@
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
-        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=DocumentHistory"
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=DocumentHistory",
+        "sourceKind": "resource-model-field-table"
       },
       "properties": [
         {
@@ -34399,11 +34400,12 @@
       "id": "sage:model/ExchangeRateResponse",
       "label": "ExchangeRateResponse",
       "kind": "resourceModel",
-      "definition": "A Sage One Accounting API model with 17 captured fields (IsBaseCurrency, BaseCurrencyCode, CurrencyCode, CurrencyDescription, CurrencySymbol, HasActivity, IsFutureRate, RateInverse, and 9 further fields). Its public endpoint response field table and example defines the wire structure; no additional business semantics are asserted.",
+      "definition": "A Sage One Accounting API response item observed in the ExchangeRates response example. It contains 17 JSON fields; scalar types record only the example's JSON types and are not a normative schema because Sage's linked ResourceModel page is unavailable.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
-        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ExchangeRates-Get_date_currencyIds"
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ExchangeRates-Get_date_currencyIds",
+        "sourceKind": "endpoint-response-example"
       },
       "properties": [
         {
@@ -34603,7 +34605,8 @@
       "definitionStatus": "source-defined",
       "source": {
         "snapshot": "model-extensions.json",
-        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TaxReportingType"
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TaxReportingType",
+        "sourceKind": "enumeration-value-table"
       },
       "values": [
         {
