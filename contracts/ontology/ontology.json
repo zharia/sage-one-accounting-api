@@ -30156,6 +30156,937 @@
           "description": ""
         }
       ]
+    },
+    {
+      "id": "sage:enum/AccountType",
+      "label": "Account Type",
+      "kind": "enumeration",
+      "definition": "Enumeration Account Type as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=AccountType"
+      },
+      "values": [
+        {
+          "name": "Account",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "SystemAccount",
+          "value": 2,
+          "description": ""
+        },
+        {
+          "name": "SalesOrPurchasesAccount",
+          "value": 3,
+          "description": ""
+        },
+        {
+          "name": "BankAccount",
+          "value": 4,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/BankStatementMatchingOption",
+      "label": "Bank Statement Matching Option",
+      "kind": "enumeration",
+      "definition": "Enumeration Bank Statement Matching Option as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=BankStatementMatchingOption"
+      },
+      "values": [
+        {
+          "name": "NoMatching",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "MatchByDateAndAmount",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "MatchByDateAmountAndDescription",
+          "value": 2,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/BankTransactionType",
+      "label": "Bank Transaction Type",
+      "kind": "enumeration",
+      "definition": "Enumeration Bank Transaction Type as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=BankTransactionType"
+      },
+      "values": [
+        {
+          "name": "Account",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "Customer",
+          "value": 2,
+          "description": ""
+        },
+        {
+          "name": "Supplier",
+          "value": 3,
+          "description": ""
+        },
+        {
+          "name": "Transfer",
+          "value": 4,
+          "description": ""
+        },
+        {
+          "name": "Tax",
+          "value": 5,
+          "description": ""
+        },
+        {
+          "name": "Split",
+          "value": 6,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/CommercialDocumentLineType",
+      "label": "Commercial Document Line Type",
+      "kind": "enumeration",
+      "definition": "Enumeration Commercial Document Line Type as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=CommercialDocumentLineType"
+      },
+      "values": [
+        {
+          "name": "Item",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "Account",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "Time",
+          "value": 3,
+          "description": ""
+        },
+        {
+          "name": "TimeEntry",
+          "value": 4,
+          "description": ""
+        },
+        {
+          "name": "Recharge",
+          "value": 5,
+          "description": ""
+        },
+        {
+          "name": "Bundle",
+          "value": 6,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/CommunicationMethodType",
+      "label": "Communication Method Type",
+      "kind": "enumeration",
+      "definition": "Enumeration Communication Method Type as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=CommunicationMethodType"
+      },
+      "values": [
+        {
+          "name": "None",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "Print",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "Email",
+          "value": 2,
+          "description": ""
+        },
+        {
+          "name": "Both",
+          "value": 3,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/CompanyStatus",
+      "label": "Company Status",
+      "kind": "enumeration",
+      "definition": "Enumeration Company Status as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=CompanyStatus"
+      },
+      "values": [
+        {
+          "name": "None",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "RegistrationExpired",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "UserAccessDenied",
+          "value": 2,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/CompanyTransferStatus",
+      "label": "Company Transfer Status",
+      "kind": "enumeration",
+      "definition": "Enumeration Company Transfer Status as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=CompanyTransferStatus"
+      },
+      "values": [
+        {
+          "name": "None",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "Pending",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "Completed",
+          "value": 2,
+          "description": ""
+        },
+        {
+          "name": "Rejected",
+          "value": 3,
+          "description": ""
+        },
+        {
+          "name": "Expired",
+          "value": 4,
+          "description": ""
+        },
+        {
+          "name": "Canceled",
+          "value": 5,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/CustomerReceiptStatus",
+      "label": "Customer Receipt Status",
+      "kind": "enumeration",
+      "definition": "Enumeration Customer Receipt Status as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=CustomerReceiptStatus"
+      },
+      "values": [
+        {
+          "name": "None",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "LockedGSTBadDebtRecovery",
+          "value": 1,
+          "description": "When a GST Bad Debt recovery is processed, part of the process relies on the Invoice Total Outstanding, this is controlled by the Receipt. We use this Status to indicate that documents cannot be deleted or unallocated as a Dad Debt recovery is using an invoice this receipt is linked to."
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/DueDateMethod",
+      "label": "Due Date Method",
+      "kind": "enumeration",
+      "definition": "Enumeration Due Date Method as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=DueDateMethod"
+      },
+      "values": [
+        {
+          "name": "NumberOfDays",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "DayOfCurrentMonth",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "DayOfNextMonth",
+          "value": 2,
+          "description": ""
+        },
+        {
+          "name": "EndOfCurrentMonth",
+          "value": 3,
+          "description": ""
+        },
+        {
+          "name": "DaysFromEndOfInvoiceMonth",
+          "value": 4,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/Effect",
+      "label": "Effect",
+      "kind": "enumeration",
+      "definition": "Enumeration Effect as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=Effect"
+      },
+      "values": [
+        {
+          "name": "Debit",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "Credit",
+          "value": 2,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/HttpStatusCode",
+      "label": "Http Status Code",
+      "kind": "enumeration",
+      "definition": "Enumeration Http Status Code as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=HttpStatusCode"
+      },
+      "values": [
+        {
+          "name": "Continue",
+          "value": 100,
+          "description": ""
+        },
+        {
+          "name": "SwitchingProtocols",
+          "value": 101,
+          "description": ""
+        },
+        {
+          "name": "OK",
+          "value": 200,
+          "description": ""
+        },
+        {
+          "name": "Created",
+          "value": 201,
+          "description": ""
+        },
+        {
+          "name": "Accepted",
+          "value": 202,
+          "description": ""
+        },
+        {
+          "name": "NonAuthoritativeInformation",
+          "value": 203,
+          "description": ""
+        },
+        {
+          "name": "NoContent",
+          "value": 204,
+          "description": ""
+        },
+        {
+          "name": "ResetContent",
+          "value": 205,
+          "description": ""
+        },
+        {
+          "name": "PartialContent",
+          "value": 206,
+          "description": ""
+        },
+        {
+          "name": "MultipleChoices",
+          "value": 300,
+          "description": ""
+        },
+        {
+          "name": "Ambiguous",
+          "value": 300,
+          "description": ""
+        },
+        {
+          "name": "MovedPermanently",
+          "value": 301,
+          "description": ""
+        },
+        {
+          "name": "Moved",
+          "value": 301,
+          "description": ""
+        },
+        {
+          "name": "Found",
+          "value": 302,
+          "description": ""
+        },
+        {
+          "name": "Redirect",
+          "value": 302,
+          "description": ""
+        },
+        {
+          "name": "SeeOther",
+          "value": 303,
+          "description": ""
+        },
+        {
+          "name": "RedirectMethod",
+          "value": 303,
+          "description": ""
+        },
+        {
+          "name": "NotModified",
+          "value": 304,
+          "description": ""
+        },
+        {
+          "name": "UseProxy",
+          "value": 305,
+          "description": ""
+        },
+        {
+          "name": "Unused",
+          "value": 306,
+          "description": ""
+        },
+        {
+          "name": "TemporaryRedirect",
+          "value": 307,
+          "description": ""
+        },
+        {
+          "name": "RedirectKeepVerb",
+          "value": 307,
+          "description": ""
+        },
+        {
+          "name": "BadRequest",
+          "value": 400,
+          "description": ""
+        },
+        {
+          "name": "Unauthorized",
+          "value": 401,
+          "description": ""
+        },
+        {
+          "name": "PaymentRequired",
+          "value": 402,
+          "description": ""
+        },
+        {
+          "name": "Forbidden",
+          "value": 403,
+          "description": ""
+        },
+        {
+          "name": "NotFound",
+          "value": 404,
+          "description": ""
+        },
+        {
+          "name": "MethodNotAllowed",
+          "value": 405,
+          "description": ""
+        },
+        {
+          "name": "NotAcceptable",
+          "value": 406,
+          "description": ""
+        },
+        {
+          "name": "ProxyAuthenticationRequired",
+          "value": 407,
+          "description": ""
+        },
+        {
+          "name": "RequestTimeout",
+          "value": 408,
+          "description": ""
+        },
+        {
+          "name": "Conflict",
+          "value": 409,
+          "description": ""
+        },
+        {
+          "name": "Gone",
+          "value": 410,
+          "description": ""
+        },
+        {
+          "name": "LengthRequired",
+          "value": 411,
+          "description": ""
+        },
+        {
+          "name": "PreconditionFailed",
+          "value": 412,
+          "description": ""
+        },
+        {
+          "name": "RequestEntityTooLarge",
+          "value": 413,
+          "description": ""
+        },
+        {
+          "name": "RequestUriTooLong",
+          "value": 414,
+          "description": ""
+        },
+        {
+          "name": "UnsupportedMediaType",
+          "value": 415,
+          "description": ""
+        },
+        {
+          "name": "RequestedRangeNotSatisfiable",
+          "value": 416,
+          "description": ""
+        },
+        {
+          "name": "ExpectationFailed",
+          "value": 417,
+          "description": ""
+        },
+        {
+          "name": "UpgradeRequired",
+          "value": 426,
+          "description": ""
+        },
+        {
+          "name": "InternalServerError",
+          "value": 500,
+          "description": ""
+        },
+        {
+          "name": "NotImplemented",
+          "value": 501,
+          "description": ""
+        },
+        {
+          "name": "BadGateway",
+          "value": 502,
+          "description": ""
+        },
+        {
+          "name": "ServiceUnavailable",
+          "value": 503,
+          "description": ""
+        },
+        {
+          "name": "GatewayTimeout",
+          "value": 504,
+          "description": ""
+        },
+        {
+          "name": "HttpVersionNotSupported",
+          "value": 505,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/PaymentMethod",
+      "label": "Payment Method",
+      "kind": "enumeration",
+      "definition": "Enumeration Payment Method as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=PaymentMethod"
+      },
+      "values": [
+        {
+          "name": "Cash",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "Cheque",
+          "value": 2,
+          "description": ""
+        },
+        {
+          "name": "CreditCard",
+          "value": 3,
+          "description": ""
+        },
+        {
+          "name": "EFT",
+          "value": 4,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/ReportingLevelType",
+      "label": "Reporting Level Type",
+      "kind": "enumeration",
+      "definition": "Enumeration Reporting Level Type as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=ReportingLevelType"
+      },
+      "values": [
+        {
+          "name": "Category",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "Group",
+          "value": 2,
+          "description": ""
+        },
+        {
+          "name": "Account",
+          "value": 3,
+          "description": ""
+        },
+        {
+          "name": "SystemAccount",
+          "value": 4,
+          "description": ""
+        },
+        {
+          "name": "ItemReportingGroup",
+          "value": 5,
+          "description": ""
+        },
+        {
+          "name": "BankAccount",
+          "value": 6,
+          "description": ""
+        },
+        {
+          "name": "Total",
+          "value": 10,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/RoundingType",
+      "label": "Rounding Type",
+      "kind": "enumeration",
+      "definition": "Enumeration Rounding Type as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=RoundingType"
+      },
+      "values": [
+        {
+          "name": "Up",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "Down",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "Normal",
+          "value": 2,
+          "description": ""
+        },
+        {
+          "name": "None",
+          "value": 3,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/SupplierPaymentStatus",
+      "label": "Supplier Payment Status",
+      "kind": "enumeration",
+      "definition": "Enumeration Supplier Payment Status as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=SupplierPaymentStatus"
+      },
+      "values": [
+        {
+          "name": "None",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "LockedInputTaxAdjustment",
+          "value": 1,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/TakeOnBalanceAccountType",
+      "label": "Take On Balance Account Type",
+      "kind": "enumeration",
+      "definition": "Enumeration Take On Balance Account Type as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TakeOnBalanceAccountType"
+      },
+      "values": [
+        {
+          "name": "Account",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "SystemAccount",
+          "value": 2,
+          "description": ""
+        },
+        {
+          "name": "BankAccount",
+          "value": 3,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/TaxAdjustmentAccountType",
+      "label": "Tax Adjustment Account Type",
+      "kind": "enumeration",
+      "definition": "Enumeration Tax Adjustment Account Type as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TaxAdjustmentAccountType"
+      },
+      "values": [
+        {
+          "name": "TaxPayable",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "TaxProvision",
+          "value": 2,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/TaxAdjustmentType",
+      "label": "Tax Adjustment Type",
+      "kind": "enumeration",
+      "definition": "Enumeration Tax Adjustment Type as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TaxAdjustmentType"
+      },
+      "values": [
+        {
+          "name": "InputTax",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "OutputTax",
+          "value": 2,
+          "description": ""
+        },
+        {
+          "name": "DRCInputTax",
+          "value": 3,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/TaxSystem",
+      "label": "Tax System",
+      "kind": "enumeration",
+      "definition": "Enumeration Tax System as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TaxSystem"
+      },
+      "values": [
+        {
+          "name": "InvoiceBased",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "PaymentsBased",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "NoTax",
+          "value": 2,
+          "description": ""
+        },
+        {
+          "name": "InvoiceBasedSST",
+          "value": 3,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/TimeTrackingBillingMethodType",
+      "label": "Time Tracking Billing Method Type",
+      "kind": "enumeration",
+      "definition": "Enumeration Time Tracking Billing Method Type as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TimeTrackingBillingMethodType"
+      },
+      "values": [
+        {
+          "name": "SingleProjectRate",
+          "value": 1,
+          "description": "Timesheet tasks will be consolidated into one invoice line"
+        },
+        {
+          "name": "ProjectRatePerHour",
+          "value": 2,
+          "description": "This project will be billed using a project hourly rate."
+        },
+        {
+          "name": "StaffRatePerHour",
+          "value": 3,
+          "description": "This project will be billed using the relevant user rate for each task."
+        },
+        {
+          "name": "TaskRatePerHour",
+          "value": 4,
+          "description": "This project will be billed using the task rate."
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/TimeTrackingExpenseBillingMethod",
+      "label": "Time Tracking Expense Billing Method",
+      "kind": "enumeration",
+      "definition": "Enumeration Time Tracking Expense Billing Method as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TimeTrackingExpenseBillingMethod"
+      },
+      "values": [
+        {
+          "name": "None",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "RechargeAtCost",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "RechargeAtMarkupPercentage",
+          "value": 2,
+          "description": ""
+        },
+        {
+          "name": "RechargeAtAmount",
+          "value": 3,
+          "description": ""
+        },
+        {
+          "name": "NoRecharge",
+          "value": 4,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:enum/TimeTrackingInvoicingMethodType",
+      "label": "Time Tracking Invoicing Method Type",
+      "kind": "enumeration",
+      "definition": "Enumeration Time Tracking Invoicing Method Type as recorded by Sage ResourceModel discovery. Values are preserved exactly; no business meaning beyond the captured value names and descriptions is inferred.",
+      "definitionStatus": "source-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TimeTrackingInvoicingMethodType"
+      },
+      "values": [
+        {
+          "name": "TaskDetailed",
+          "value": 1,
+          "description": "Each timesheet task will appear as a separate invoice line item."
+        },
+        {
+          "name": "GroupByTask",
+          "value": 2,
+          "description": "Timesheet tasks will be grouped on an invoice line."
+        },
+        {
+          "name": "Consolidated",
+          "value": 3,
+          "description": "Consolidate all timesheet tasks into one invoice line per project."
+        }
+      ]
     }
   ],
   "relations": [
@@ -30202,6 +31133,17 @@
         "sage:resourceModel"
       ],
       "definition": "An explicitly curated conceptual association to an API resource representation. It does not assert semantic equivalence."
+    },
+    {
+      "id": "rel:references-enum",
+      "label": "references enumeration",
+      "domain": [
+        "sage:resourceModel"
+      ],
+      "range": [
+        "sage:enum"
+      ],
+      "definition": "A property type resolves to an enumeration captured from Sage ResourceModel discovery. This is a structural type reference."
     }
   ],
   "serviceModelAssociations": [
@@ -30778,116 +31720,70 @@
   ],
   "unresolvedModelReferences": [
     {
-      "name": "AccountType",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "AgeingTransaction",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "BankStatementMatchingOption",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "BankTransactionType",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "CommercialDocumentLineType",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "CommunicationMethodType",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "CompanyStatus",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "CompanyTransferStatus",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "ComparativeProfitAndLossStatementLine",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "CustomerReceiptStatus",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "DueDateMethod",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "Effect",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "HttpContent",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "HttpMethod",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "IncomeVsExpensesPeriodGrouping",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "PaymentMethod",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "PeriodGrouping",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "ReportingLevelType",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "RoundingType",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "SupplierPaymentStatus",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "TakeOnBalanceAccountType",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "TaxAdjustmentAccountType",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
-      "name": "TaxAdjustmentType",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
-    },
-    {
+      "source": "sage:model/BASReport",
+      "property": "TaxReportingType",
       "name": "TaxReportingType",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
+      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
     },
     {
-      "name": "TaxSystem",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
+      "source": "sage:model/ComparativeProfitAndLossStatement",
+      "property": "Periods",
+      "name": "PeriodGrouping",
+      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
     },
     {
-      "name": "TimeTrackingBillingMethodType",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
+      "source": "sage:model/ComparativeProfitAndLossStatement",
+      "property": "SalesLines",
+      "name": "ComparativeProfitAndLossStatementLine",
+      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
     },
     {
-      "name": "TimeTrackingExpenseBillingMethod",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
+      "source": "sage:model/ComparativeProfitAndLossStatement",
+      "property": "CostOfSalesLines",
+      "name": "ComparativeProfitAndLossStatementLine",
+      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
     },
     {
-      "name": "TimeTrackingInvoicingMethodType",
-      "reason": "modelRef does not resolve to a captured resource model; no target definition is invented"
+      "source": "sage:model/ComparativeProfitAndLossStatement",
+      "property": "OtherIncomeLines",
+      "name": "ComparativeProfitAndLossStatementLine",
+      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
+    },
+    {
+      "source": "sage:model/ComparativeProfitAndLossStatement",
+      "property": "ExpenseLines",
+      "name": "ComparativeProfitAndLossStatementLine",
+      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
+    },
+    {
+      "source": "sage:model/CustomerAgeing",
+      "property": "AgeingTransactions",
+      "name": "AgeingTransaction",
+      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
+    },
+    {
+      "source": "sage:model/HttpRequestMessage",
+      "property": "Content",
+      "name": "HttpContent",
+      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
+    },
+    {
+      "source": "sage:model/HttpRequestMessage",
+      "property": "Method",
+      "name": "HttpMethod",
+      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
+    },
+    {
+      "source": "sage:model/IncomeVsExpense",
+      "property": "Periods",
+      "name": "IncomeVsExpensesPeriodGrouping",
+      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
+    },
+    {
+      "source": "sage:model/SupplierAgeing",
+      "property": "AgeingTransactions",
+      "name": "AgeingTransaction",
+      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
     }
   ],
   "axioms": [
@@ -30947,6 +31843,583 @@
     "modelCount": 180,
     "propertyCount": 2200,
     "conceptCount": 25,
-    "unresolvedModelReferenceCount": 28
-  }
+    "unresolvedModelReferenceCount": 11,
+    "enumCount": 22,
+    "modelReferenceCount": 90,
+    "enumReferenceCount": 24
+  },
+  "modelReferenceEdges": [
+    {
+      "source": "sage:model/Account",
+      "property": "Category",
+      "target": "sage:model/AccountCategory"
+    },
+    {
+      "source": "sage:model/Account",
+      "property": "DefaultTaxType",
+      "target": "sage:model/TaxType"
+    },
+    {
+      "source": "sage:model/AccountBalance",
+      "property": "BudgetItemPeriods",
+      "target": "sage:model/BudgetItemPeriod"
+    },
+    {
+      "source": "sage:model/AnalysisType",
+      "property": "AnalysisCategories",
+      "target": "sage:model/AnalysisCategory"
+    },
+    {
+      "source": "sage:model/Asset",
+      "property": "Category",
+      "target": "sage:model/AssetCategory"
+    },
+    {
+      "source": "sage:model/Asset",
+      "property": "Location",
+      "target": "sage:model/AssetLocation"
+    },
+    {
+      "source": "sage:model/BankAccount",
+      "property": "Category",
+      "target": "sage:model/BankAccountCategory"
+    },
+    {
+      "source": "sage:model/BankAccount",
+      "property": "BankFeedAccount",
+      "target": "sage:model/BankFeedAccount"
+    },
+    {
+      "source": "sage:model/BankFeedAccount",
+      "property": "BankFeedAccountGroup",
+      "target": "sage:model/BankFeedAccountGroup"
+    },
+    {
+      "source": "sage:model/BaseBankTransaction",
+      "property": "SplitTransactions",
+      "target": "sage:model/BaseBankTransaction"
+    },
+    {
+      "source": "sage:model/Budget",
+      "property": "BudgetItems",
+      "target": "sage:model/BudgetItem"
+    },
+    {
+      "source": "sage:model/BudgetItem",
+      "property": "Account",
+      "target": "sage:model/BudgetItemAccount"
+    },
+    {
+      "source": "sage:model/BudgetItem",
+      "property": "BudgetItemPeriods",
+      "target": "sage:model/BudgetItemPeriod"
+    },
+    {
+      "source": "sage:model/BudgetItemAccount",
+      "property": "Category",
+      "target": "sage:model/AccountCategory"
+    },
+    {
+      "source": "sage:model/CRMActivity",
+      "property": "CRMActivityNotes",
+      "target": "sage:model/CRMActivityNote"
+    },
+    {
+      "source": "sage:model/ClosingTaxPeriodRequestModel",
+      "property": "TaxPeriod",
+      "target": "sage:model/TaxPeriod"
+    },
+    {
+      "source": "sage:model/Company",
+      "property": "Attachment",
+      "target": "sage:model/CompanyLogo"
+    },
+    {
+      "source": "sage:model/Customer",
+      "property": "Category",
+      "target": "sage:model/CustomerCategory"
+    },
+    {
+      "source": "sage:model/Customer",
+      "property": "SalesRepresentative",
+      "target": "sage:model/SalesRepresentative"
+    },
+    {
+      "source": "sage:model/Customer",
+      "property": "DefaultPriceList",
+      "target": "sage:model/AdditionalPriceList"
+    },
+    {
+      "source": "sage:model/Customer",
+      "property": "DefaultTaxType",
+      "target": "sage:model/TaxType"
+    },
+    {
+      "source": "sage:model/CustomerAdjustment",
+      "property": "Customer",
+      "target": "sage:model/Customer"
+    },
+    {
+      "source": "sage:model/CustomerAdjustment",
+      "property": "Account",
+      "target": "sage:model/Account"
+    },
+    {
+      "source": "sage:model/CustomerAgeing",
+      "property": "Customer",
+      "target": "sage:model/Customer"
+    },
+    {
+      "source": "sage:model/CustomerReceipt",
+      "property": "Customer",
+      "target": "sage:model/Customer"
+    },
+    {
+      "source": "sage:model/CustomerReceipt",
+      "property": "SalesRepresentative",
+      "target": "sage:model/SalesRepresentative"
+    },
+    {
+      "source": "sage:model/CustomerReceipt",
+      "property": "BankAccount",
+      "target": "sage:model/BankAccount"
+    },
+    {
+      "source": "sage:model/CustomerReturn",
+      "property": "Customer",
+      "target": "sage:model/Customer"
+    },
+    {
+      "source": "sage:model/CustomerReturn",
+      "property": "SalesRepresentative",
+      "target": "sage:model/SalesRepresentative"
+    },
+    {
+      "source": "sage:model/CustomerReturn",
+      "property": "Lines",
+      "target": "sage:model/CommercialDocumentLine"
+    },
+    {
+      "source": "sage:model/CustomerStatement",
+      "property": "Customer",
+      "target": "sage:model/Customer"
+    },
+    {
+      "source": "sage:model/CustomerStatement",
+      "property": "StatementLines",
+      "target": "sage:model/CustomerStatementLine"
+    },
+    {
+      "source": "sage:model/CustomerWriteOff",
+      "property": "Customer",
+      "target": "sage:model/Customer"
+    },
+    {
+      "source": "sage:model/HttpRequestMessage",
+      "property": "Version",
+      "target": "sage:model/Version"
+    },
+    {
+      "source": "sage:model/Item",
+      "property": "Category",
+      "target": "sage:model/ItemCategory"
+    },
+    {
+      "source": "sage:model/Item",
+      "property": "TaxTypeSales",
+      "target": "sage:model/TaxType"
+    },
+    {
+      "source": "sage:model/Item",
+      "property": "TaxTypePurchases",
+      "target": "sage:model/TaxType"
+    },
+    {
+      "source": "sage:model/Item",
+      "property": "ItemReportingGroupSales",
+      "target": "sage:model/ItemReportGroup"
+    },
+    {
+      "source": "sage:model/Item",
+      "property": "ItemReportingGroupPurchases",
+      "target": "sage:model/ItemReportGroup"
+    },
+    {
+      "source": "sage:model/Item",
+      "property": "ItemReportingGroupInventory",
+      "target": "sage:model/ItemReportGroup"
+    },
+    {
+      "source": "sage:model/Item",
+      "property": "ItemReportingGroupItemAdjustments",
+      "target": "sage:model/ItemReportGroup"
+    },
+    {
+      "source": "sage:model/Item",
+      "property": "AccountServiceItemRecovery",
+      "target": "sage:model/Account"
+    },
+    {
+      "source": "sage:model/Item",
+      "property": "AdditionalItemPrices",
+      "target": "sage:model/AdditionalItemPrice"
+    },
+    {
+      "source": "sage:model/Item",
+      "property": "Attachments",
+      "target": "sage:model/Attachment"
+    },
+    {
+      "source": "sage:model/ItemBundle",
+      "property": "ItemBundleItems",
+      "target": "sage:model/ItemBundleItem"
+    },
+    {
+      "source": "sage:model/ItemReportGroup",
+      "property": "AccountCategory",
+      "target": "sage:model/AccountCategory"
+    },
+    {
+      "source": "sage:model/OutstandingSupplierDocument",
+      "property": "Supplier",
+      "target": "sage:model/Supplier"
+    },
+    {
+      "source": "sage:model/OutstandingSupplierDocument",
+      "property": "Lines",
+      "target": "sage:model/CommercialDocumentLine"
+    },
+    {
+      "source": "sage:model/PurchaseOrder",
+      "property": "Supplier",
+      "target": "sage:model/Supplier"
+    },
+    {
+      "source": "sage:model/PurchaseOrder",
+      "property": "Lines",
+      "target": "sage:model/CommercialDocumentLine"
+    },
+    {
+      "source": "sage:model/Quote",
+      "property": "Customer",
+      "target": "sage:model/Customer"
+    },
+    {
+      "source": "sage:model/Quote",
+      "property": "SalesRepresentative",
+      "target": "sage:model/SalesRepresentative"
+    },
+    {
+      "source": "sage:model/Quote",
+      "property": "Lines",
+      "target": "sage:model/CommercialDocumentLine"
+    },
+    {
+      "source": "sage:model/RecurringInvoice",
+      "property": "Customer",
+      "target": "sage:model/Customer"
+    },
+    {
+      "source": "sage:model/RecurringInvoice",
+      "property": "SalesRepresentative",
+      "target": "sage:model/SalesRepresentative"
+    },
+    {
+      "source": "sage:model/RecurringInvoice",
+      "property": "Schedule",
+      "target": "sage:model/Schedule"
+    },
+    {
+      "source": "sage:model/RecurringInvoice",
+      "property": "RecurringProfile",
+      "target": "sage:model/RecurringProfile"
+    },
+    {
+      "source": "sage:model/RecurringInvoice",
+      "property": "Lines",
+      "target": "sage:model/CommercialDocumentLine"
+    },
+    {
+      "source": "sage:model/RecurringJournal",
+      "property": "RecurringJournalTransactions",
+      "target": "sage:model/RecurringJournalTransaction"
+    },
+    {
+      "source": "sage:model/RecurringJournal",
+      "property": "RecurringJournalRecurrence",
+      "target": "sage:model/RecurringJournalRecurrence"
+    },
+    {
+      "source": "sage:model/SalesOrder",
+      "property": "Customer",
+      "target": "sage:model/Customer"
+    },
+    {
+      "source": "sage:model/SalesOrder",
+      "property": "SalesRepresentative",
+      "target": "sage:model/SalesRepresentative"
+    },
+    {
+      "source": "sage:model/SalesOrder",
+      "property": "Lines",
+      "target": "sage:model/CommercialDocumentLine"
+    },
+    {
+      "source": "sage:model/Supplier",
+      "property": "Category",
+      "target": "sage:model/SupplierCategory"
+    },
+    {
+      "source": "sage:model/Supplier",
+      "property": "DefaultTaxType",
+      "target": "sage:model/TaxType"
+    },
+    {
+      "source": "sage:model/SupplierAdjustment",
+      "property": "Supplier",
+      "target": "sage:model/Supplier"
+    },
+    {
+      "source": "sage:model/SupplierAdjustment",
+      "property": "Account",
+      "target": "sage:model/Account"
+    },
+    {
+      "source": "sage:model/SupplierAgeing",
+      "property": "Supplier",
+      "target": "sage:model/Supplier"
+    },
+    {
+      "source": "sage:model/SupplierInvoice",
+      "property": "Supplier",
+      "target": "sage:model/Supplier"
+    },
+    {
+      "source": "sage:model/SupplierInvoice",
+      "property": "Lines",
+      "target": "sage:model/CommercialDocumentLine"
+    },
+    {
+      "source": "sage:model/SupplierPayment",
+      "property": "Supplier",
+      "target": "sage:model/Supplier"
+    },
+    {
+      "source": "sage:model/SupplierPayment",
+      "property": "BankAccount",
+      "target": "sage:model/BankAccount"
+    },
+    {
+      "source": "sage:model/SupplierReturn",
+      "property": "Supplier",
+      "target": "sage:model/Supplier"
+    },
+    {
+      "source": "sage:model/SupplierReturn",
+      "property": "Lines",
+      "target": "sage:model/CommercialDocumentLine"
+    },
+    {
+      "source": "sage:model/TakeOnAccountBalance",
+      "property": "Category",
+      "target": "sage:model/AccountCategory"
+    },
+    {
+      "source": "sage:model/TakeOnAccountDetail",
+      "property": "TakeOnAccountGroups",
+      "target": "sage:model/TakeOnAccountGroup"
+    },
+    {
+      "source": "sage:model/TakeOnAccountGroup",
+      "property": "TakeOnAccountBalances",
+      "target": "sage:model/TakeOnAccountBalance"
+    },
+    {
+      "source": "sage:model/TaxInvoice",
+      "property": "Customer",
+      "target": "sage:model/Customer"
+    },
+    {
+      "source": "sage:model/TaxInvoice",
+      "property": "SalesRepresentative",
+      "target": "sage:model/SalesRepresentative"
+    },
+    {
+      "source": "sage:model/TaxInvoice",
+      "property": "Lines",
+      "target": "sage:model/CommercialDocumentLine"
+    },
+    {
+      "source": "sage:model/TimeTrackingProject",
+      "property": "Customer",
+      "target": "sage:model/Customer"
+    },
+    {
+      "source": "sage:model/TimeTrackingProject",
+      "property": "ProjectTasks",
+      "target": "sage:model/TimeTrackingProjectTask"
+    },
+    {
+      "source": "sage:model/TimeTrackingProject",
+      "property": "ProjectStaff",
+      "target": "sage:model/TimeTrackingProjectStaff"
+    },
+    {
+      "source": "sage:model/TimeTrackingProject",
+      "property": "Tasks",
+      "target": "sage:model/TimeTrackingTask"
+    },
+    {
+      "source": "sage:model/TimeTrackingTask",
+      "property": "ProjectTasks",
+      "target": "sage:model/TimeTrackingProjectTask"
+    },
+    {
+      "source": "sage:model/TimeTrackingTimesheet",
+      "property": "WeeklyEntries",
+      "target": "sage:model/DateAndHoursStruct"
+    },
+    {
+      "source": "sage:model/TimeTrackingTimesheet",
+      "property": "MonthlyEntries",
+      "target": "sage:model/DateAndHoursStruct"
+    },
+    {
+      "source": "sage:model/TimeTrackingUpdateProjectRequestModel",
+      "property": "TimeTrackingProject",
+      "target": "sage:model/TimeTrackingProject"
+    },
+    {
+      "source": "sage:model/TimeTrackingUpdateTaskRequestModel",
+      "property": "TimeTrackingTask",
+      "target": "sage:model/TimeTrackingTask"
+    },
+    {
+      "source": "sage:model/TimeTrackingUser",
+      "property": "UserProjects",
+      "target": "sage:model/TimeTrackingProjectStaff"
+    }
+  ],
+  "enumReferenceEdges": [
+    {
+      "source": "sage:model/AccountBalance",
+      "property": "Type",
+      "target": "sage:enum/AccountType"
+    },
+    {
+      "source": "sage:model/BankAccount",
+      "property": "PaymentMethod",
+      "target": "sage:enum/PaymentMethod"
+    },
+    {
+      "source": "sage:model/BankImportMappingSettings",
+      "property": "BankStatementMatchingOption",
+      "target": "sage:enum/BankStatementMatchingOption"
+    },
+    {
+      "source": "sage:model/BaseBankTransaction",
+      "property": "Type",
+      "target": "sage:enum/BankTransactionType"
+    },
+    {
+      "source": "sage:model/BudgetItemAccount",
+      "property": "ReportingLevelType",
+      "target": "sage:enum/ReportingLevelType"
+    },
+    {
+      "source": "sage:model/CommercialDocumentLine",
+      "property": "LineType",
+      "target": "sage:enum/CommercialDocumentLineType"
+    },
+    {
+      "source": "sage:model/Company",
+      "property": "TaxSystem",
+      "target": "sage:enum/TaxSystem"
+    },
+    {
+      "source": "sage:model/Company",
+      "property": "RoundingType",
+      "target": "sage:enum/RoundingType"
+    },
+    {
+      "source": "sage:model/Company",
+      "property": "Status",
+      "target": "sage:enum/CompanyStatus"
+    },
+    {
+      "source": "sage:model/Company",
+      "property": "CompanyTransferStatus",
+      "target": "sage:enum/CompanyTransferStatus"
+    },
+    {
+      "source": "sage:model/CustomerReceipt",
+      "property": "PaymentMethod",
+      "target": "sage:enum/PaymentMethod"
+    },
+    {
+      "source": "sage:model/CustomerReceipt",
+      "property": "Status",
+      "target": "sage:enum/CustomerReceiptStatus"
+    },
+    {
+      "source": "sage:model/CustomerStatementRequestModel",
+      "property": "CommunicationMethod",
+      "target": "sage:enum/CommunicationMethodType"
+    },
+    {
+      "source": "sage:model/JournalEntry",
+      "property": "Effect",
+      "target": "sage:enum/Effect"
+    },
+    {
+      "source": "sage:model/RecurringJournalTransaction",
+      "property": "Effect",
+      "target": "sage:enum/Effect"
+    },
+    {
+      "source": "sage:model/RecurringProfile",
+      "property": "DueDateMethodId",
+      "target": "sage:enum/DueDateMethod"
+    },
+    {
+      "source": "sage:model/SupplierPayment",
+      "property": "PaymentMethod",
+      "target": "sage:enum/PaymentMethod"
+    },
+    {
+      "source": "sage:model/SupplierPayment",
+      "property": "Status",
+      "target": "sage:enum/SupplierPaymentStatus"
+    },
+    {
+      "source": "sage:model/TakeOnAccountBalance",
+      "property": "AccountType",
+      "target": "sage:enum/TakeOnBalanceAccountType"
+    },
+    {
+      "source": "sage:model/TaxAdjustment",
+      "property": "TaxAdjustmentType",
+      "target": "sage:enum/TaxAdjustmentType"
+    },
+    {
+      "source": "sage:model/TaxAdjustment",
+      "property": "TaxAdjustmentAccountType",
+      "target": "sage:enum/TaxAdjustmentAccountType"
+    },
+    {
+      "source": "sage:model/TimeTrackingExpense",
+      "property": "BillingMethod",
+      "target": "sage:enum/TimeTrackingExpenseBillingMethod"
+    },
+    {
+      "source": "sage:model/TimeTrackingProject",
+      "property": "BillingMethodID",
+      "target": "sage:enum/TimeTrackingBillingMethodType"
+    },
+    {
+      "source": "sage:model/TimeTrackingProject",
+      "property": "InvoicingMethodID",
+      "target": "sage:enum/TimeTrackingInvoicingMethodType"
+    }
+  ]
 }
