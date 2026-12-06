@@ -19345,6 +19345,31 @@
       "target": "sage:model/ComparativeProfitAndLossStatement"
     },
     {
+      "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
+      "slot": "response.field.Periods",
+      "target": "sage:model/PeriodGrouping"
+    },
+    {
+      "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
+      "slot": "response.field.SalesLines",
+      "target": "sage:model/ComparativeProfitAndLossStatementLine"
+    },
+    {
+      "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
+      "slot": "response.field.CostOfSalesLines",
+      "target": "sage:model/ComparativeProfitAndLossStatementLine"
+    },
+    {
+      "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
+      "slot": "response.field.OtherIncomeLines",
+      "target": "sage:model/ComparativeProfitAndLossStatementLine"
+    },
+    {
+      "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
+      "slot": "response.field.ExpenseLines",
+      "target": "sage:model/ComparativeProfitAndLossStatementLine"
+    },
+    {
       "source": "sage:operation/POST-Budget-GetDefaultBudget",
       "slot": "request.modelName",
       "target": "sage:model/BudgetRequestModel"
@@ -19823,6 +19848,11 @@
       "source": "sage:operation/POST-CustomerAgeing-GetSummary",
       "slot": "response.field.Customer",
       "target": "sage:model/Customer"
+    },
+    {
+      "source": "sage:operation/POST-CustomerAgeing-GetSummary",
+      "slot": "response.field.AgeingTransactions",
+      "target": "sage:model/AgeingTransaction"
     },
     {
       "source": "sage:operation/POST-CustomerAgeing-GetDetail",
@@ -20603,6 +20633,11 @@
       "source": "sage:operation/POST-IncomeVsExpense-Get",
       "slot": "response.modelName",
       "target": "sage:model/IncomeVsExpense"
+    },
+    {
+      "source": "sage:operation/POST-IncomeVsExpense-Get",
+      "slot": "response.field.Periods",
+      "target": "sage:model/IncomeVsExpensesPeriodGrouping"
     },
     {
       "source": "sage:operation/GET-Item-Get_includeAdditionalItemPrices_includeAttachments",
@@ -22278,6 +22313,11 @@
       "source": "sage:operation/POST-SupplierAgeing-GetSummary",
       "slot": "response.field.Supplier",
       "target": "sage:model/Supplier"
+    },
+    {
+      "source": "sage:operation/POST-SupplierAgeing-GetSummary",
+      "slot": "response.field.AgeingTransactions",
+      "target": "sage:model/AgeingTransaction"
     },
     {
       "source": "sage:operation/POST-SupplierAgeing-GetDetail",
@@ -24619,42 +24659,6 @@
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
-      "slot": "response.field.Periods",
-      "name": "PeriodGrouping",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
-      "slot": "response.field.SalesLines",
-      "name": "ComparativeProfitAndLossStatementLine",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
-      "slot": "response.field.CostOfSalesLines",
-      "name": "ComparativeProfitAndLossStatementLine",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
-      "slot": "response.field.OtherIncomeLines",
-      "name": "ComparativeProfitAndLossStatementLine",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Budget-GetBudgetReport-id_removeZeroValues",
-      "slot": "response.field.ExpenseLines",
-      "name": "ComparativeProfitAndLossStatementLine",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerAgeing-GetSummary",
-      "slot": "response.field.AgeingTransactions",
-      "name": "AgeingTransaction",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-CustomerNoteAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
@@ -24748,12 +24752,6 @@
       "source": "sage:operation/POST-FinancialYear-AddNextFinancialYear",
       "slot": "response.field.Content",
       "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-IncomeVsExpense-Get",
-      "slot": "response.field.Periods",
-      "name": "IncomeVsExpensesPeriodGrouping",
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
@@ -24910,12 +24908,6 @@
       "source": "sage:operation/GET-SecretarialStakeHolder-Get",
       "slot": "response.field.Results",
       "name": "SecretarialStakeHolder",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierAgeing-GetSummary",
-      "slot": "response.field.AgeingTransactions",
-      "name": "AgeingTransaction",
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
@@ -25184,10 +25176,10 @@
     }
   ],
   "operationReferenceStatistics": {
-    "modelReferenceCount": 1167,
+    "modelReferenceCount": 1175,
     "enumReferenceCount": 123,
     "schemaModelReferenceCount": 263,
-    "unresolvedReferenceCount": 109
+    "unresolvedReferenceCount": 101
   },
   "schemaModels": {
     "file": "schema-models.json",
