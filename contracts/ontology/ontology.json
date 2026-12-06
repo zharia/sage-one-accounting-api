@@ -31528,6 +31528,366 @@
           "description": ""
         }
       ]
+    },
+    {
+      "id": "sage:model/AgeingTransaction",
+      "label": "AgeingTransaction",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 14 captured fields (DocumentHeaderId, DocumentTypeId, DocumentNumber, Reference, DocumentType, Comment, Date, DueDate, and 6 further fields). Sage API response item contained in the AgeingTransactions collection of Customer Ageing results. The public endpoint response example exposes the source document identifiers and labels, document and due dates, total amount, and current/30/60/90/120-plus ageing buckets. The model is structurally-defined from the public endpoint contract, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-CustomerAgeing-GetSummary"
+      },
+      "properties": [
+        {
+          "name": "DocumentHeaderId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DocumentTypeId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DocumentNumber",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Reference",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DocumentType",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Comment",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Date",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DueDate",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Total",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Current",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Days30",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Days60",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Days90",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Days120Plus",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/PeriodGrouping",
+      "label": "PeriodGrouping",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 4 captured fields (Description, StartDate, EndDate, PeriodComparativeType). Sage API report-period grouping item used by the Comparative Profit And Loss Statement response. The public endpoint response example exposes a description, start date, end date and comparative-period type. The model is structurally-defined from the public endpoint contract, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-Budget-GetBudgetReport-id_removeZeroValues"
+      },
+      "properties": [
+        {
+          "name": "Description",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "StartDate",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "EndDate",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PeriodComparativeType",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/ComparativeProfitAndLossStatementLine",
+      "label": "ComparativeProfitAndLossStatementLine",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 4 captured fields (AccountId, Description, Total, IsSpecialLine). Sage API report line item used in the sales, cost-of-sales, other-income and expense line collections of a Comparative Profit And Loss Statement. The public endpoint response example exposes an account identifier, description, collection of totals and special-line flag. The model is structurally-defined from the public endpoint contract, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-Budget-GetBudgetReport-id_removeZeroValues"
+      },
+      "properties": [
+        {
+          "name": "AccountId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Total",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": true,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "IsSpecialLine",
+          "type": "bool",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/IncomeVsExpensesPeriodGrouping",
+      "label": "IncomeVsExpensesPeriodGrouping",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 6 captured fields (IncomeAmount, ExpenseAmount, Description, StartDate, EndDate, PeriodComparativeType). Sage API period grouping item in the Income Vs Expense response. The public endpoint response example exposes income and expense amounts, a period description, start and end dates, and comparative-period type. The model is structurally-defined from the public endpoint contract, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-IncomeVsExpense-Get"
+      },
+      "properties": [
+        {
+          "name": "IncomeAmount",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "ExpenseAmount",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "StartDate",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "EndDate",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PeriodComparativeType",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
     }
   ],
   "relations": [
@@ -32332,42 +32692,6 @@
       "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
     },
     {
-      "source": "sage:model/ComparativeProfitAndLossStatement",
-      "property": "Periods",
-      "name": "PeriodGrouping",
-      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:model/ComparativeProfitAndLossStatement",
-      "property": "SalesLines",
-      "name": "ComparativeProfitAndLossStatementLine",
-      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:model/ComparativeProfitAndLossStatement",
-      "property": "CostOfSalesLines",
-      "name": "ComparativeProfitAndLossStatementLine",
-      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:model/ComparativeProfitAndLossStatement",
-      "property": "OtherIncomeLines",
-      "name": "ComparativeProfitAndLossStatementLine",
-      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:model/ComparativeProfitAndLossStatement",
-      "property": "ExpenseLines",
-      "name": "ComparativeProfitAndLossStatementLine",
-      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:model/CustomerAgeing",
-      "property": "AgeingTransactions",
-      "name": "AgeingTransaction",
-      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
       "source": "sage:model/HttpRequestMessage",
       "property": "Content",
       "name": "HttpContent",
@@ -32377,18 +32701,6 @@
       "source": "sage:model/HttpRequestMessage",
       "property": "Method",
       "name": "HttpMethod",
-      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:model/IncomeVsExpense",
-      "property": "Periods",
-      "name": "IncomeVsExpensesPeriodGrouping",
-      "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
-    },
-    {
-      "source": "sage:model/SupplierAgeing",
-      "property": "AgeingTransactions",
-      "name": "AgeingTransaction",
       "reason": "modelRef does not resolve to a captured resource model or enum; no target definition is invented"
     }
   ],
@@ -32446,19 +32758,19 @@
   ],
   "statistics": {
     "serviceCount": 162,
-    "modelCount": 186,
-    "propertyCount": 2233,
+    "modelCount": 190,
+    "propertyCount": 2261,
     "conceptCount": 25,
-    "unresolvedModelReferenceCount": 11,
+    "unresolvedModelReferenceCount": 3,
     "enumCount": 22,
-    "modelReferenceCount": 93,
+    "modelReferenceCount": 101,
     "enumReferenceCount": 24,
     "operationCount": 622,
     "schemaModelCount": 137,
-    "operationModelReferenceCount": 1167,
+    "operationModelReferenceCount": 1175,
     "operationEnumReferenceCount": 123,
     "operationSchemaModelReferenceCount": 263,
-    "unresolvedOperationReferenceCount": 109,
+    "unresolvedOperationReferenceCount": 101,
     "duplicatePropertyNameCount": 1
   },
   "modelReferenceEdges": [
@@ -32548,6 +32860,31 @@
       "target": "sage:model/CompanyLogo"
     },
     {
+      "source": "sage:model/ComparativeProfitAndLossStatement",
+      "property": "Periods",
+      "target": "sage:model/PeriodGrouping"
+    },
+    {
+      "source": "sage:model/ComparativeProfitAndLossStatement",
+      "property": "SalesLines",
+      "target": "sage:model/ComparativeProfitAndLossStatementLine"
+    },
+    {
+      "source": "sage:model/ComparativeProfitAndLossStatement",
+      "property": "CostOfSalesLines",
+      "target": "sage:model/ComparativeProfitAndLossStatementLine"
+    },
+    {
+      "source": "sage:model/ComparativeProfitAndLossStatement",
+      "property": "OtherIncomeLines",
+      "target": "sage:model/ComparativeProfitAndLossStatementLine"
+    },
+    {
+      "source": "sage:model/ComparativeProfitAndLossStatement",
+      "property": "ExpenseLines",
+      "target": "sage:model/ComparativeProfitAndLossStatementLine"
+    },
+    {
       "source": "sage:model/Customer",
       "property": "Category",
       "target": "sage:model/CustomerCategory"
@@ -32581,6 +32918,11 @@
       "source": "sage:model/CustomerAgeing",
       "property": "Customer",
       "target": "sage:model/Customer"
+    },
+    {
+      "source": "sage:model/CustomerAgeing",
+      "property": "AgeingTransactions",
+      "target": "sage:model/AgeingTransaction"
     },
     {
       "source": "sage:model/CustomerReceipt",
@@ -32631,6 +32973,11 @@
       "source": "sage:model/HttpRequestMessage",
       "property": "Version",
       "target": "sage:model/Version"
+    },
+    {
+      "source": "sage:model/IncomeVsExpense",
+      "property": "Periods",
+      "target": "sage:model/IncomeVsExpensesPeriodGrouping"
     },
     {
       "source": "sage:model/Item",
@@ -32801,6 +33148,11 @@
       "source": "sage:model/SupplierAgeing",
       "property": "Supplier",
       "target": "sage:model/Supplier"
+    },
+    {
+      "source": "sage:model/SupplierAgeing",
+      "property": "AgeingTransactions",
+      "target": "sage:model/AgeingTransaction"
     },
     {
       "source": "sage:model/SupplierInvoice",
@@ -33128,10 +33480,10 @@
     ],
     "sampleJsonPolicy": "Excluded from the ontology because Sage sample payloads are illustrative, not normative model definitions.",
     "operationReferenceStatistics": {
-      "modelReferenceCount": 1167,
+      "modelReferenceCount": 1175,
       "enumReferenceCount": 123,
       "schemaModelReferenceCount": 263,
-      "unresolvedReferenceCount": 109
+      "unresolvedReferenceCount": 101
     },
     "schemaModels": "operations/schema-models.json",
     "schemaModelCount": 137
