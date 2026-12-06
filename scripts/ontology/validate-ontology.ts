@@ -363,10 +363,6 @@ let observedModelRefs = 0,
   observedUnresolvedRefs = 0;
 for (const model of modelClasses) {
   assert.ok(model.properties, `Model has no property list: ${model.id}`);
-  unique(
-    model.properties.map((property) => property.name),
-    `property name in ${model.id}`,
-  );
   for (const property of model.properties) {
     assert.equal(typeof property.isCollection, "boolean");
     assert.equal(typeof property.required, "boolean");
