@@ -8,11 +8,11 @@ The machine-readable authority is [`contracts/ontology/ontology.json`](../../con
 
 - 25 supporting accounting concepts used only to interpret concepts and fields exposed by the Sage API (not an exhaustive accounting vocabulary);
 - all 162 services and all 622 operations in the captured endpoint catalogue;
-- all 180 resource models assembled from the base and additive model snapshots;
+- all 186 resource models assembled from the base and additive snapshots, including six response models defined from public Sage endpoint response documentation;
 - all 22 captured enumerations and their literal values;
 - all 162 endpoint resource groupings and 137 distinct non-ResourceModel schema-name records discovered from operation contracts, classified as 129 object schemas, 3 primitive types, 2 media types and 3 framework types;
-- every captured resource-model property (2,200 in the current snapshot), plus operation request/response fields;
-- typed model and enum reference edges, plus unresolved references;
+- every captured resource-model property (2,233 in the current snapshot), plus operation request/response fields;
+- typed model and enum reference edges, plus unresolved references (including 11 resource-model references and 109 operation-schema references that remain undocumented or unresolvable);
 - source metadata, evidence status and ontology axioms.
 
 Counts are descriptive of the committed source snapshots and are checked by the validator; they are not hard-coded as universal Sage API facts.
@@ -69,7 +69,7 @@ The validator confirms that every resource-model edge has an existing source and
 
 Each endpoint is a first-class term (`sage:operation/{endpointId}`) with method, route, service, resource, summary, authentication requirement, paging, OData, file handling, documentation and implementation/verification status. Request and response schema fields retain their declared names, types, references and flags.
 
-The operation catalogue is split into deterministic contract bundles to keep each file reviewable. Illustrative `sampleJson` payloads are excluded: they are examples, not normative schema. The captured endpoint catalogue currently contains 622 operations. The 137 non-ResourceModel schema-name records are not all business object models: 129 are object-shaped schemas, 3 are primitive names (`boolean`, `number`, `string`), 2 are media types (`application/octet-stream`, `multipart/form-data`), and 3 are framework names (`HttpResponseMessage`, `IHttpActionResult`, `Object`). The machine-readable `category` field distinguishes these cases; the legacy `schemaModelCount` statistic counts all 137 source-declared names. The 123 unresolved operation-schema references comprise 53 framework references (`HttpContent` and `HttpMethod`) and 70 other names absent from captured inventories. The 11 unresolved ResourceModel references comprise 2 framework references and 9 other uncaptured names. These are explicit unknowns, not inferred business concepts.
+The operation catalogue is split into deterministic contract bundles to keep each file reviewable. Illustrative `sampleJson` payloads are excluded: they are examples, not normative schema. The captured endpoint catalogue currently contains 622 operations. The 137 non-ResourceModel schema-name records are not all business object models: 129 are object-shaped schemas, 3 are primitive names (`boolean`, `number`, `string`), 2 are media types (`application/octet-stream`, `multipart/form-data`), and 3 are framework names (`HttpResponseMessage`, `IHttpActionResult`, `Object`). The machine-readable `category` field distinguishes these cases; the legacy `schemaModelCount` statistic counts all 137 source-declared names. The 109 unresolved operation-schema references comprise 53 framework references (`HttpContent` and `HttpMethod`) and 70 other names absent from captured inventories. The 11 unresolved ResourceModel references comprise 2 framework references and 9 other uncaptured names. These are explicit unknowns, not inferred business concepts.
 
 ## Core accounting definitions
 
