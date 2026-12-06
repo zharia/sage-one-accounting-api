@@ -6243,6 +6243,164 @@
         "annotations": [],
         "description": ""
       }
+    ],
+    "DocumentUserDefinedField": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DocumentTypeId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TextField1",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TextField2",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TextField3",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DateField1",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DateField2",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DateField3",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "TimeTrackingSummaryEntry": [
+      {
+        "name": "BillableHours",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "NonBillableHours",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DayPart",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "MonthWeekPart",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "YearPart",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Date",
+        "type": "nullable date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": true,
+        "annotations": [],
+        "description": ""
+      }
     ]
   },
   "modelSources": {
@@ -6525,6 +6683,16 @@
       "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-SecretarialStakeHolder-Get",
       "retrievedAt": "2026-12-06T00:00:00Z",
       "sourceKind": "endpoint-response-example"
+    },
+    "DocumentUserDefinedField": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-DocumentUserDefinedFields-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-field-table-and-example"
+    },
+    "TimeTrackingSummaryEntry": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-TimeTrackingProject-GetProjectSummary-id_methodId",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-field-table-and-example"
     }
   },
   "enums": {
@@ -7424,7 +7592,6 @@
     "BankAccountTransactionListingDetail": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "DetailedLedgerTransaction": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "DocumentHistory": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
-    "DocumentUserDefinedField": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "ExchangeRateResponse": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "HttpContent": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "HttpMethod": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
@@ -7436,7 +7603,6 @@
     "TimeTrackingProjectInvoice": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "TimeTrackingProjectListingSummary": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "TimeTrackingProjectSummary": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
-    "TimeTrackingSummaryEntry": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "TransactionListing": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "TransactionListingDetail": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred."
   }
