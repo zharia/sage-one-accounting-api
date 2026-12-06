@@ -6401,6 +6401,285 @@
         "annotations": [],
         "description": ""
       }
+    ],
+    "DocumentHistory": [
+      {
+        "name": "DocumentHistoryId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "CompanyId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DocumentHeaderId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Date",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "UserId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Username",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Change",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": "String length: inclusive between 0 and 255"
+      },
+      {
+        "name": "Detail",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "ExchangeRateResponse": [
+      {
+        "name": "IsBaseCurrency",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "BaseCurrencyCode",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "CurrencyCode",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "CurrencyDescription",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "CurrencySymbol",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "HasActivity",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "IsFutureRate",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "RateInverse",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "OriginalRateInverse",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "GroupId",
+        "type": "globally unique identifier",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "RateDate",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ExchangeRateId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "CurrencyId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Rate",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "OriginalRate",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "HasManualRate",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Note",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
     ]
   },
   "modelSources": {
@@ -6692,6 +6971,16 @@
     "TimeTrackingSummaryEntry": {
       "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-TimeTrackingProject-GetProjectSummary-id_methodId",
       "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-field-table-and-example"
+    },
+    "DocumentHistory": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=DocumentHistory",
+      "retrievedAt": "2026-12-06T12:55:00Z",
+      "sourceKind": "resource-model-field-table"
+    },
+    "ExchangeRateResponse": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ExchangeRates-Get_date_currencyIds",
+      "retrievedAt": "2026-12-06T12:55:00Z",
       "sourceKind": "endpoint-response-field-table-and-example"
     }
   },
@@ -7582,6 +7871,32 @@
         "retrievedAt": "2026-11-22T04:37:03.535Z",
         "sha256": "7924f4f9a21d6b49199254c0d7885f84546d1937eb7f3e1656f86898307d3666"
       }
+    },
+    "TaxReportingType": {
+      "modelName": "TaxReportingType",
+      "displayName": "Tax Reporting Type",
+      "values": [
+        {
+          "name": "None",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "SimpleBAS",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "SST",
+          "value": 2,
+          "description": ""
+        }
+      ],
+      "source": {
+        "url": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TaxReportingType",
+        "retrievedAt": "2026-12-06T12:55:00Z",
+        "sha256": ""
+      }
     }
   },
   "unresolved": {
@@ -7591,14 +7906,11 @@
     "BankAccountTransactionListing": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "BankAccountTransactionListingDetail": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "DetailedLedgerTransaction": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
-    "DocumentHistory": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
-    "ExchangeRateResponse": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "HttpContent": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "HttpMethod": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "ItemMovement": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "PriceListReportLine": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "ProfitAndLossReportingLevel": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
-    "TaxReportingType": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "TimeTrackingExpenseExtended": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "TimeTrackingProjectInvoice": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
     "TimeTrackingProjectListingSummary": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
