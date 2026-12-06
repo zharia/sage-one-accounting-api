@@ -497,15 +497,21 @@ for (const endpoint of catalogue.endpoints) {
   const item = operationTermsById.get(`sage:operation/${endpoint.id}`);
   assert.ok(item, `Missing ontology operation term: ${endpoint.id}`);
   if (!endpoint.summary || /no documentation available/i.test(endpoint.summary)) {
-    const describeSchema = (schema: EndpointSchema): string =>
-      schema
-        ? `${schema.kind}${schema.modelName ? ` (${schema.modelName})` : ""}${schema.itemModelName ? ` containing ${schema.itemModelName} items` : ""}`
-        : "no captured schema";
+    const describeSchema = (schema: EndpointSchema): string => {
+      if (!schema) return "no captured schema";
+      const model = schema.modelName ? ` (${schema.modelName})` : "";
+      const itemModel = schema.itemModelName
+        ? ` containing ${schema.itemModelName} items`
+        : "";
+      return `${schema.kind}${model}${itemModel}`;
+    };
+    const expectedDefinition = [
+      `Sage One Accounting API operation ${endpoint.method} ${endpoint.route}.`,
+      `The public specification provides no operation prose; the captured contract records a ${describeSchema(endpoint.requestSchema)} request and a ${describeSchema(endpoint.responseSchema)} response.`,
+      "No further behaviour is inferred.",
+    ].join(" ");
     assert.equal(item.definitionStatus, "structurally-defined");
-    assert.equal(
-      item.definition,
-      `Sage One Accounting API operation ${endpoint.method} ${endpoint.route}. The public specification provides no operation prose; the captured contract records a ${describeSchema(endpoint.requestSchema)} request and a ${describeSchema(endpoint.responseSchema)} response. No further behaviour is inferred.`,
-    );
+    assert.equal(item.definition, expectedDefinition);
   } else {
     assert.equal(item.definition, endpoint.summary);
     assert.equal(item.definitionStatus, "source-defined");
