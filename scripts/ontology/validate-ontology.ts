@@ -508,7 +508,7 @@ assert.equal(ontology.statistics.duplicatePropertyNameCount, duplicatePropertyAu
 const schemaNameCategory = (name: string): SchemaModel["category"] => {
   if (["boolean", "number", "string"].includes(name)) return "primitive";
   if (["application/octet-stream", "multipart/form-data"].includes(name)) return "media-type";
-  if (["HttpResponseMessage", "IHttpActionResult", "Object"].includes(name))
+  if (["HttpResponseMessage", "IHttpActionResult", "HttpContent", "Object"].includes(name))
     return "framework-type";
   return "object-schema";
 };
@@ -541,6 +541,35 @@ for (const endpoint of catalogue.endpoints) {
     if (!item.variants.some((variant) => variant.signature === signature))
       item.variants.push({ signature, properties });
     item.sources.push({ operationId: endpoint.id, direction });
+    for (const field of schema.fields || []) {
+      const fieldName = field.modelRef;
+      if (
+        !fieldName ||
+        modelNames.has(fieldName) ||
+        enumNames.has(fieldName) ||
+        schemaNameCategory(fieldName) !== "framework-type"
+      )
+        continue;
+      if (!expectedSchemaModels.has(fieldName)) {
+        const category = schemaNameCategory(fieldName);
+        expectedSchemaModels.set(fieldName, {
+          id: `sage:apiSchemaModel/${fieldName}`,
+          name: fieldName,
+          kind: "apiSchemaModel",
+          category,
+          definition: `Framework-level type name ${fieldName} surfaced in a Sage API operation contract. The public Sage specification does not provide a Sage-specific business definition for this framework type.`,
+          definitionStatus: "structurally-defined",
+          variants: [],
+          sources: [],
+        });
+      }
+      const frameworkModel = expectedSchemaModels.get(fieldName)!;
+      const properties: Property[] = [];
+      const signature = JSON.stringify(properties);
+      if (!frameworkModel.variants.some((variant) => variant.signature === signature))
+        frameworkModel.variants.push({ signature, properties });
+      frameworkModel.sources.push({ operationId: endpoint.id, direction });
+    }
   }
 }
 const expectedSchemaModelList = [...expectedSchemaModels.values()].sort((a, b) =>
