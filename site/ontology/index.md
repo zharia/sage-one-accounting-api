@@ -1,16 +1,16 @@
 ---
 layout: documentation
 title: Ontology
-description: Formal semantic definitions and verifiable accounting concepts for the Sage One Accounting SDK.
+description: Formal ontology of the public Sage One Accounting API v2.0.0 and its SDK representations.
 ---
 
 # Ontology
 
-The SDK's ontology makes its domain vocabulary explicit and distinguishes accounting meaning from Sage's API representation.
+The ontology is scoped to the captured public Sage One Accounting API v2.0.0. Its supporting accounting vocabulary exists only to interpret API-exposed concepts; it is not a universal accounting ontology.
 
 [Read the ontology specification](https://github.com/zharia/sage-one-accounting-api/blob/main/docs/ontology/README.md)
 
-The machine-readable ontology contains 25 curated accounting concepts, all 162 services, all 622 API operations, 211 resource models, 22 enumerations, 2,233 resource properties, 162 endpoint resource groupings, 137 discovered schema-name records (129 object schemas, 3 primitive types, 2 media types and 4 framework types), typed reference edges, evidence status and explicit unresolved references. Operation request/response contracts are split into deterministic bundles.
+The machine-readable ontology contains 25 curated accounting concepts, all 162 services, all 622 API operations, 211 resource models, 22 enumerations, 2,454 resource properties, 162 endpoint resource groupings, 138 discovered API schema records (129 object schemas, 3 primitive types, 2 media types and 4 framework types), 31 endpoint-derived response models, typed reference edges, evidence status and explicit unresolved references. Operation request/response contracts are split into deterministic bundles.
 
 - [Ontology data](https://github.com/zharia/sage-one-accounting-api/blob/main/contracts/ontology/ontology.json)
 - [JSON Schema](https://github.com/zharia/sage-one-accounting-api/blob/main/contracts/ontology/ontology.schema.json)
