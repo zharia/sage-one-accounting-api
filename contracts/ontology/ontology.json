@@ -35094,19 +35094,19 @@
       "source": "sage:model/BASReport",
       "property": "TaxReportingType",
       "name": "TaxReportingType",
-      "reason": "The public BASReport response table exposes TaxReportingType as a report field and its example returns 0. The linked TaxReportingType ResourceModel page is unavailable, so its allowed values and exact semantics remain unresolved."
+      "reason": "The public BASReport response table exposes TaxReportingType as a report field and its example returns 0. The linked ResourceModel page is unavailable, so this reference does not resolve to a captured enum or model definition."
     },
     {
       "source": "sage:model/HttpRequestMessage",
       "property": "Content",
       "name": "HttpContent",
-      "reason": "Framework-level HttpContent reference used by HttpRequestMessage.Content. It is not a Sage business model, and no Sage-specific schema is published in the captured API contract."
+      "reason": "Framework-level HttpContent reference used by HttpRequestMessage.Content. It does not resolve to a Sage business model; no Sage-specific schema is published in the captured API contract."
     },
     {
       "source": "sage:model/HttpRequestMessage",
       "property": "Method",
       "name": "HttpMethod",
-      "reason": "Framework-level HttpMethod reference used by HttpRequestMessage.Method. It is not a Sage business model, and no Sage-specific schema is published in the captured API contract."
+      "reason": "Framework-level HttpMethod reference used by HttpRequestMessage.Method. It does not resolve to a Sage business model; no Sage-specific schema is published in the captured API contract."
     }
   ],
   "axioms": [
