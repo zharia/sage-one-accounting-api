@@ -1,0 +1,116 @@
+# Ontology: semantic authority and verification
+
+## Purpose
+
+The ontology is the repository's explicit semantic layer. It exists so that terms, API representations, field structures, relationships, and claims can be inspected and checked rather than inferred informally from names.
+
+The machine-readable authority is [`contracts/ontology/ontology.json`](../../contracts/ontology/ontology.json). Its JSON Schema is [`ontology.schema.json`](../../contracts/ontology/ontology.schema.json). The ontology covers:
+
+- 25 curated accounting concepts with explicit definitions;
+- all 162 services in the captured endpoint catalogue;
+- all 180 resource models assembled from the base and additive model snapshots;
+- all 22 captured enumerations and their literal values;
+- every captured resource-model property (2,200 in the current snapshot);
+- typed model and enum reference edges, plus unresolved references;
+- source metadata, evidence status and ontology axioms.
+
+Counts are descriptive of the committed source snapshots and are checked by the validator; they are not hard-coded as universal Sage API facts.
+
+## Ontological boundary
+
+Three kinds of statement are deliberately separated:
+
+1. **Source-defined** — stated by the captured Sage API help, endpoint catalogue, resource-model or enum source.
+2. **Ontology-defined** — a curated conceptual definition adopted by this SDK. It is explicit and reviewable, but is not represented as a Sage statement.
+3. **Structural** — a fact about the shape of a captured API model, such as a field's type, nullability, collection flag or model reference.
+
+An API model is a representation of a domain concept; it is not automatically identical to that concept. A property called `Customer`, for example, may establish a structural model reference without establishing identity, ownership, lifecycle, legal status or transaction rules.
+
+No inference is made from undocumented Sage behaviour. Missing definitions and unresolved model references remain visible in the ontology's unresolved lists and must not be silently filled by implementers.
+
+## Identity and naming
+
+- Class identifiers are stable, namespaced identifiers: `acct:`, `sage:service/`, `sage:model/` and `sage:enum/`.
+- The original Sage model and property names are preserved exactly.
+- Labels are for display; IDs are the machine identity.
+- A renamed or reinterpreted term requires an explicit ontology version change and migration note.
+- Distinct terms remain distinct even where their wire representations share a primitive type.
+
+## Structural facts
+
+Each resource model lists the captured properties with:
+
+| Field | Meaning |
+|---|---|
+| `name` | Exact Sage property name |
+| `type` | Exact discovered type label |
+| `modelRef` | Captured target model name, or null |
+| `isCollection` | Captured collection flag |
+| `required` | Captured required flag |
+| `readOnly` | Captured read-only flag |
+| `nullable` | Captured nullable flag |
+| `annotations` | Captured annotations |
+| `description` | Captured description |
+
+These are contract facts, not universal business rules. In particular, `required`, `nullable`, `readOnly` and collection cardinality are not interchangeable. Do not add minimum/maximum collection sizes or transaction semantics unless a source expressly establishes them.
+
+## Relationships
+
+- `modelReferenceEdges` links a property to a captured model.
+- `enumReferenceEdges` links a property to a captured enumeration.
+- `serviceModelAssociations` records exact-name service/model associations only.
+- `conceptRelations` records curated conceptual relations and carries its evidence status.
+- `unresolvedModelReferences` records references whose target was not captured.
+
+The validator confirms that every edge has an existing source and target and agrees with the property's declared `modelRef`. It does not claim that structural references are semantically complete.
+
+## Core accounting definitions
+
+The curated concepts define accounting vocabulary without overclaiming implementation-specific rules:
+
+- **Account:** classified ledger destination for recording and aggregating monetary effects.
+- **Journal entry:** dated accounting record composed of debit and credit postings.
+- **Posting:** individual debit or credit effect assigned to an account and accounting context.
+- **Debit / credit:** the two sides of a posting; neither universally means increase or decrease.
+- **Monetary amount:** a quantity interpreted as money with currency and precision/rounding context.
+- **Currency:** standardised unit of denomination; symbols alone do not establish currency identity.
+- **Tax / tax rate:** tax concepts whose applicability, base, effective period and calculation order require explicit rules.
+- **Customer / supplier:** business roles of a party; the ontology does not declare the roles mutually exclusive.
+- **Asset, liability, equity, revenue and expense:** accounting concepts whose recognition and classification follow the applicable framework.
+- **Allocation:** assignment of settlement value to documents or balances.
+- **Accounting report:** derived presentation of records under a defined scope and convention.
+
+Full definitions and formal relations are in the JSON, which is the canonical data source.
+
+## Validation
+
+Run:
+
+```bash
+node scripts/ontology/validate-ontology.ts
+```
+
+The validator is also part of `pnpm verify`. It checks:
+
+- JSON parseability and required ontology metadata;
+- unique class, relation and property identifiers;
+- non-empty definitions and recognised evidence statuses;
+- class kind/domain/range correctness;
+- model/enum reference resolution and unresolved-reference completeness;
+- edge-to-property consistency;
+- source snapshot coverage and recorded totals;
+- semantic axioms that guard against common category errors.
+
+The validator is intentionally strict about internal consistency and intentionally modest about truth: it can establish that a claim is well-formed and traceable, not that a Sage behaviour absent from the source is true.
+
+## Change protocol
+
+1. Discover and archive the primary source.
+2. Update the contract snapshot and provenance.
+3. Update the ontology's structural facts without rewriting Sage names.
+4. Add or amend curated definitions only with a named evidence status.
+5. Add verification assertions for new invariants.
+6. Run `pnpm verify`.
+7. Record material semantic decisions in an ADR and update the ontology version when compatibility changes.
+
+The ontology is not a synonym dictionary or a loose glossary. It is the checkable contract between domain language, source evidence and software representation.
