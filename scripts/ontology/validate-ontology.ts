@@ -483,6 +483,14 @@ const duplicatePropertyAudit = modelClasses.flatMap((model) => {
 assert.deepEqual(ontology.duplicatePropertyNames, duplicatePropertyAudit);
 assert.equal(ontology.statistics.duplicatePropertyNameCount, duplicatePropertyAudit.length);
 
+const schemaNameCategory = (name: string): SchemaModel["category"] => {
+  if (["boolean", "number", "string"].includes(name)) return "primitive";
+  if (["application/octet-stream", "multipart/form-data"].includes(name)) return "media-type";
+  if (["HttpResponseMessage", "IHttpActionResult", "Object"].includes(name))
+    return "framework-type";
+  return "object-schema";
+};
+
 const expectedSchemaModels = new Map<string, SchemaModel>();
 for (const endpoint of catalogue.endpoints) {
   for (const [direction, schema] of [
@@ -495,13 +503,7 @@ for (const endpoint of catalogue.endpoints) {
     const properties = normalizeSchema(schema)?.fields ?? [];
     const signature = JSON.stringify(properties);
     if (!expectedSchemaModels.has(name)) {
-      const category: SchemaModel["category"] = ["boolean", "number", "string"].includes(name)
-        ? "primitive"
-        : ["application/octet-stream", "multipart/form-data"].includes(name)
-          ? "media-type"
-          : ["HttpResponseMessage", "IHttpActionResult", "Object"].includes(name)
-            ? "framework-type"
-            : "object-schema";
+      const category = schemaNameCategory(name);
       expectedSchemaModels.set(name, {
         id: `sage:apiSchemaModel/${name}`,
         name,
