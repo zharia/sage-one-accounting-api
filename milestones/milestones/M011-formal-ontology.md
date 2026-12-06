@@ -1,6 +1,6 @@
 # M011 — Formal ontology and semantic assurance
 
-- **Status:** baseline accepted; public API alignment audit verified (2026-12-06)
+- **Status:** accepted and merged to `main` (2026-12-06; PR #19, merge commit `f3664ab`)
 - **Priority:** high
 - **Scope:** cross-cutting semantic authority for the Sage One Accounting SDK
 - **Decision:** [ADR-023](../../docs/architecture/adr/ADR-023-formal-ontology.md)
@@ -58,6 +58,27 @@ The original ontology baseline passed full verification, Node 24 and Node 26 CI 
 - 4 resource-model property references explicitly unresolved (HttpContent, HttpMethod, BankAccountTransactionListingDetail and TransactionListingDetail)
 
 Counts are derived from the committed discovery snapshots and checked by the validator. They are not asserted as timeless facts about future Sage API versions. The 25 curated accounting concepts are a supporting vocabulary for this API only, not a universal ontology.
+
+## Completion report (2026-12-06)
+
+M011 is complete. The public API alignment audit and formal ontology baseline were merged to `main` in [PR #19](https://github.com/zharia/sage-one-accounting-api/pull/19), merge commit [`f3664ab`](https://github.com/zharia/sage-one-accounting-api/commit/f3664ab). The accepted inventory is the one recorded above: 25 curated supporting concepts, 162 services, 162 endpoint resource groupings, 226 resource models, 23 enumerations, 2,711 properties, 622 operations and 125 API schema records. The ontology validator is part of mandatory `pnpm verify`.
+
+The unresolved references are **documented source limitations, not incomplete guessed work**:
+
+- Operation schema references: three references across `BankAccountTransactionListingDetail` and `TransactionListingDetail`.
+- Resource-model property references: `BankAccountTransactionListingDetail`, `TransactionListingDetail`, `HttpContent` and `HttpMethod`.
+
+No fields, relationships or business semantics are to be fabricated for these references. Revisit them only when a primary Sage source, a sufficiently explicit public contract, or a controlled live response provides evidence. A sample payload may support an explicitly sample-derived structural observation; it must not be promoted to a normative schema without corroboration.
+
+M011 does not establish live API compatibility. Fixture/contract verification and live Sage verification remain distinct; the latter is governed by M008 WP008.4. M011 also does not complete M010 engineering-quality hardening or authorise the M007 production release.
+
+### Closeout evidence
+
+- Baseline and API-alignment verification evidence: Nix verification, Node 24/26 CI, Security and Documentation workflows, recorded above.
+- Final integration point: PR #19 merged to `main`; merge commit `f3664ab`.
+- Machine-readable authority: `contracts/ontology/ontology.json`; schema: `contracts/ontology/ontology.schema.json`.
+- Validator: `node scripts/ontology/validate-ontology.ts`, included in `pnpm verify`.
+- Residual source gaps: explicitly listed above and in the ontology unresolved-reference registers; no guessed definitions introduced.
 
 ## Non-goals
 
