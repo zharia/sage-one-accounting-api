@@ -498,9 +498,7 @@ for (const endpoint of catalogue.endpoints) {
     const describeSchema = (schema: EndpointSchema): string => {
       if (!schema) return "no captured schema";
       const model = schema.modelName ? ` (${schema.modelName})` : "";
-      const itemModel = schema.itemModelName
-        ? ` containing ${schema.itemModelName} items`
-        : "";
+      const itemModel = schema.itemModelName ? ` containing ${schema.itemModelName} items` : "";
       return `${schema.kind}${model}${itemModel}`;
     };
     const expectedDefinition = [
@@ -705,11 +703,7 @@ for (const chunkInfo of operationIndex.chunks) {
     `contracts/ontology/operations/${chunkInfo.file}`,
   );
   const contractSchema = schemaBranch("operationContracts");
-  assertSchemaCoverage(
-    contractSchema,
-    chunk as unknown as Record<string, unknown>,
-    chunkInfo.file,
-  );
+  assertSchemaCoverage(contractSchema, chunk as unknown as Record<string, unknown>, chunkInfo.file);
   assert.equal(chunk.operations.length, chunkInfo.count);
   for (const contract of chunk.operations) {
     assert.ok(!contractById.has(contract.id), `Duplicate operation contract: ${contract.id}`);
