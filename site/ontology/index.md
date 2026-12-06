@@ -10,7 +10,7 @@ The SDK's ontology makes its domain vocabulary explicit and distinguishes accoun
 
 [Read the ontology specification](https://github.com/zharia/sage-one-accounting-api/blob/main/docs/ontology/README.md)
 
-The machine-readable ontology contains curated accounting concepts, the discovered Sage services and resource models, captured enumerations, property-level structure, reference edges, evidence status and unresolved references.
+The machine-readable ontology contains 25 curated accounting concepts, all 162 services, all 622 API operations, 180 resource models, 22 enumerations, 2,200 resource properties, 162 endpoint resource groupings, 137 discovered schema models, typed reference edges, evidence status and explicit unresolved references. Operation request/response contracts are split into deterministic bundles.
 
 - [Ontology data](https://github.com/zharia/sage-one-accounting-api/blob/main/contracts/ontology/ontology.json)
 - [JSON Schema](https://github.com/zharia/sage-one-accounting-api/blob/main/contracts/ontology/ontology.schema.json)
