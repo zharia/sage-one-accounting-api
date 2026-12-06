@@ -360,6 +360,15 @@ assert.equal(ontology.statistics.enumCount, enumClasses.length);
 assert.equal(ontology.statistics.conceptCount, conceptClasses.length);
 
 const expectedModels: Record<string, SourceProperty[]> = { ...resources, ...extensions.models };
+for (const model of modelClasses.filter(
+  (item) => item.definitionStatus === "structurally-defined",
+)) {
+  assert.match(
+    model.definition,
+    /Sage One Accounting API model with \\d+ captured fields/,
+    `Structural model definition must describe its captured API shape: ${model.id}`,
+  );
+}
 for (const [name, rawProperties] of Object.entries(expectedModels)) {
   const model = byId.get(`sage:model/${name}`);
   assert.ok(model?.properties, `Missing source model class/property list: ${name}`);
@@ -395,11 +404,24 @@ for (const service of catalogue.services) {
   assert.equal(item.label, service.serviceTitle);
   assert.equal(item.requiresAuthentication, service.requiresAuthentication);
   assert.equal(item.operationCount, service.operationCount);
-  assert.equal(
-    item.definition,
-    service.description ||
-      `Sage API service ${service.serviceId}; no further service definition was present in the endpoint catalogue.`,
-  );
+  if (service.description) {
+    assert.equal(item.definition, service.description);
+    assert.equal(item.definitionStatus, "source-defined");
+  } else {
+    assert.equal(item.definitionStatus, "structurally-defined");
+    assert.ok(
+      item.definition.length > 80,
+      `Undocumented service requires an explicit structural definition: ${service.serviceId}`,
+    );
+    for (const endpoint of catalogue.endpoints.filter(
+      (candidate) => candidate.service === service.serviceId,
+    )) {
+      assert.ok(
+        item.definition.includes(endpoint.route),
+        `Structural service definition omits route ${endpoint.route}`,
+      );
+    }
+  }
 }
 
 const modelNames = new Set(modelClasses.map((model) => model.label));
@@ -525,10 +547,14 @@ const expectedSchemaModelList = [...expectedSchemaModels.values()].sort((a, b) =
   a.name.localeCompare(b.name),
 );
 assert.deepEqual(
-  schemaModelDocument.models,
-  expectedSchemaModelList,
-  "Operation schema model drift",
+  schemaModelDocument.models.map(({ definition: _definition, ...item }) => item),
+  expectedSchemaModelList.map(({ definition: _definition, ...item }) => item),
+  "Operation schema model structure drift",
 );
+for (const item of schemaModelDocument.models) {
+  assert.ok(item.definition.trim(), `Empty schema-model definition: ${item.id}`);
+  assert.equal(item.definitionStatus, "structurally-defined");
+}
 assert.equal(operationIndex.schemaModels.count, expectedSchemaModelList.length);
 assert.deepEqual(
   operationIndex.schemaModels.ids,
