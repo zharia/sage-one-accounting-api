@@ -48,7 +48,24 @@ const AccountCategorySchema = z
   })
   .passthrough();
 
-export const AgeingTransactionSchema = z.record(z.string(), z.unknown());
+export const AgeingTransactionSchema = z
+  .object({
+    DocumentHeaderId: z.number().int().optional(),
+    DocumentTypeId: z.number().int().optional(),
+    DocumentNumber: z.string().optional(),
+    Reference: z.string().optional(),
+    DocumentType: z.number().int().optional(),
+    Comment: z.string().optional(),
+    Date: z.string().optional(),
+    DueDate: z.string().optional(),
+    Total: z.number().optional(),
+    Current: z.number().optional(),
+    Days30: z.number().optional(),
+    Days60: z.number().optional(),
+    Days90: z.number().optional(),
+    Days120Plus: z.number().optional(),
+  })
+  .passthrough();
 export type AgeingTransaction = z.infer<typeof AgeingTransactionSchema>;
 
 const AttachmentSchema = z
@@ -520,9 +537,9 @@ export type SupplierPayment = z.infer<typeof SupplierPaymentSchema>;
 
 export const SupplierPurchaseHistorySchema = z
   .object({
-    Date: z.string().nullable().optional(),
-    Supplier: z.record(z.string(), z.unknown()).nullable().optional(),
-    Exclusive: z.number().int().nullable().optional(),
+    Date: z.string().optional(),
+    Supplier: z.lazy(() => SupplierSchema).optional(),
+    Exclusive: z.number().optional(),
   })
   .passthrough();
 export type SupplierPurchaseHistory = z.infer<typeof SupplierPurchaseHistorySchema>;
@@ -627,16 +644,20 @@ const TaxTypeSchema = z
 
 export const TransactionListingSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    Name: z.string().nullable().optional(),
-    CurrencySymbol: z.string().nullable().optional(),
-    OpeningBalanceDate: z.string().nullable().optional(),
-    OpeningBalance: z.number().int().nullable().optional(),
-    ClosingBalanceDate: z.string().nullable().optional(),
-    ClosingBalance: z.number().int().nullable().optional(),
+    ID: z.number().int().optional(),
+    Name: z.string().optional(),
+    CurrencySymbol: z.string().optional(),
+    OpeningBalanceDate: z.string().optional(),
+    OpeningBalance: z.number().optional(),
+    ClosingBalanceDate: z.string().optional(),
+    ClosingBalance: z.number().optional(),
+    Transactions: z.array(z.lazy(() => TransactionListingDetailSchema)).optional(),
   })
   .passthrough();
 export type TransactionListing = z.infer<typeof TransactionListingSchema>;
+
+export const TransactionListingDetailSchema = z.record(z.string(), z.unknown());
+export type TransactionListingDetail = z.infer<typeof TransactionListingDetailSchema>;
 
 export class PurchaseOrderService {
   private readonly executor: SageRequestExecutor;

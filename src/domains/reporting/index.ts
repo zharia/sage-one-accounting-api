@@ -27,18 +27,30 @@ const AdditionalPriceListSchema = z
 
 export const BalanceSheetReportingLevelSchema = z
   .object({
-    Total: z.number().int().nullable().optional(),
-    ID: z.number().int().nullable().optional(),
-    Description: z.string().nullable().optional(),
-    Category: z.string().nullable().optional(),
-    CategoryId: z.number().int().nullable().optional(),
-    AccountTypeId: z.number().int().nullable().optional(),
-    Children: z.array(z.unknown().nullable()).optional(),
-    ReportingLevelType: z.number().int().nullable().optional(),
-    AccountCategoryId: z.number().int().nullable().optional(),
-    AccountCategoryOrder: z.number().int().nullable().optional(),
-    AccountNumber: z.string().nullable().optional(),
-    ItemReportingGroupTypeId: z.number().int().nullable().optional(),
+    ID: z.number().int().optional(),
+    Description: z.string(),
+    Category: z.string().optional(),
+    CategoryId: z.number().int().optional(),
+    AccountTypeId: z.number().int().optional(),
+    get Children() {
+      return z.array(BalanceSheetReportingLevelSchema).optional();
+    },
+    ReportingLevelType: z
+      .union([
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(10),
+      ])
+      .optional(),
+    AccountCategoryId: z.number().int().optional(),
+    AccountCategoryOrder: z.number().int().optional(),
+    AccountNumber: z.string().optional(),
+    ItemReportingGroupTypeId: z.number().int().optional(),
+    Total: z.number().nullable().optional(),
   })
   .passthrough();
 export type BalanceSheetReportingLevel = z.infer<typeof BalanceSheetReportingLevelSchema>;
@@ -154,24 +166,45 @@ export const IncomeVsExpenseRequestModelSchema = z
   .passthrough();
 export type IncomeVsExpenseRequestModel = z.infer<typeof IncomeVsExpenseRequestModelSchema>;
 
-export const IncomeVsExpensesPeriodGroupingSchema = z.record(z.string(), z.unknown());
+export const IncomeVsExpensesPeriodGroupingSchema = z
+  .object({
+    IncomeAmount: z.number().optional(),
+    ExpenseAmount: z.number().optional(),
+    Description: z.string().optional(),
+    StartDate: z.string().optional(),
+    EndDate: z.string().optional(),
+    PeriodComparativeType: z.number().int().optional(),
+  })
+  .passthrough();
 export type IncomeVsExpensesPeriodGrouping = z.infer<typeof IncomeVsExpensesPeriodGroupingSchema>;
 
 export const ProfitAndLossReportingLevelSchema = z
   .object({
-    Total: z.array(z.number().int().nullable()).optional(),
-    Variance: z.number().int().nullable().optional(),
-    ID: z.number().int().nullable().optional(),
-    Description: z.string().nullable().optional(),
-    Category: z.string().nullable().optional(),
-    CategoryId: z.number().int().nullable().optional(),
-    AccountTypeId: z.number().int().nullable().optional(),
-    Children: z.array(z.unknown().nullable()).optional(),
-    ReportingLevelType: z.number().int().nullable().optional(),
-    AccountCategoryId: z.number().int().nullable().optional(),
-    AccountCategoryOrder: z.number().int().nullable().optional(),
-    AccountNumber: z.string().nullable().optional(),
-    ItemReportingGroupTypeId: z.number().int().nullable().optional(),
+    ID: z.number().int().optional(),
+    Description: z.string(),
+    Category: z.string().optional(),
+    CategoryId: z.number().int().optional(),
+    AccountTypeId: z.number().int().optional(),
+    get Children() {
+      return z.array(ProfitAndLossReportingLevelSchema).optional();
+    },
+    ReportingLevelType: z
+      .union([
+        z.literal(1),
+        z.literal(2),
+        z.literal(3),
+        z.literal(4),
+        z.literal(5),
+        z.literal(6),
+        z.literal(10),
+      ])
+      .optional(),
+    AccountCategoryId: z.number().int().optional(),
+    AccountCategoryOrder: z.number().int().optional(),
+    AccountNumber: z.string().optional(),
+    ItemReportingGroupTypeId: z.number().int().optional(),
+    Total: z.array(z.number().nullable()).optional(),
+    Variance: z.number().nullable().optional(),
   })
   .passthrough();
 export type ProfitAndLossReportingLevel = z.infer<typeof ProfitAndLossReportingLevelSchema>;
@@ -340,10 +373,10 @@ export type TopCustomersByOutstandingBalanceRequestModel = z.infer<
 
 export const TopCustomersBySalesSchema = z
   .object({
-    CustomerId: z.number().int().nullable().optional(),
-    Name: z.string().nullable().optional(),
-    Exclusive: z.number().int().nullable().optional(),
-    Total: z.number().int().nullable().optional(),
+    CustomerId: z.number().int().optional(),
+    Name: z.string().optional(),
+    Exclusive: z.number().optional(),
+    Total: z.number().optional(),
   })
   .passthrough();
 export type TopCustomersBySales = z.infer<typeof TopCustomersBySalesSchema>;
@@ -361,11 +394,11 @@ export type TopCustomersBySalesRequestModel = z.infer<typeof TopCustomersBySales
 
 export const TopPurchasedItemSchema = z
   .object({
-    ItemId: z.number().int().nullable().optional(),
-    Description: z.string().nullable().optional(),
-    Exclusive: z.number().int().nullable().optional(),
-    Total: z.number().int().nullable().optional(),
-    Quantity: z.number().int().nullable().optional(),
+    ItemId: z.number().int().optional(),
+    Description: z.string().optional(),
+    Exclusive: z.number().optional(),
+    Total: z.number().optional(),
+    Quantity: z.number().optional(),
   })
   .passthrough();
 export type TopPurchasedItem = z.infer<typeof TopPurchasedItemSchema>;
@@ -382,22 +415,22 @@ export type TopPurchasedItemRequestModel = z.infer<typeof TopPurchasedItemReques
 
 export const TopSellingItemSchema = z
   .object({
-    ItemId: z.number().int().nullable().optional(),
-    Description: z.string().nullable().optional(),
-    Exclusive: z.number().int().nullable().optional(),
-    Total: z.number().int().nullable().optional(),
-    Quantity: z.number().int().nullable().optional(),
+    ItemId: z.number().int().optional(),
+    Description: z.string().optional(),
+    Exclusive: z.number().optional(),
+    Total: z.number().optional(),
+    Quantity: z.number().optional(),
   })
   .passthrough();
 export type TopSellingItem = z.infer<typeof TopSellingItemSchema>;
 
 export const TopSellingItemByValueOnHandSchema = z
   .object({
-    ItemId: z.number().int().nullable().optional(),
-    Description: z.string().nullable().optional(),
-    QuantityOnHand: z.number().int().nullable().optional(),
-    AverageCost: z.number().int().nullable().optional(),
-    ValueOnHand: z.number().int().nullable().optional(),
+    ItemId: z.number().int().optional(),
+    Description: z.string().optional(),
+    QuantityOnHand: z.number().optional(),
+    AverageCost: z.number().optional(),
+    ValueOnHand: z.number().optional(),
   })
   .passthrough();
 export type TopSellingItemByValueOnHand = z.infer<typeof TopSellingItemByValueOnHandSchema>;
@@ -434,9 +467,9 @@ export type TopSuppliersByOutstandingBalanceRequestModel = z.infer<
 
 export const TopSuppliersByPurchasesSchema = z
   .object({
-    Name: z.string().nullable().optional(),
-    Exclusive: z.number().int().nullable().optional(),
-    Total: z.number().int().nullable().optional(),
+    Name: z.string().optional(),
+    Exclusive: z.number().optional(),
+    Total: z.number().optional(),
   })
   .passthrough();
 export type TopSuppliersByPurchases = z.infer<typeof TopSuppliersByPurchasesSchema>;
@@ -456,12 +489,12 @@ export type TopSuppliersByPurchasesRequestModel = z.infer<
 
 export const TrialBalanceExportMappingSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    AccountId: z.number().int().nullable().optional(),
-    AccountNumber: z.string().nullable().optional(),
-    AccountTypeId: z.number().int().nullable().optional(),
-    TrialBalanceAccountTypeId: z.number().int().nullable().optional(),
-    ExportCode: z.string().nullable().optional(),
+    ID: z.number().int().optional(),
+    AccountId: z.number().int().optional(),
+    AccountNumber: z.string().optional(),
+    AccountTypeId: z.number().int().optional(),
+    TrialBalanceAccountTypeId: z.number().int().optional(),
+    ExportCode: z.string().optional(),
   })
   .passthrough();
 export type TrialBalanceExportMapping = z.infer<typeof TrialBalanceExportMappingSchema>;

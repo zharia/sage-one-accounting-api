@@ -122,17 +122,14 @@ export const TaxRateAdjustmentSchema = z
   .passthrough();
 export type TaxRateAdjustment = z.infer<typeof TaxRateAdjustmentSchema>;
 
-export const TaxReportingTypeSchema = z.record(z.string(), z.unknown());
-export type TaxReportingType = z.infer<typeof TaxReportingTypeSchema>;
-
 export const VAT201DataSchema = z
   .object({
-    VatCode: z.string().nullable().optional(),
-    VatCodeDescription: z.string().nullable().optional(),
-    Total: z.number().int().nullable().optional(),
-    Vat: z.number().int().nullable().optional(),
-    VatType: z.string().nullable().optional(),
-    SortInd: z.number().int().nullable().optional(),
+    VatCode: z.string().optional(),
+    VatCodeDescription: z.string().optional(),
+    Total: z.number().optional(),
+    Vat: z.number().optional(),
+    VatType: z.string().optional(),
+    SortInd: z.number().int().optional(),
   })
   .passthrough();
 export type VAT201Data = z.infer<typeof VAT201DataSchema>;

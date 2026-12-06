@@ -56,114 +56,129 @@ const AdditionalPriceListSchema = z
   })
   .passthrough();
 
-const AgeingTransactionSchema = z.record(z.string(), z.unknown());
+const AgeingTransactionSchema = z
+  .object({
+    DocumentHeaderId: z.number().int().optional(),
+    DocumentTypeId: z.number().int().optional(),
+    DocumentNumber: z.string().optional(),
+    Reference: z.string().optional(),
+    DocumentType: z.number().int().optional(),
+    Comment: z.string().optional(),
+    Date: z.string().optional(),
+    DueDate: z.string().optional(),
+    Total: z.number().optional(),
+    Current: z.number().optional(),
+    Days30: z.number().optional(),
+    Days60: z.number().optional(),
+    Days90: z.number().optional(),
+    Days120Plus: z.number().optional(),
+  })
+  .passthrough();
 
 export const AllocatedCustomerDocumentSchema = z
   .object({
-    AllocationId: z.number().int().nullable().optional(),
-    SourceDocumentId: z.number().int().nullable().optional(),
-    AllocatedToDocumentId: z.number().int().nullable().optional(),
-    AllocationTotal: z.number().int().nullable().optional(),
-    AllocationDiscount: z.number().int().nullable().optional(),
-    CustomerId: z.number().int().nullable().optional(),
-    CustomerName: z.string().nullable().optional(),
-    Customer: z.record(z.string(), z.unknown()).nullable().optional(),
+    ID: z.number().int().optional(),
+    Date: z.string(),
+    Inclusive: z.boolean().optional(),
+    DiscountPercentage: z.number().optional(),
+    TaxReference: z.string().optional(),
+    DocumentNumber: z.string().optional(),
+    Reference: z.string().optional(),
+    Message: z.string().optional(),
+    Discount: z.number().optional(),
+    Exclusive: z.number().optional(),
+    Tax: z.number().optional(),
+    Rounding: z.number().optional(),
+    Total: z.number().optional(),
+    AmountDue: z.number().optional(),
+    PostalAddress01: z.string().optional(),
+    PostalAddress02: z.string().optional(),
+    PostalAddress03: z.string().optional(),
+    PostalAddress04: z.string().optional(),
+    PostalAddress05: z.string().optional(),
+    DeliveryAddress01: z.string().optional(),
+    DeliveryAddress02: z.string().optional(),
+    DeliveryAddress03: z.string().optional(),
+    DeliveryAddress04: z.string().optional(),
+    DeliveryAddress05: z.string().optional(),
+    TaxPeriodId: z.number().int().nullable().optional(), // read-only / system generated
+    Editable: z.boolean().optional(), // read-only / system generated
+    HasAttachments: z.boolean().optional(), // read-only / system generated
+    HasNotes: z.boolean().nullable().optional(), // read-only / system generated
+    HasAnticipatedDate: z.boolean().nullable().optional(), // read-only / system generated
+    HasSpecialCountryTax: z.boolean().optional(), // read-only / system generated
+    AnticipatedDate: z.string().nullable().optional(), // read-only / system generated
+    ExternalReference: z.string().optional(),
+    UID: z.string().optional(), // read-only / system generated
+    CustomerId: z.number().int(),
+    CustomerName: z.string().optional(),
+    Customer: z.lazy(() => CustomerSchema).optional(),
     SalesRepresentativeId: z.number().int().nullable().optional(),
-    SalesRepresentative: z.record(z.string(), z.unknown()).nullable().optional(),
+    SalesRepresentative: z.lazy(() => SalesRepresentativeSchema).optional(),
     StatusId: z.number().int().nullable().optional(),
-    Modified: z.string().nullable().optional(),
-    Created: z.string().nullable().optional(),
+    Modified: z.string().nullable().optional(), // read-only / system generated
+    Created: z.string().optional(), // read-only / system generated
     Customer_CurrencyId: z.number().int().nullable().optional(),
-    Customer_ExchangeRate: z.number().int().nullable().optional(),
-    ID: z.number().int().nullable().optional(),
-    Date: z.string().nullable().optional(),
-    Inclusive: z.boolean().nullable().optional(),
-    DiscountPercentage: z.number().nullable().optional(),
-    TaxReference: z.string().nullable().optional(),
-    DocumentNumber: z.string().nullable().optional(),
-    Reference: z.string().nullable().optional(),
-    Message: z.string().nullable().optional(),
-    Discount: z.number().int().nullable().optional(),
-    Exclusive: z.number().int().nullable().optional(),
-    Tax: z.number().int().nullable().optional(),
-    Rounding: z.number().int().nullable().optional(),
-    Total: z.number().int().nullable().optional(),
-    AmountDue: z.number().int().nullable().optional(),
-    PostalAddress01: z.string().nullable().optional(),
-    PostalAddress02: z.string().nullable().optional(),
-    PostalAddress03: z.string().nullable().optional(),
-    PostalAddress04: z.string().nullable().optional(),
-    PostalAddress05: z.string().nullable().optional(),
-    DeliveryAddress01: z.string().nullable().optional(),
-    DeliveryAddress02: z.string().nullable().optional(),
-    DeliveryAddress03: z.string().nullable().optional(),
-    DeliveryAddress04: z.string().nullable().optional(),
-    DeliveryAddress05: z.string().nullable().optional(),
-    Printed: z.boolean().nullable().optional(),
-    TaxPeriodId: z.number().int().nullable().optional(),
-    Editable: z.boolean().nullable().optional(),
-    HasAttachments: z.boolean().nullable().optional(),
-    HasNotes: z.boolean().nullable().optional(),
-    HasAnticipatedDate: z.boolean().nullable().optional(),
-    HasSpecialCountryTax: z.boolean().nullable().optional(),
-    AnticipatedDate: z.string().nullable().optional(),
-    ExternalReference: z.string().nullable().optional(),
-    UID: z.string().nullable().optional(),
-    Lines: z.array(z.record(z.string(), z.unknown()).nullable()).optional(),
+    Customer_ExchangeRate: z.number().nullable().optional(),
+    AllocationId: z.number().int().nullable().optional(),
+    SourceDocumentId: z.number().int().optional(),
+    AllocatedToDocumentId: z.number().int().optional(),
+    AllocationTotal: z.number().optional(),
+    AllocationDiscount: z.number().optional(),
+    Lines: z.array(z.lazy(() => CommercialDocumentLineSchema)).optional(),
   })
   .passthrough();
 export type AllocatedCustomerDocument = z.infer<typeof AllocatedCustomerDocumentSchema>;
 
 export const AllocatedSupplierDocumentSchema = z
   .object({
-    AllocationId: z.number().int().nullable().optional(),
-    SourceDocumentId: z.number().int().nullable().optional(),
-    AllocatedToDocumentId: z.number().int().nullable().optional(),
-    AllocationTotal: z.number().int().nullable().optional(),
-    AllocationDiscount: z.number().int().nullable().optional(),
-    SupplierId: z.number().int().nullable().optional(),
-    SupplierName: z.string().nullable().optional(),
-    Supplier: z.record(z.string(), z.unknown()).nullable().optional(),
-    Modified: z.string().nullable().optional(),
-    Created: z.string().nullable().optional(),
+    ID: z.number().int().optional(),
+    Date: z.string(),
+    Inclusive: z.boolean().optional(),
+    DiscountPercentage: z.number().optional(),
+    TaxReference: z.string().optional(),
+    DocumentNumber: z.string().optional(),
+    Reference: z.string().optional(),
+    Message: z.string().optional(),
+    Discount: z.number().optional(),
+    Exclusive: z.number().optional(),
+    Tax: z.number().optional(),
+    Rounding: z.number().optional(),
+    Total: z.number().optional(),
+    AmountDue: z.number().optional(),
+    PostalAddress01: z.string().optional(),
+    PostalAddress02: z.string().optional(),
+    PostalAddress03: z.string().optional(),
+    PostalAddress04: z.string().optional(),
+    PostalAddress05: z.string().optional(),
+    DeliveryAddress01: z.string().optional(),
+    DeliveryAddress02: z.string().optional(),
+    DeliveryAddress03: z.string().optional(),
+    DeliveryAddress04: z.string().optional(),
+    DeliveryAddress05: z.string().optional(),
+    TaxPeriodId: z.number().int().nullable().optional(), // read-only / system generated
+    Editable: z.boolean().optional(), // read-only / system generated
+    HasAttachments: z.boolean().optional(), // read-only / system generated
+    HasNotes: z.boolean().nullable().optional(), // read-only / system generated
+    HasAnticipatedDate: z.boolean().nullable().optional(), // read-only / system generated
+    HasSpecialCountryTax: z.boolean().optional(), // read-only / system generated
+    AnticipatedDate: z.string().nullable().optional(), // read-only / system generated
+    ExternalReference: z.string().optional(),
+    UID: z.string().optional(), // read-only / system generated
+    SupplierId: z.number().int(),
+    SupplierName: z.string().optional(),
+    Supplier: z.lazy(() => SupplierSchema).optional(),
+    Modified: z.string().nullable().optional(), // read-only / system generated
+    Created: z.string().optional(), // read-only / system generated
     StatusId: z.number().int().nullable().optional(),
     Supplier_CurrencyId: z.number().int().nullable().optional(),
-    Supplier_ExchangeRate: z.number().int().nullable().optional(),
-    ID: z.number().int().nullable().optional(),
-    Date: z.string().nullable().optional(),
-    Inclusive: z.boolean().nullable().optional(),
-    DiscountPercentage: z.number().nullable().optional(),
-    TaxReference: z.string().nullable().optional(),
-    DocumentNumber: z.string().nullable().optional(),
-    Reference: z.string().nullable().optional(),
-    Message: z.string().nullable().optional(),
-    Discount: z.number().int().nullable().optional(),
-    Exclusive: z.number().int().nullable().optional(),
-    Tax: z.number().int().nullable().optional(),
-    Rounding: z.number().int().nullable().optional(),
-    Total: z.number().int().nullable().optional(),
-    AmountDue: z.number().int().nullable().optional(),
-    PostalAddress01: z.string().nullable().optional(),
-    PostalAddress02: z.string().nullable().optional(),
-    PostalAddress03: z.string().nullable().optional(),
-    PostalAddress04: z.string().nullable().optional(),
-    PostalAddress05: z.string().nullable().optional(),
-    DeliveryAddress01: z.string().nullable().optional(),
-    DeliveryAddress02: z.string().nullable().optional(),
-    DeliveryAddress03: z.string().nullable().optional(),
-    DeliveryAddress04: z.string().nullable().optional(),
-    DeliveryAddress05: z.string().nullable().optional(),
-    Printed: z.boolean().nullable().optional(),
-    TaxPeriodId: z.number().int().nullable().optional(),
-    Editable: z.boolean().nullable().optional(),
-    HasAttachments: z.boolean().nullable().optional(),
-    HasNotes: z.boolean().nullable().optional(),
-    HasAnticipatedDate: z.boolean().nullable().optional(),
-    HasSpecialCountryTax: z.boolean().nullable().optional(),
-    AnticipatedDate: z.string().nullable().optional(),
-    ExternalReference: z.string().nullable().optional(),
-    UID: z.string().nullable().optional(),
-    Lines: z.array(z.record(z.string(), z.unknown()).nullable()).optional(),
+    Supplier_ExchangeRate: z.number().nullable().optional(),
+    AllocationId: z.number().int().nullable().optional(),
+    SourceDocumentId: z.number().int().optional(),
+    AllocatedToDocumentId: z.number().int().optional(),
+    AllocationTotal: z.number().optional(),
+    AllocationDiscount: z.number().optional(),
+    Lines: z.array(z.lazy(() => CommercialDocumentLineSchema)).optional(),
   })
   .passthrough();
 export type AllocatedSupplierDocument = z.infer<typeof AllocatedSupplierDocumentSchema>;
@@ -565,9 +580,9 @@ export type CustomerReturn = z.infer<typeof CustomerReturnSchema>;
 
 export const CustomerSalesHistorySchema = z
   .object({
-    Date: z.string().nullable().optional(),
-    Customer: z.record(z.string(), z.unknown()).nullable().optional(),
-    Exclusive: z.number().int().nullable().optional(),
+    Date: z.string().optional(),
+    Customer: z.lazy(() => CustomerSchema).optional(),
+    Exclusive: z.number().optional(),
   })
   .passthrough();
 export type CustomerSalesHistory = z.infer<typeof CustomerSalesHistorySchema>;
@@ -656,54 +671,54 @@ export type IModel = z.infer<typeof IModelSchema>;
 
 export const OutstandingCustomerDocumentSchema = z
   .object({
-    DocumentTypeId: z.number().int().nullable().optional(),
-    DueDate: z.string().nullable().optional(),
-    ExpectedPaymentDate: z.string().nullable().optional(),
-    CustomerId: z.number().int().nullable().optional(),
-    CustomerName: z.string().nullable().optional(),
-    Customer: z.record(z.string(), z.unknown()).nullable().optional(),
-    SalesRepresentativeId: z.number().int().nullable().optional(),
-    SalesRepresentative: z.record(z.string(), z.unknown()).nullable().optional(),
-    StatusId: z.number().int().nullable().optional(),
-    Modified: z.string().nullable().optional(),
-    Created: z.string().nullable().optional(),
-    Customer_CurrencyId: z.number().int().nullable().optional(),
-    Customer_ExchangeRate: z.number().int().nullable().optional(),
-    ID: z.number().int().nullable().optional(),
-    Date: z.string().nullable().optional(),
-    Inclusive: z.boolean().nullable().optional(),
-    DiscountPercentage: z.number().nullable().optional(),
-    TaxReference: z.string().nullable().optional(),
-    DocumentNumber: z.string().nullable().optional(),
-    Reference: z.string().nullable().optional(),
-    Message: z.string().nullable().optional(),
-    Discount: z.number().int().nullable().optional(),
-    Exclusive: z.number().int().nullable().optional(),
-    Tax: z.number().int().nullable().optional(),
-    Rounding: z.number().int().nullable().optional(),
-    Total: z.number().int().nullable().optional(),
-    AmountDue: z.number().int().nullable().optional(),
-    PostalAddress01: z.string().nullable().optional(),
-    PostalAddress02: z.string().nullable().optional(),
-    PostalAddress03: z.string().nullable().optional(),
-    PostalAddress04: z.string().nullable().optional(),
-    PostalAddress05: z.string().nullable().optional(),
-    DeliveryAddress01: z.string().nullable().optional(),
-    DeliveryAddress02: z.string().nullable().optional(),
-    DeliveryAddress03: z.string().nullable().optional(),
-    DeliveryAddress04: z.string().nullable().optional(),
-    DeliveryAddress05: z.string().nullable().optional(),
-    Printed: z.boolean().nullable().optional(),
-    TaxPeriodId: z.number().int().nullable().optional(),
-    Editable: z.boolean().nullable().optional(),
-    HasAttachments: z.boolean().nullable().optional(),
-    HasNotes: z.boolean().nullable().optional(),
-    HasAnticipatedDate: z.boolean().nullable().optional(),
-    HasSpecialCountryTax: z.boolean().nullable().optional(),
-    AnticipatedDate: z.string().nullable().optional(),
-    ExternalReference: z.string().nullable().optional(),
-    UID: z.string().nullable().optional(),
-    Lines: z.array(z.record(z.string(), z.unknown()).nullable()).optional(),
+    DocumentTypeId: z.number().int().optional(),
+    DueDate: z.string().optional(),
+    ExpectedPaymentDate: z.string().optional(),
+    CustomerId: z.number().int().optional(),
+    CustomerName: z.string().optional(),
+    Customer: z.lazy(() => CustomerSchema).optional(),
+    SalesRepresentativeId: z.number().int().optional(),
+    SalesRepresentative: z.lazy(() => SalesRepresentativeSchema).optional(),
+    StatusId: z.number().int().optional(),
+    Modified: z.string().optional(),
+    Created: z.string().optional(),
+    Customer_CurrencyId: z.number().int().optional(),
+    Customer_ExchangeRate: z.number().optional(),
+    ID: z.number().int().optional(),
+    Date: z.string().optional(),
+    Inclusive: z.boolean().optional(),
+    DiscountPercentage: z.number().optional(),
+    TaxReference: z.string().optional(),
+    DocumentNumber: z.string().optional(),
+    Reference: z.string().optional(),
+    Message: z.string().optional(),
+    Discount: z.number().optional(),
+    Exclusive: z.number().optional(),
+    Tax: z.number().optional(),
+    Rounding: z.number().optional(),
+    Total: z.number().optional(),
+    AmountDue: z.number().optional(),
+    PostalAddress01: z.string().optional(),
+    PostalAddress02: z.string().optional(),
+    PostalAddress03: z.string().optional(),
+    PostalAddress04: z.string().optional(),
+    PostalAddress05: z.string().optional(),
+    DeliveryAddress01: z.string().optional(),
+    DeliveryAddress02: z.string().optional(),
+    DeliveryAddress03: z.string().optional(),
+    DeliveryAddress04: z.string().optional(),
+    DeliveryAddress05: z.string().optional(),
+    Printed: z.boolean().optional(),
+    TaxPeriodId: z.number().int().optional(),
+    Editable: z.boolean().optional(),
+    HasAttachments: z.boolean().optional(),
+    HasNotes: z.boolean().optional(),
+    HasAnticipatedDate: z.boolean().optional(),
+    HasSpecialCountryTax: z.boolean().optional(),
+    AnticipatedDate: z.string().optional(),
+    ExternalReference: z.string().optional(),
+    UID: z.string().optional(),
+    Lines: z.array(z.lazy(() => CommercialDocumentLineSchema)).optional(),
   })
   .passthrough();
 export type OutstandingCustomerDocument = z.infer<typeof OutstandingCustomerDocumentSchema>;
@@ -740,6 +755,73 @@ const StorageInformationSchema = z
   })
   .passthrough();
 
+const SupplierSchema = z
+  .object({
+    ID: z.number().int().optional(),
+    Name: z.string().optional(),
+    Category: z.lazy(() => SupplierCategorySchema).optional(),
+    TaxReference: z.string().optional(),
+    ContactName: z.string().optional(),
+    Telephone: z.string().optional(),
+    Fax: z.string().optional(),
+    Mobile: z.string().optional(),
+    Email: z.string().optional(),
+    WebAddress: z.string().optional(),
+    Active: z.boolean().optional(),
+    IsObfuscated: z.boolean().optional(),
+    Balance: z.number().optional(), // read-only / system generated
+    CreditLimit: z.number().optional(),
+    PostalAddress01: z.string().optional(),
+    PostalAddress02: z.string().optional(),
+    PostalAddress03: z.string().optional(),
+    PostalAddress04: z.string().optional(),
+    PostalAddress05: z.string().optional(),
+    DeliveryAddress01: z.string().optional(),
+    DeliveryAddress02: z.string().optional(),
+    DeliveryAddress03: z.string().optional(),
+    DeliveryAddress04: z.string().optional(),
+    DeliveryAddress05: z.string().optional(),
+    AutoAllocateToOldestInvoice: z.boolean().nullable().optional(),
+    TextField1: z.string().optional(),
+    TextField2: z.string().optional(),
+    TextField3: z.string().optional(),
+    NumericField1: z.number().nullable().optional(),
+    NumericField2: z.number().nullable().optional(),
+    NumericField3: z.number().nullable().optional(),
+    YesNoField1: z.boolean().optional(),
+    YesNoField2: z.boolean().optional(),
+    YesNoField3: z.boolean().optional(),
+    DateField1: z.string().nullable().optional(),
+    DateField2: z.string().nullable().optional(),
+    DateField3: z.string().nullable().optional(),
+    AccountingAgreement: z.boolean().optional(),
+    HasSpecialCountryTaxActivity: z.boolean().optional(), // read-only / system generated
+    Modified: z.string().nullable().optional(), // read-only / system generated
+    Created: z.string().optional(), // read-only / system generated
+    BusinessRegistrationNumber: z.string().optional(),
+    RMCDApprovalNumber: z.string().optional(),
+    TaxStatusVerified: z.string().nullable().optional(),
+    CurrencyId: z.number().int().nullable().optional(),
+    CurrencySymbol: z.string().optional(),
+    HasActivity: z.boolean().optional(), // read-only / system generated
+    DefaultDiscountPercentage: z.number().nullable().optional(),
+    DefaultTaxTypeId: z.number().int().nullable().optional(),
+    DefaultTaxType: z.lazy(() => TaxTypeSchema).optional(),
+    DueDateMethodId: z.number().int().nullable().optional(),
+    DueDateMethodValue: z.number().int().nullable().optional(),
+    SubjectToDRCVat: z.boolean().optional(),
+  })
+  .passthrough();
+
+const SupplierCategorySchema = z
+  .object({
+    Description: z.string().optional(),
+    ID: z.number().int(),
+    Modified: z.string().nullable().optional(), // read-only / system generated
+    Created: z.string().nullable().optional(), // read-only / system generated
+  })
+  .passthrough();
+
 const TaxTypeSchema = z
   .object({
     ID: z.number().int().optional(),
@@ -758,15 +840,18 @@ const TaxTypeSchema = z
 
 const TransactionListingSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    Name: z.string().nullable().optional(),
-    CurrencySymbol: z.string().nullable().optional(),
-    OpeningBalanceDate: z.string().nullable().optional(),
-    OpeningBalance: z.number().int().nullable().optional(),
-    ClosingBalanceDate: z.string().nullable().optional(),
-    ClosingBalance: z.number().int().nullable().optional(),
+    ID: z.number().int().optional(),
+    Name: z.string().optional(),
+    CurrencySymbol: z.string().optional(),
+    OpeningBalanceDate: z.string().optional(),
+    OpeningBalance: z.number().optional(),
+    ClosingBalanceDate: z.string().optional(),
+    ClosingBalance: z.number().optional(),
+    Transactions: z.array(z.lazy(() => TransactionListingDetailSchema)).optional(),
   })
   .passthrough();
+
+const TransactionListingDetailSchema = z.record(z.string(), z.unknown());
 
 export class CustomerReceiptService {
   private readonly executor: SageRequestExecutor;

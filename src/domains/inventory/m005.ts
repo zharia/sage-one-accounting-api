@@ -195,15 +195,15 @@ const ItemCategorySchema = z
 
 export const ItemMovementSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    Date: z.string().nullable().optional(),
-    Reference: z.string().nullable().optional(),
-    Quantity: z.number().int().nullable().optional(),
-    DocumentTypeId: z.number().int().nullable().optional(),
-    Name: z.string().nullable().optional(),
-    DocumentNumber: z.string().nullable().optional(),
-    ItemCode: z.string().nullable().optional(),
-    ItemDescription: z.string().nullable().optional(),
+    ID: z.number().int().optional(),
+    Date: z.string().optional(),
+    Reference: z.string().optional(),
+    Quantity: z.number().nullable().optional(),
+    DocumentTypeId: z.number().int().optional(),
+    Name: z.string().optional(),
+    DocumentNumber: z.string().optional(),
+    ItemCode: z.string().optional(),
+    ItemDescription: z.string().optional(),
   })
   .passthrough();
 export type ItemMovement = z.infer<typeof ItemMovementSchema>;
@@ -239,15 +239,25 @@ export type ItemReportGroup = z.infer<typeof ItemReportGroupSchema>;
 
 export const PriceListReportLineSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    Code: z.string().nullable().optional(),
-    Description: z.string().nullable().optional(),
-    CategoryDescription: z.string().nullable().optional(),
-    Unit: z.string().nullable().optional(),
-    PriceListReportLineItems: z.array(z.record(z.string(), z.unknown()).nullable()).optional(),
+    ID: z.number().int().optional(),
+    Code: z.string().optional(),
+    Description: z.string().optional(),
+    CategoryDescription: z.string().optional(),
+    Unit: z.string().optional(),
+    PriceListReportLineItems: z.array(z.lazy(() => PriceListReportLineItemSchema)).optional(),
   })
   .passthrough();
 export type PriceListReportLine = z.infer<typeof PriceListReportLineSchema>;
+
+export const PriceListReportLineItemSchema = z
+  .object({
+    AdditionalPriceListID: z.number().int().optional(),
+    UnitPrice: z.number().optional(),
+    UnitPriceInclusive: z.number().optional(),
+    UnitPriceExclusive: z.number().optional(),
+  })
+  .passthrough();
+export type PriceListReportLineItem = z.infer<typeof PriceListReportLineItemSchema>;
 
 export const PriceListReportRequestModelSchema = z
   .object({
@@ -308,23 +318,23 @@ export type PurchasesByItemRequestModel = z.infer<typeof PurchasesByItemRequestM
 
 export const SalesByItemSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    TransactionID: z.number().int().nullable().optional(),
-    DocumentTypeId: z.number().int().nullable().optional(),
-    DocumentNumber: z.string().nullable().optional(),
-    CustomerName: z.string().nullable().optional(),
-    ItemCode: z.string().nullable().optional(),
-    ItemDescription: z.string().nullable().optional(),
-    ItemCodeAndDescription: z.string().nullable().optional(),
-    UnitPriceExclusive: z.number().int().nullable().optional(),
-    Quantity: z.number().int().nullable().optional(),
-    TotalCost: z.number().int().nullable().optional(),
-    TotalSelling: z.number().int().nullable().optional(),
-    Date: z.string().nullable().optional(),
-    LastCost: z.number().int().nullable().optional(),
-    PriceExclusive: z.number().int().nullable().optional(),
-    GPAmount: z.number().int().nullable().optional(),
-    GPPercentage: z.number().nullable().optional(),
+    ID: z.number().int().optional(),
+    TransactionID: z.number().int().optional(),
+    DocumentTypeId: z.number().int().optional(),
+    DocumentNumber: z.string().optional(),
+    CustomerName: z.string().optional(),
+    ItemCode: z.string().optional(),
+    ItemDescription: z.string().optional(),
+    ItemCodeAndDescription: z.string().optional(),
+    UnitPriceExclusive: z.number().optional(),
+    Quantity: z.number().optional(),
+    TotalCost: z.number().optional(),
+    TotalSelling: z.number().optional(),
+    Date: z.string().optional(),
+    LastCost: z.number().optional(),
+    PriceExclusive: z.number().optional(),
+    GPAmount: z.number().optional(),
+    GPPercentage: z.number().optional(),
   })
   .passthrough();
 export type SalesByItem = z.infer<typeof SalesByItemSchema>;

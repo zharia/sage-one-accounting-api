@@ -237,7 +237,14 @@ export type ComparativeProfitAndLossStatement = z.infer<
   typeof ComparativeProfitAndLossStatementSchema
 >;
 
-export const ComparativeProfitAndLossStatementLineSchema = z.record(z.string(), z.unknown());
+export const ComparativeProfitAndLossStatementLineSchema = z
+  .object({
+    AccountId: z.number().int().optional(),
+    Description: z.string().optional(),
+    Total: z.array(z.number()).optional(),
+    IsSpecialLine: z.boolean().optional(),
+  })
+  .passthrough();
 export type ComparativeProfitAndLossStatementLine = z.infer<
   typeof ComparativeProfitAndLossStatementLineSchema
 >;
@@ -344,23 +351,23 @@ export type DetailedLedgerRequestModel = z.infer<typeof DetailedLedgerRequestMod
 
 export const DetailedLedgerTransactionSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    Date: z.string().nullable().optional(),
-    TransactionTypeId: z.number().int().nullable().optional(),
-    Reference: z.string().nullable().optional(),
-    Description: z.string().nullable().optional(),
-    AccountId: z.number().int().nullable().optional(),
-    AccountDescription: z.string().nullable().optional(),
-    ContraAccountId: z.number().int().nullable().optional(),
-    ContraAccountDescription: z.string().nullable().optional(),
-    Debit: z.number().int().nullable().optional(),
-    Credit: z.number().int().nullable().optional(),
-    TaxTypeId: z.number().int().nullable().optional(),
-    TaxTypeName: z.string().nullable().optional(),
-    Modified: z.string().nullable().optional(),
-    AccountCategoryId: z.number().int().nullable().optional(),
-    AccountCategoryDescription: z.string().nullable().optional(),
-    TransactionTypeDescription: z.string().nullable().optional(),
+    ID: z.number().int().optional(),
+    Date: z.string().optional(),
+    TransactionTypeId: z.number().int().optional(),
+    Reference: z.string().optional(),
+    Description: z.string().optional(),
+    AccountId: z.number().int().optional(),
+    AccountDescription: z.string().optional(),
+    ContraAccountId: z.number().int().optional(),
+    ContraAccountDescription: z.string().optional(),
+    Debit: z.number().nullable().optional(),
+    Credit: z.number().nullable().optional(),
+    TaxTypeId: z.number().int().optional(),
+    TaxTypeName: z.string().optional(),
+    Modified: z.string().optional(),
+    AccountCategoryId: z.number().int().optional(),
+    AccountCategoryDescription: z.string().optional(),
+    TransactionTypeDescription: z.string().optional(),
     AnalysisCategoryId1: z.number().int().nullable().optional(),
     AnalysisCategoryId2: z.number().int().nullable().optional(),
     AnalysisCategoryId3: z.number().int().nullable().optional(),
@@ -415,7 +422,14 @@ export const JournalEntrySchema = z
   .passthrough();
 export type JournalEntry = z.infer<typeof JournalEntrySchema>;
 
-export const PeriodGroupingSchema = z.record(z.string(), z.unknown());
+export const PeriodGroupingSchema = z
+  .object({
+    Description: z.string().optional(),
+    StartDate: z.string().optional(),
+    EndDate: z.string().optional(),
+    PeriodComparativeType: z.number().int().optional(),
+  })
+  .passthrough();
 export type PeriodGrouping = z.infer<typeof PeriodGroupingSchema>;
 
 export const RecurringJournalSchema = z
@@ -492,10 +506,10 @@ export type RecurringJournalTransaction = z.infer<typeof RecurringJournalTransac
 
 export const ReportingGroupSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    ParentReportingGroupId: z.number().int().nullable().optional(),
-    Description: z.string().nullable().optional(),
-    AccountCategory: z.record(z.string(), z.unknown()).nullable().optional(),
+    ID: z.number().int().optional(),
+    ParentReportingGroupId: z.number().int().optional(),
+    Description: z.string().optional(),
+    AccountCategory: z.lazy(() => AccountCategorySchema).optional(),
   })
   .passthrough();
 export type ReportingGroup = z.infer<typeof ReportingGroupSchema>;

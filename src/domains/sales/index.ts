@@ -176,14 +176,14 @@ export type DocumentHeaderNote = z.infer<typeof DocumentHeaderNoteSchema>;
 
 export const DocumentHistorySchema = z
   .object({
-    DocumentHistoryId: z.number().int().nullable().optional(),
-    CompanyId: z.number().int().nullable().optional(),
-    DocumentHeaderId: z.number().int().nullable().optional(),
-    Date: z.string().nullable().optional(),
-    UserId: z.number().int().nullable().optional(),
-    Username: z.string().nullable().optional(),
-    Change: z.string().nullable().optional(),
-    Detail: z.string().nullable().optional(),
+    DocumentHistoryId: z.number().int().optional(),
+    CompanyId: z.number().int().optional(),
+    DocumentHeaderId: z.number().int().optional(),
+    Date: z.string().optional(),
+    UserId: z.number().int().optional(),
+    Username: z.string().optional(),
+    Change: z.string().optional(),
+    Detail: z.string().optional(),
   })
   .passthrough();
 export type DocumentHistory = z.infer<typeof DocumentHistorySchema>;
@@ -208,14 +208,14 @@ export type DocumentNumber = z.infer<typeof DocumentNumberSchema>;
 
 export const DocumentUserDefinedFieldSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    DocumentTypeId: z.number().int().nullable().optional(),
-    TextField1: z.string().nullable().optional(),
-    TextField2: z.string().nullable().optional(),
-    TextField3: z.string().nullable().optional(),
-    DateField1: z.string().nullable().optional(),
-    DateField2: z.string().nullable().optional(),
-    DateField3: z.string().nullable().optional(),
+    ID: z.number().int().optional(),
+    DocumentTypeId: z.number().int().optional(),
+    TextField1: z.string().optional(),
+    TextField2: z.string().optional(),
+    TextField3: z.string().optional(),
+    DateField1: z.string().optional(),
+    DateField2: z.string().optional(),
+    DateField3: z.string().optional(),
   })
   .passthrough();
 export type DocumentUserDefinedField = z.infer<typeof DocumentUserDefinedFieldSchema>;
@@ -262,11 +262,11 @@ export type EmailSignatureTemplate = z.infer<typeof EmailSignatureTemplateSchema
 
 export const EmailTemplatePlaceHolderSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    EmailTemplateTypeId: z.number().int().nullable().optional(),
-    PlaceHolder: z.string().nullable().optional(),
-    PropertyName: z.string().nullable().optional(),
-    Type: z.string().nullable().optional(),
+    ID: z.number().int().optional(),
+    EmailTemplateTypeId: z.number().int().optional(),
+    PlaceHolder: z.string().optional(),
+    PropertyName: z.string().optional(),
+    Type: z.string().optional(),
   })
   .passthrough();
 export type EmailTemplatePlaceHolder = z.infer<typeof EmailTemplatePlaceHolderSchema>;

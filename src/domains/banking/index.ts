@@ -104,16 +104,22 @@ export type BankAccountOpeningBalance = z.infer<typeof BankAccountOpeningBalance
 
 export const BankAccountTransactionListingSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    OpeningBalanceDate: z.string().nullable().optional(),
-    OpeningBalance: z.number().int().nullable().optional(),
-    ClosingBalanceDate: z.string().nullable().optional(),
-    ClosingBalance: z.number().int().nullable().optional(),
-    Name: z.string().nullable().optional(),
-    CurrencySymbol: z.string().nullable().optional(),
+    ID: z.number().int().optional(),
+    OpeningBalanceDate: z.string().optional(),
+    OpeningBalance: z.number().optional(),
+    ClosingBalanceDate: z.string().optional(),
+    ClosingBalance: z.number().optional(),
+    Transactions: z.array(z.lazy(() => BankAccountTransactionListingDetailSchema)).optional(),
+    Name: z.string().optional(),
+    CurrencySymbol: z.string().optional(),
   })
   .passthrough();
 export type BankAccountTransactionListing = z.infer<typeof BankAccountTransactionListingSchema>;
+
+export const BankAccountTransactionListingDetailSchema = z.record(z.string(), z.unknown());
+export type BankAccountTransactionListingDetail = z.infer<
+  typeof BankAccountTransactionListingDetailSchema
+>;
 
 export const BankAccountTransactionListingRequestModelSchema = z
   .object({
@@ -190,17 +196,17 @@ export type BankImportMappingSettings = z.infer<typeof BankImportMappingSettings
 
 export const BankStatementTransactionSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    Date: z.string().nullable().optional(),
-    BankAccountId: z.number().int().nullable().optional(),
-    BankAccount: z.record(z.string(), z.unknown()).nullable().optional(),
-    Selection: z.record(z.string(), z.unknown()).nullable().optional(),
-    Reference: z.string().nullable().optional(),
-    Description: z.string().nullable().optional(),
-    Tax: z.number().int().nullable().optional(),
-    Total: z.number().int().nullable().optional(),
-    BankUniqueIdentifier: z.string().nullable().optional(),
-    MatchedBankTransactionID: z.number().int().nullable().optional(),
+    ID: z.number().int().optional(),
+    Date: z.string().optional(),
+    BankAccountId: z.number().int().optional(),
+    BankAccount: z.lazy(() => BankAccountSchema).optional(),
+    Selection: z.record(z.string(), z.unknown()).optional(),
+    Reference: z.string().optional(),
+    Description: z.string().optional(),
+    Tax: z.number().optional(),
+    Total: z.number().optional(),
+    BankUniqueIdentifier: z.string().optional(),
+    MatchedBankTransactionID: z.number().int().optional(),
   })
   .passthrough();
 export type BankStatementTransaction = z.infer<typeof BankStatementTransactionSchema>;
@@ -271,9 +277,9 @@ export type BaseBankTransaction = z.infer<typeof BaseBankTransactionSchema>;
 
 export const CashMovementSchema = z
   .object({
-    BankAccount: z.record(z.string(), z.unknown()).nullable().optional(),
-    Date: z.string().nullable().optional(),
-    Total: z.number().int().nullable().optional(),
+    BankAccount: z.lazy(() => BankAccountSchema).optional(),
+    Date: z.string().optional(),
+    Total: z.number().optional(),
   })
   .passthrough();
 export type CashMovement = z.infer<typeof CashMovementSchema>;

@@ -28,10 +28,10 @@ export type City = z.infer<typeof CitySchema>;
 
 export const CurrencyResponseSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    Code: z.string().nullable().optional(),
-    Description: z.string().nullable().optional(),
-    Symbol: z.string().nullable().optional(),
+    ID: z.number().int().optional(),
+    Code: z.string().optional(),
+    Description: z.string().optional(),
+    Symbol: z.string().optional(),
   })
   .passthrough();
 export type CurrencyResponse = z.infer<typeof CurrencyResponseSchema>;
@@ -60,31 +60,31 @@ export type DeveloperData = z.infer<typeof DeveloperDataSchema>;
 
 export const ExchangeRateResponseSchema = z
   .object({
-    IsBaseCurrency: z.boolean().nullable().optional(),
-    BaseCurrencyCode: z.string().nullable().optional(),
-    CurrencyCode: z.string().nullable().optional(),
-    CurrencyDescription: z.string().nullable().optional(),
-    CurrencySymbol: z.string().nullable().optional(),
-    HasActivity: z.boolean().nullable().optional(),
-    IsFutureRate: z.boolean().nullable().optional(),
-    RateInverse: z.number().nullable().optional(),
-    OriginalRateInverse: z.number().nullable().optional(),
-    GroupId: z.string().nullable().optional(),
-    RateDate: z.string().nullable().optional(),
-    ExchangeRateId: z.number().int().nullable().optional(),
-    CurrencyId: z.number().int().nullable().optional(),
-    Rate: z.number().int().nullable().optional(),
-    OriginalRate: z.number().int().nullable().optional(),
-    HasManualRate: z.boolean().nullable().optional(),
-    Note: z.string().nullable().optional(),
+    IsBaseCurrency: z.unknown().optional(),
+    BaseCurrencyCode: z.string().optional(),
+    CurrencyCode: z.string().optional(),
+    CurrencyDescription: z.string().optional(),
+    CurrencySymbol: z.string().optional(),
+    HasActivity: z.unknown().optional(),
+    IsFutureRate: z.unknown().optional(),
+    RateInverse: z.unknown().optional(),
+    OriginalRateInverse: z.unknown().optional(),
+    GroupId: z.string().optional(),
+    RateDate: z.string().optional(),
+    ExchangeRateId: z.unknown().optional(),
+    CurrencyId: z.unknown().optional(),
+    Rate: z.unknown().optional(),
+    OriginalRate: z.unknown().optional(),
+    HasManualRate: z.unknown().optional(),
+    Note: z.string().optional(),
   })
   .passthrough();
 export type ExchangeRateResponse = z.infer<typeof ExchangeRateResponseSchema>;
 
 export const ScheduleFrequencySchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    Description: z.string().nullable().optional(),
+    ID: z.number().int().optional(),
+    Description: z.string().optional(),
   })
   .passthrough();
 export type ScheduleFrequency = z.infer<typeof ScheduleFrequencySchema>;
@@ -105,20 +105,20 @@ export type SupportRequestUrlAuditTrail = z.infer<typeof SupportRequestUrlAuditT
 
 export const UserDefinedFieldSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    UserDefinedType: z.number().int().nullable().optional(),
-    TextField1: z.string().nullable().optional(),
-    TextField2: z.string().nullable().optional(),
-    TextField3: z.string().nullable().optional(),
-    NumberField1: z.string().nullable().optional(),
-    NumberField2: z.string().nullable().optional(),
-    NumberField3: z.string().nullable().optional(),
-    BoolField1: z.string().nullable().optional(),
-    BoolField2: z.string().nullable().optional(),
-    BoolField3: z.string().nullable().optional(),
-    DateField1: z.string().nullable().optional(),
-    DateField2: z.string().nullable().optional(),
-    DateField3: z.string().nullable().optional(),
+    ID: z.number().int().optional(),
+    UserDefinedType: z.number().int().optional(),
+    TextField1: z.string().optional(),
+    TextField2: z.string().optional(),
+    TextField3: z.string().optional(),
+    NumberField1: z.string().optional(),
+    NumberField2: z.string().optional(),
+    NumberField3: z.string().optional(),
+    BoolField1: z.string().optional(),
+    BoolField2: z.string().optional(),
+    BoolField3: z.string().optional(),
+    DateField1: z.string().optional(),
+    DateField2: z.string().optional(),
+    DateField3: z.string().optional(),
   })
   .passthrough();
 export type UserDefinedField = z.infer<typeof UserDefinedFieldSchema>;

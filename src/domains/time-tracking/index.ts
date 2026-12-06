@@ -179,24 +179,26 @@ export type TimeTrackingExpense = z.infer<typeof TimeTrackingExpenseSchema>;
 
 export const TimeTrackingExpenseExtendedSchema = z
   .object({
-    Name: z.string().nullable().optional(),
-    Exclusive: z.number().int().nullable().optional(),
-    Total: z.number().int().nullable().optional(),
-    RechargeDescription: z.string().nullable().optional(),
-    LinkedDocumentHeaderId: z.number().int().nullable().optional(),
+    ID: z.number().int().optional(),
+    TimeTrackingProjectId: z.number().int().optional(),
+    DocumentHeaderId: z.number().int().optional(),
+    BillingMethod: z
+      .union([z.literal(0), z.literal(1), z.literal(2), z.literal(3), z.literal(4)])
+      .optional(),
+    Date: z.string().optional(),
+    Payee: z.string().optional(),
+    Description: z.string().optional(),
+    Expense: z.number().optional(),
+    Recharge: z.number().optional(),
+    MarkupPercentage: z.number().optional(),
+    IsBilled: z.boolean().optional(),
+    Name: z.string().optional(),
+    Exclusive: z.number().optional(),
+    Total: z.number().optional(),
+    RechargeDescription: z.string().optional(),
+    LinkedDocumentHeaderId: z.number().int().optional(),
     LinkedDocumentTypeId: z.number().int().nullable().optional(),
-    LinkedDocumentNumber: z.string().nullable().optional(),
-    ID: z.number().int().nullable().optional(),
-    TimeTrackingProjectId: z.number().int().nullable().optional(),
-    DocumentHeaderId: z.number().int().nullable().optional(),
-    BillingMethod: z.number().int().nullable().optional(),
-    Date: z.string().nullable().optional(),
-    Payee: z.string().nullable().optional(),
-    Description: z.string().nullable().optional(),
-    Expense: z.number().int().nullable().optional(),
-    Recharge: z.number().int().nullable().optional(),
-    MarkupPercentage: z.number().nullable().optional(),
-    IsBilled: z.boolean().nullable().optional(),
+    LinkedDocumentNumber: z.string().optional(),
   })
   .passthrough();
 export type TimeTrackingExpenseExtended = z.infer<typeof TimeTrackingExpenseExtendedSchema>;
@@ -250,48 +252,48 @@ export type TimeTrackingProject = z.infer<typeof TimeTrackingProjectSchema>;
 
 export const TimeTrackingProjectInvoiceSchema = z
   .object({
-    DocumentHeaderId: z.number().int().nullable().optional(),
-    Date: z.string().nullable().optional(),
-    DocumentNumber: z.string().nullable().optional(),
-    Reference: z.string().nullable().optional(),
-    Status: z.number().int().nullable().optional(),
-    Paid: z.boolean().nullable().optional(),
-    DueDate: z.string().nullable().optional(),
-    DocumentTypeId: z.number().int().nullable().optional(),
-    ProjectExclusive: z.number().int().nullable().optional(),
-    ProjectTotal: z.number().int().nullable().optional(),
-    InvoiceExclusive: z.number().int().nullable().optional(),
-    InvoiceTotal: z.number().int().nullable().optional(),
-    TotalOutstanding: z.number().int().nullable().optional(),
+    DocumentHeaderId: z.number().int().optional(),
+    Date: z.string().optional(),
+    DocumentNumber: z.string().optional(),
+    Reference: z.string().optional(),
+    Status: z.number().int().optional(),
+    Paid: z.boolean().optional(),
+    DueDate: z.string().optional(),
+    DocumentTypeId: z.number().int().optional(),
+    ProjectExclusive: z.number().optional(),
+    ProjectTotal: z.number().optional(),
+    InvoiceExclusive: z.number().optional(),
+    InvoiceTotal: z.number().optional(),
+    TotalOutstanding: z.number().optional(),
   })
   .passthrough();
 export type TimeTrackingProjectInvoice = z.infer<typeof TimeTrackingProjectInvoiceSchema>;
 
 export const TimeTrackingProjectListingSummarySchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    TimeTrackingProjectId: z.number().int().nullable().optional(),
-    Name: z.string().nullable().optional(),
-    CustomerID: z.number().int().nullable().optional(),
-    CustomerName: z.string().nullable().optional(),
-    Active: z.boolean().nullable().optional(),
-    Billable: z.boolean().nullable().optional(),
-    BillingMethod: z.number().int().nullable().optional(),
-    BillableHours: z.number().int().nullable().optional(),
-    ToBeInvoiced: z.number().int().nullable().optional(),
-    BillableAmount: z.number().int().nullable().optional(),
-    UnbilledHours: z.number().int().nullable().optional(),
-    AmountInvoiced: z.number().int().nullable().optional(),
-    NonBillableHours: z.number().int().nullable().optional(),
-    InvoicedHours: z.number().int().nullable().optional(),
-    TotalHours: z.number().int().nullable().optional(),
-    WrittenOffTime: z.number().int().nullable().optional(),
-    BudgetedHours: z.number().int().nullable().optional(),
-    LastInvoiceDocumentHeaderId: z.number().int().nullable().optional(),
+    ID: z.number().int().optional(),
+    TimeTrackingProjectId: z.number().int().optional(),
+    Name: z.string().optional(),
+    CustomerID: z.number().int().optional(),
+    CustomerName: z.string().optional(),
+    Active: z.boolean().optional(),
+    Billable: z.boolean().optional(),
+    BillingMethod: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).optional(),
+    BillableHours: z.number().optional(),
+    ToBeInvoiced: z.number().optional(),
+    BillableAmount: z.number().optional(),
+    UnbilledHours: z.number().optional(),
+    AmountInvoiced: z.number().optional(),
+    NonBillableHours: z.number().optional(),
+    InvoicedHours: z.number().optional(),
+    TotalHours: z.number().optional(),
+    WrittenOffTime: z.number().optional(),
+    BudgetedHours: z.number().optional(),
+    LastInvoiceDocumentHeaderId: z.number().int().optional(),
     LastInvoiceDate: z.string().nullable().optional(),
-    EstimatedHours: z.number().int().nullable().optional(),
-    EstimatedValue: z.number().int().nullable().optional(),
-    CustomerOnHold: z.boolean().nullable().optional(),
+    EstimatedHours: z.number().optional(),
+    EstimatedValue: z.number().optional(),
+    CustomerOnHold: z.boolean().optional(),
   })
   .passthrough();
 export type TimeTrackingProjectListingSummary = z.infer<
@@ -311,11 +313,11 @@ export type TimeTrackingProjectStaff = z.infer<typeof TimeTrackingProjectStaffSc
 
 export const TimeTrackingProjectSummarySchema = z
   .object({
-    BillableHours: z.number().int().nullable().optional(),
-    NonBillableHours: z.number().int().nullable().optional(),
-    DayPart: z.number().int().nullable().optional(),
-    MonthWeekPart: z.number().int().nullable().optional(),
-    YearPart: z.number().int().nullable().optional(),
+    BillableHours: z.number().optional(),
+    NonBillableHours: z.number().optional(),
+    DayPart: z.number().int().optional(),
+    MonthWeekPart: z.number().int().optional(),
+    YearPart: z.number().int().optional(),
     Date: z.string().nullable().optional(),
   })
   .passthrough();
@@ -336,21 +338,12 @@ export type TimeTrackingProjectTask = z.infer<typeof TimeTrackingProjectTaskSche
 
 export const TimeTrackingSummaryEntrySchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    Name: z.string().nullable().optional(),
-    Email: z.string().nullable().optional(),
-    LastTimesheetEntry: z.string().nullable().optional(),
-    HoursCaptured: z.number().int().nullable().optional(),
-    BillableHours: z.number().int().nullable().optional(),
-    BillableAmount: z.number().int().nullable().optional(),
-    WrittenOffHours: z.number().int().nullable().optional(),
-    WrittenOffAmount: z.number().int().nullable().optional(),
-    InvoicedAmount: z.number().int().nullable().optional(),
-    InvoicedDate: z.string().nullable().optional(),
-    LinkedDocumentHeaderId: z.number().int().nullable().optional(),
-    LinkedDocumentTypeId: z.number().int().nullable().optional(),
-    LinkedDocumentNumber: z.string().nullable().optional(),
-    BillingMethodId: z.number().int().nullable().optional(),
+    BillableHours: z.number().optional(),
+    NonBillableHours: z.number().optional(),
+    DayPart: z.number().int().optional(),
+    MonthWeekPart: z.number().int().optional(),
+    YearPart: z.number().int().optional(),
+    Date: z.string().nullable().optional(),
   })
   .passthrough();
 export type TimeTrackingSummaryEntry = z.infer<typeof TimeTrackingSummaryEntrySchema>;

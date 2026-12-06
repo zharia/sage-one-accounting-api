@@ -19,11 +19,11 @@ import { buildQueryWithOData, type SageRequestExecutor } from "../executor.js";
 
 export const AccountantEventSchema = z
   .object({
-    CompanyId: z.number().int().nullable().optional(),
-    TotalTasks: z.number().int().nullable().optional(),
-    TotalNotes: z.number().int().nullable().optional(),
-    EventDate: z.string().nullable().optional(),
-    ID: z.number().int().nullable().optional(),
+    CompanyId: z.number().int().optional(),
+    TotalTasks: z.number().int().optional(),
+    TotalNotes: z.number().int().optional(),
+    EventDate: z.string().optional(),
+    ID: z.number().int().optional(),
   })
   .passthrough();
 export type AccountantEvent = z.infer<typeof AccountantEventSchema>;
@@ -219,13 +219,13 @@ const StorageInformationSchema = z
 
 export const ToDoListItemSchema = z
   .object({
-    ID: z.number().int().nullable().optional(),
-    ToDoListCategory: z.number().int().nullable().optional(),
-    Name: z.string().nullable().optional(),
-    Description: z.string().nullable().optional(),
-    DueDate: z.string().nullable().optional(),
-    Printed: z.boolean().nullable().optional(),
-    Amount: z.number().int().nullable().optional(),
+    ID: z.number().int().optional(),
+    ToDoListCategory: z.number().int().optional(),
+    Name: z.string().optional(),
+    Description: z.string().optional(),
+    DueDate: z.string().optional(),
+    Printed: z.boolean().optional(),
+    Amount: z.number().optional(),
   })
   .passthrough();
 export type ToDoListItem = z.infer<typeof ToDoListItemSchema>;
