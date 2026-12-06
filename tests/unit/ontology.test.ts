@@ -63,6 +63,14 @@ describe("formal accounting ontology", () => {
     expect(ontology.statistics.modelCount).toBe(180);
     expect(ontology.statistics.enumCount).toBe(22);
     expect(ontology.statistics.propertyCount).toBe(2200);
+    expect(ontology.statistics.duplicatePropertyNameCount).toBe(1);
+    expect(ontology.duplicatePropertyNames).toContainEqual({
+      model: "sage:model/AccountantNoteRequestModel",
+      property: "Status",
+      occurrences: [3, 8],
+      indexBase: 0,
+      reason: "duplicate declaration in captured source model; preserved in source order",
+    });
     expect(ontology.statistics.operationCount).toBe(622);
     expect(ontology.statistics.schemaModelCount).toBe(137);
     expect(operationIndex.operationCount).toBe(622);
