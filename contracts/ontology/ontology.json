@@ -3,8 +3,8 @@
   "ontologyId": "sage-one-accounting-sdk",
   "ontologyVersion": "0.1.0",
   "title": "Sage One Accounting SDK Ontology",
-  "purpose": "A source-grounded semantic and structural model for defining accounting concepts, Sage API resources, properties, relationships, evidence and verification status.",
-  "sourcePolicy": "Captured Sage API contract data is authoritative for wire structure. Curated accounting definitions are explicitly marked ontology-defined. Unknown or unresolved semantics remain unknown.",
+  "purpose": "A source-grounded semantic and structural model of the Sage One Accounting SDK's supported Sage One Accounting API surface (API v2.0.0), including its services, operations, resource models, enumerations, request/response contracts, relationships and evidence status. It is not a universal accounting ontology.",
+  "sourcePolicy": "The captured public Sage One Accounting API v2.0.0 specification and its ResourceModel/enum pages are authoritative for documented wire structure and behaviour. Definitions derived from endpoint names, summaries or model fields are explicitly marked structurally-defined. Sage documentation is not extended by assumptions; unavailable or undocumented semantics remain unresolved.",
   "sources": [
     {
       "id": "sage-api-help",
@@ -47,7 +47,7 @@
       "id": "acct:accounting-entity",
       "label": "Accounting entity",
       "kind": "accountingConcept",
-      "definition": "An identifiable organisation or person for whose accounting records transactions and balances are maintained. This ontology uses the term as a conceptual scope; Sage Company is a separate API representation.",
+      "definition": "An identifiable organisation or person for whose accounting records transactions and balances are maintained. Within this API ontology, the term provides a semantic interpretation of Sage resource fields; Sage Company is a separate API representation.",
       "definitionStatus": "ontology-defined"
     },
     {
@@ -1444,8 +1444,8 @@
       "id": "sage:service/Payroll",
       "label": "Payroll",
       "kind": "apiService",
-      "definition": "Sage API service Payroll; no further service definition was present in the endpoint catalogue.",
-      "definitionStatus": "name-only",
+      "definition": "Sage API service exposing POST /Payroll/ReceivePayrollWebhook. The operation is marked experimental and its request body is untyped in the captured contract; the webhook payload semantics are therefore not defined here.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": false,
       "operationCount": 1,
       "source": {
@@ -2081,8 +2081,8 @@
       "id": "sage:service/Test",
       "label": "Test",
       "kind": "apiService",
-      "definition": "Sage API service Test; no further service definition was present in the endpoint catalogue.",
-      "definitionStatus": "name-only",
+      "definition": "Sage API service exposing GET /Test/Get and GET /Test/Policy. The public API catalogue provides no operation descriptions or response schemas sufficient to infer their purpose.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": false,
       "operationCount": 2,
       "source": {
@@ -3535,7 +3535,7 @@
       "id": "sage:model/AccountantEventRequestModel",
       "label": "AccountantEventRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named AccountantEventRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 6 captured fields (CompanyId, UserId, FromDate, ToDate, ImpersonateUserId, ActiveConsoleCompanies). It is used as request of POST /AccountantEvent/GetEventsInDateRange. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -3825,7 +3825,7 @@
       "id": "sage:model/AccountantNoteRequestModel",
       "label": "AccountantNoteRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named AccountantNoteRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 17 captured fields (Subject, EntryDate, ActionDate, Status, Note, HasAttachments, ID, CompanyId, and 9 further fields). It is used as request of POST /AccountantNote/Save. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -4224,7 +4224,7 @@
       "id": "sage:model/AccountantTaskDueInDateRangeRequestModel",
       "label": "AccountantTaskDueInDateRangeRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named AccountantTaskDueInDateRangeRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (FromDate, ToDate). It is used as request of POST /AccountantTask/GetTasksDueInDateRange. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -4406,7 +4406,7 @@
       "id": "sage:model/AccountantTaskRequestModel",
       "label": "AccountantTaskRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named AccountantTaskRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (Date, CompanyId). It is used as request of POST /AccountantTask/GetTasksForSpecificDate; request of POST /AccountantTask/GetTasksDueSpecificDate. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -4441,7 +4441,7 @@
       "id": "sage:model/AccountantTaskUpdateStatusRequestModel",
       "label": "AccountantTaskUpdateStatusRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named AccountantTaskUpdateStatusRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (ID, StatusType). It is used as request of POST /AccountantTask/UpdateTaskStatus. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -4720,7 +4720,7 @@
       "id": "sage:model/AllocationRequestModel",
       "label": "AllocationRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named AllocationRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 4 captured fields (SelectionId, TransactionId, IncludePaidInvoices, IncludeUnpaidInvoices). It is used as request of POST /Allocation/GetCustomerAllocationsAndOutstandingDocuments; request of POST /Allocation/GetSupplierAllocationsAndOutstandingDocuments. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -5411,7 +5411,7 @@
       "id": "sage:model/AuthenticationCredentials",
       "label": "AuthenticationCredentials",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named AuthenticationCredentials. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (Username, Password). It is used as request of POST /Login/Validate. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -5789,7 +5789,7 @@
       "id": "sage:model/BASReportRequestModel",
       "label": "BASReportRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named BASReportRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 3 captured fields (FromDate, ToDate, TaxPeriodId). It is used as request of POST /BASReport/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -5835,7 +5835,7 @@
       "id": "sage:model/BalanceSheetRequestModel",
       "label": "BalanceSheetRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named BalanceSheetRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (RunAtDate, DisplayReportingGroupDetail). It is used as request of POST /BalanceSheet/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -6383,7 +6383,7 @@
       "id": "sage:model/BankAccountTransactionListingRequestModel",
       "label": "BankAccountTransactionListingRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named BankAccountTransactionListingRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 12 captured fields (FromBankAccount, ToBankAccount, FromAccount, ToAccount, FromBankAccountCategory, ToBankAccountCategory, FromDate, ToDate, and 4 further fields). It is used as request of POST /BankAccountTransactionListing/GetBankAccountTransactionListingReportingDetail. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -6528,7 +6528,7 @@
       "id": "sage:model/BankFeedAccount",
       "label": "BankFeedAccount",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named BankFeedAccount. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 11 captured fields (ID, BankFeedAccountGroupId, BankFeedAccountGroup, Description, Identifier, LastRefreshDate, FirstImportDate, Balance, and 3 further fields). It is used as field BankAccount.BankFeedAccount. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -6662,7 +6662,7 @@
       "id": "sage:model/BankFeedAccountGroup",
       "label": "BankFeedAccountGroup",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named BankFeedAccountGroup. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 7 captured fields (ID, BankFeedProviderId, BankFeedProviderTypeId, Description, Identifier, RequiresAdditionalAuthentication, LastRefreshStatusId). It is used as the captured Sage API resource-model catalogue. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -6890,7 +6890,7 @@
       "id": "sage:model/BankImportMappingSettings",
       "label": "BankImportMappingSettings",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named BankImportMappingSettings. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (BankStatementMatchingOption, BankStatementMatchingOnNewTransactions). It is used as response of GET /BankImportMapping/GetSettings; request of POST /BankImportMapping/SaveSettings. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -6925,7 +6925,7 @@
       "id": "sage:model/BaseBankTransaction",
       "label": "BaseBankTransaction",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named BaseBankTransaction. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 56 captured fields (ID, ParentId, Description, BankUniqueIdentifier, Editable, SplitTransactions, Duplicate, Matched, and 48 further fields). It is used as response of GET /BankTransaction/Get; response of GET /BankTransaction/Get/{id}; request of POST /BankTransaction/SaveBatch. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -7625,7 +7625,7 @@
       "id": "sage:model/BudgetItem",
       "label": "BudgetItem",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named BudgetItem. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 5 captured fields (ID, Account, BudgetItemPeriods, Total, AccountTypeId). It is used as field Budget.BudgetItems. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -7693,7 +7693,7 @@
       "id": "sage:model/BudgetItemAccount",
       "label": "BudgetItemAccount",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named BudgetItemAccount. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 4 captured fields (ID, ReportingLevelType, Name, Category). It is used as the captured Sage API resource-model catalogue. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -7750,7 +7750,7 @@
       "id": "sage:model/BudgetItemPeriod",
       "label": "BudgetItemPeriod",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named BudgetItemPeriod. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 3 captured fields (ID, Date, Total). It is used as the captured Sage API resource-model catalogue. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -7798,7 +7798,7 @@
       "id": "sage:model/BudgetRequestModel",
       "label": "BudgetRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named BudgetRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (NumberOfPeriods, BudgetStartDate). It is used as request of POST /Budget/GetDefaultBudget. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -8108,7 +8108,7 @@
       "id": "sage:model/CRMActivityNote",
       "label": "CRMActivityNote",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named CRMActivityNote. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (ID, Subject). It is used as field CRMActivity.CRMActivityNotes. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -8143,7 +8143,7 @@
       "id": "sage:model/CashMovementRequestModel",
       "label": "CashMovementRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named CashMovementRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 4 captured fields (FromDate, ToDate, BankAccountId, GroupingType). It is used as request of POST /CashMovement/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -8246,7 +8246,7 @@
       "id": "sage:model/ClosingTaxPeriodRequestModel",
       "label": "ClosingTaxPeriodRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named ClosingTaxPeriodRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (TaxPeriod, TransactionIdList). It is used as request of POST /TaxPeriod/CloseTaxPeriod; request of POST /TaxPeriod/AssignPaymentsRefundsToTaxPeriod. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -8281,7 +8281,7 @@
       "id": "sage:model/CommercialDocumentLine",
       "label": "CommercialDocumentLine",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named CommercialDocumentLine. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 23 captured fields (SelectionId, TaxTypeId, ID, Description, LineType, Quantity, UnitPriceExclusive, Unit, and 15 further fields). It is used as field TaxInvoice.Lines; field AllocatedCustomerDocument.Lines; field AllocatedSupplierDocument.Lines. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -9821,7 +9821,7 @@
       "id": "sage:model/CompanyLogo",
       "label": "CompanyLogo",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named CompanyLogo. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 3 captured fields (ID, Image, Timestamp). It is used as field Company.Attachment. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -9964,7 +9964,7 @@
       "id": "sage:model/ComparativeProfitAndLossStatement",
       "label": "ComparativeProfitAndLossStatement",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named ComparativeProfitAndLossStatement. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 18 captured fields (FromDate, ToDate, IsComparative, IsBudget, ShowVariance, Periods, SalesLines, CostOfSalesLines, and 10 further fields). It is used as response of GET /Budget/GetBudgetReport/{id}. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -11135,7 +11135,7 @@
       "id": "sage:model/CustomerAdditionalContactOptionDTO",
       "label": "CustomerAdditionalContactOptionDTO",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named CustomerAdditionalContactOptionDTO. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 3 captured fields (ID, CompanyId, CustomerAdditionalContactDetailId). It is used as response of GET /CustomerAdditionalContactOptions/Get; response of GET /CustomerAdditionalContactOptions/Get/{id}; request of POST /CustomerAdditionalContactOptions/SaveList. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -11582,7 +11582,7 @@
       "id": "sage:model/CustomerAgeingRequestModel",
       "label": "CustomerAgeingRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named CustomerAgeingRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 13 captured fields (CustomerId, ToDate, Summary, AgeingPeriod, FromCustomer, ToCustomer, FromCategory, ToCategory, and 5 further fields). It is used as request of POST /CustomerAgeing/GetSummary; request of POST /CustomerAgeing/GetDetail. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -13081,7 +13081,7 @@
       "id": "sage:model/CustomerSalesHistoryRequestModel",
       "label": "CustomerSalesHistoryRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named CustomerSalesHistoryRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 4 captured fields (FromDate, ToDate, CustomerId, IncludeCreditNotes). It is used as request of POST /CustomerSalesHistory/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -13261,7 +13261,7 @@
       "id": "sage:model/CustomerStatementLine",
       "label": "CustomerStatementLine",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named CustomerStatementLine. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 9 captured fields (DocumentHeaderId, DocumentTypeId, Date, DocumentNumber, Reference, Description, Comment, Debit, and 1 further fields). It is used as field CustomerStatement.StatementLines. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -13373,7 +13373,7 @@
       "id": "sage:model/CustomerStatementRequestModel",
       "label": "CustomerStatementRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named CustomerStatementRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 17 captured fields (FromDate, ToDate, FromCustomer, ToCustomer, FromCategory, ToCategory, IncludeActive, IncludeInactive, and 9 further fields). It is used as request of POST /CustomerStatement/Get; request of POST /CustomerStatement/Export. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -13573,7 +13573,7 @@
       "id": "sage:model/CustomerTransactionListingRequestModel",
       "label": "CustomerTransactionListingRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named CustomerTransactionListingRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 10 captured fields (FromCustomer, ToCustomer, FromCategory, ToCategory, FromDate, ToDate, IncludeActive, IncludeInactive, and 2 further fields). It is used as request of POST /CustomerTransactionListing/GetCustomerTransactionListingReportingDetail. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -13864,7 +13864,7 @@
       "id": "sage:model/CustomerZoneUrlRequestModel",
       "label": "CustomerZoneUrlRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named CustomerZoneUrlRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (DocumentHeaderId, CustomerId). It is used as request of POST /CustomerZone/GetCustomerZoneInvoiceUrl; request of POST /CustomerZone/GetCustomerZoneQuoteUrl. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -13899,7 +13899,7 @@
       "id": "sage:model/DateAndHoursStruct",
       "label": "DateAndHoursStruct",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named DateAndHoursStruct. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 15 captured fields (ID, TimesheetIDs, Date, Hours, Comments, SystemGenerated, SystemGeneratedHours, BilledHours, and 7 further fields). It is used as field TimeTrackingTimesheet.WeeklyEntries; field TimeTrackingTimesheet.MonthlyEntries. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -14180,7 +14180,7 @@
       "id": "sage:model/DateRange",
       "label": "DateRange",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named DateRange. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (FromDate, ToDate). It is used as request of POST /AccountBalance/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -14215,7 +14215,7 @@
       "id": "sage:model/DetailedLedgerRequestModel",
       "label": "DetailedLedgerRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named DetailedLedgerRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 13 captured fields (FromDate, ToDate, Inactive, Active, FromAccount, ToAccount, AccountCategorieIds, TransactionTypes, and 5 further fields). It is used as request of POST /DetailedLedgerTransaction/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -14428,7 +14428,7 @@
       "id": "sage:model/DocumentFileAttachmentDeleteRequestModel",
       "label": "DocumentFileAttachmentDeleteRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named DocumentFileAttachmentDeleteRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 3 captured fields (FileUID, FileUserUID, BusinessBaseId). It is used as request of DELETE /DocumentFileAttachment/Delete. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -14689,7 +14689,7 @@
       "id": "sage:model/DocumentUserDefinedFieldsEntry",
       "label": "DocumentUserDefinedFieldsEntry",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named DocumentUserDefinedFieldsEntry. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 8 captured fields (ID, DocumentHeaderId, TextField1, TextField2, TextField3, DateField1, DateField2, DateField3). It is used as response of GET /DocumentUserDefinedFields/GetEntries; response of GET /DocumentUserDefinedFields/GetEntryByDocumentId; request of POST /DocumentUserDefinedFields/Save. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -14790,7 +14790,7 @@
       "id": "sage:model/EmailRequestModel",
       "label": "EmailRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named EmailRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 7 captured fields (ID, EmailAddress, CCAddress, BCCAddress, Subject, Message, Attachments). It is used as request of POST /CustomerReturn/Email; request of POST /PurchaseOrder/Email; request of POST /Quote/Email. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -15063,7 +15063,7 @@
       "id": "sage:model/HttpRequestMessage",
       "label": "HttpRequestMessage",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named HttpRequestMessage. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 6 captured fields (Version, Content, Method, RequestUri, Headers, Properties). It is used as field HttpResponseMessage.RequestMessage; field application/octet-stream.RequestMessage. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -15142,7 +15142,7 @@
       "id": "sage:model/IBigModel",
       "label": "IBigModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named IBigModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 1 captured fields (ID). It is used as request of POST /BankTransactionAttachment/Validate; request of POST /CustomerReturnAttachment/Validate; request of POST /PurchaseOrderAttachment/Validate. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -15166,7 +15166,7 @@
       "id": "sage:model/IModel",
       "label": "IModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named IModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 1 captured fields (ID). It is used as request of POST /AccountantNoteAttachment/Validate; request of POST /AccountNoteAttachment/Validate; request of POST /BankAccountNoteAttachment/Validate. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -15258,7 +15258,7 @@
       "id": "sage:model/IncomeVsExpenseRequestModel",
       "label": "IncomeVsExpenseRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named IncomeVsExpenseRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 5 captured fields (FromDate, ToDate, UsePurchases, PeriodGroupingLength, Comparative). It is used as request of POST /IncomeVsExpense/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -16152,7 +16152,7 @@
       "id": "sage:model/ItemBundleItem",
       "label": "ItemBundleItem",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named ItemBundleItem. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 10 captured fields (ID, ItemId, Code, Description, Quantity, AverageCost, BundleCode, BundleDescription, and 2 further fields). It is used as field ItemBundle.ItemBundleItems. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -16338,7 +16338,7 @@
       "id": "sage:model/ItemMovementRequestModel",
       "label": "ItemMovementRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named ItemMovementRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 10 captured fields (FromDate, ToDate, FromItem, ToItem, FromCategory, ToCategory, IncludeActive, IncludeInactive, and 2 further fields). It is used as request of POST /ItemMovement/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -17083,7 +17083,7 @@
       "id": "sage:model/OutstandingCustomerDocumentRequestModel",
       "label": "OutstandingCustomerDocumentRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named OutstandingCustomerDocumentRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (CustomerId, IncludePaidInvoices). It is used as request of POST /OutstandingCustomerDocument/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -17682,7 +17682,7 @@
       "id": "sage:model/OutstandingSupplierDocumentRequestModel",
       "label": "OutstandingSupplierDocumentRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named OutstandingSupplierDocumentRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 1 captured fields (SupplierId). It is used as request of POST /OutstandingSupplierDocument/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -17706,7 +17706,7 @@
       "id": "sage:model/PriceListReportRequestModel",
       "label": "PriceListReportRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named PriceListReportRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 10 captured fields (FromItem, ToItem, FromCategory, ToCategory, PriceListIds, Exclusive, IncludeServiceItems, IncludePhysicalItems, and 2 further fields). It is used as request of POST /PriceListingReport/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -17910,7 +17910,7 @@
       "id": "sage:model/ProcessBankAndCreditCardMappingSettings",
       "label": "ProcessBankAndCreditCardMappingSettings",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named ProcessBankAndCreditCardMappingSettings. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 1 captured fields (AutomaticallyRememberBankAndCreditCardDescriptions). It is used as response of GET /ProcessBankAndCreditCardMapping/GetSettings; request of POST /ProcessBankAndCreditCardMapping/SaveSettings. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -17934,7 +17934,7 @@
       "id": "sage:model/ProfitAndLossStatementRequestModel",
       "label": "ProfitAndLossStatementRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named ProfitAndLossStatementRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 7 captured fields (FromDate, ToDate, UsePurchases, DisplayReportingGroupDetail, Comparative, BudgetId, ShowVariance). It is used as request of POST /ProfitAndLoss/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -18735,7 +18735,7 @@
       "id": "sage:model/PurchasesByItemRequestModel",
       "label": "PurchasesByItemRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named PurchasesByItemRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 16 captured fields (FromDate, ToDate, FromItem, ToItem, FromCategory, ToCategory, IncludeService, IncludePhysical, and 8 further fields). It is used as request of POST /PurchasesByItem/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -18924,7 +18924,7 @@
       "id": "sage:model/QuickEnquiryQuoteSummary",
       "label": "QuickEnquiryQuoteSummary",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named QuickEnquiryQuoteSummary. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 5 captured fields (OutstandingCount, OutstandingTotal, TotalForYear, ExpiredCount, ExpiredTotal). It is used as response of GET /Quote/Summary; response of GET /Quote/Summary/{id}. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -20271,7 +20271,7 @@
       "id": "sage:model/RecurringJournalRecurrence",
       "label": "RecurringJournalRecurrence",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named RecurringJournalRecurrence. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 14 captured fields (ID, FrequencyType, FrequencyInterval, FrequencyRelativeInterval, FrequencyRecurrenceFactor, FrequencyYearlyMonth, RecurrenceRangeType, StartDate, and 6 further fields). It is used as field RecurringJournal.RecurringJournalRecurrence. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -20462,7 +20462,7 @@
       "id": "sage:model/RecurringJournalRunScheduleRequestModel",
       "label": "RecurringJournalRunScheduleRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named RecurringJournalRunScheduleRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (ID, RunScheduleAndUpdateNextRunDate). It is used as request of POST /RecurringJournal/RunRecurrenceNow. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -20497,7 +20497,7 @@
       "id": "sage:model/RecurringJournalTransaction",
       "label": "RecurringJournalTransaction",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named RecurringJournalTransaction. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 21 captured fields (ID, Effect, AccountId, Reference, Description, TaxTypeId, Exclusive, Tax, and 13 further fields). It is used as field RecurringJournal.RecurringJournalTransactions. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -20749,7 +20749,7 @@
       "id": "sage:model/RecurringProfile",
       "label": "RecurringProfile",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named RecurringProfile. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 8 captured fields (ID, AutoCreate, DueDateMethodId, DueDateMethodValue, EmailContent, CarbonCopySender, CarbonCopyEmail, EmailSignatureTemplateId). It is used as field RecurringInvoice.RecurringProfile. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -20856,7 +20856,7 @@
       "id": "sage:model/SalesByItemRequestModel",
       "label": "SalesByItemRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named SalesByItemRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 18 captured fields (FromDate, ToDate, FromItem, ToItem, FromCategory, ToCategory, IncludeService, IncludePhysical, and 10 further fields). It is used as request of POST /SalesByItem/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -21245,7 +21245,7 @@
       "id": "sage:model/SalesBySalesRepresentativeRequestModel",
       "label": "SalesBySalesRepresentativeRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named SalesBySalesRepresentativeRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 11 captured fields (FromSalesRepresentative, ToSalesRepresentative, FromDate, ToDate, IncludeActive, IncludeInactive, IncludeCreditNotes, IncludeItems, and 3 further fields). It is used as request of POST /SalesBySalesRepresentative/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -22274,7 +22274,7 @@
       "id": "sage:model/Schedule",
       "label": "Schedule",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named Schedule. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 6 captured fields (ID, Description, ScheduleFrequencyId, StartDate, EndDate, Active). It is used as field RecurringInvoice.Schedule. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -22857,7 +22857,7 @@
       "id": "sage:model/StorageInformation",
       "label": "StorageInformation",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named StorageInformation. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (SizeUsed, MaxSizeAllowed). It is used as response of GET /AccountantNoteAttachment/GetCompanyStorageInformation; response of GET /AccountNoteAttachment/GetCompanyStorageInformation; response of GET /Attachment/GetCompanyStorageInformation. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -24021,7 +24021,7 @@
       "id": "sage:model/SupplierAgeingRequestModel",
       "label": "SupplierAgeingRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named SupplierAgeingRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 13 captured fields (SupplierId, ToDate, Summary, AgeingPeriod, FromSupplier, ToSupplier, FromCategory, ToCategory, and 5 further fields). It is used as request of POST /SupplierAgeing/GetSummary; request of POST /SupplierAgeing/GetDetail. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -25619,7 +25619,7 @@
       "id": "sage:model/SupplierPurchaseHistoryRequestModel",
       "label": "SupplierPurchaseHistoryRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named SupplierPurchaseHistoryRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 5 captured fields (FromDate, ToDate, SupplierId, IncludeSupplierReturns, GroupingType). It is used as request of POST /SupplierPurchaseHistory/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -26242,7 +26242,7 @@
       "id": "sage:model/SupplierStatementRequestModel",
       "label": "SupplierStatementRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named SupplierStatementRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 16 captured fields (FromDate, ToDate, FromSupplier, ToSupplier, FromCategory, ToCategory, IncludeActive, IncludeInactive, and 8 further fields). It is used as request of POST /SupplierStatement/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -26431,7 +26431,7 @@
       "id": "sage:model/SupplierTransactionListingRequestModel",
       "label": "SupplierTransactionListingRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named SupplierTransactionListingRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 11 captured fields (FromSupplier, ToSupplier, FromCategory, ToCategory, FromDate, ToDate, IncludeActive, IncludeInactive, and 3 further fields). It is used as request of POST /SupplierTransactionListing/GetSupplierTransactionListingReportingDetail. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -26565,7 +26565,7 @@
       "id": "sage:model/SupportRequestUrlAuditTrail",
       "label": "SupportRequestUrlAuditTrail",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named SupportRequestUrlAuditTrail. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 8 captured fields (ID, Username, SupportRequestUID, CompanyId, UserId, Title, Url, Created). It is used as request of POST /SupportLoginAudit/Save. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -26666,7 +26666,7 @@
       "id": "sage:model/TakeOnAccountBalance",
       "label": "TakeOnAccountBalance",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TakeOnAccountBalance. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 9 captured fields (ID, Name, GroupKey, Category, AccountType, LinkId, Debit, Credit, and 1 further fields). It is used as the captured Sage API resource-model catalogue. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -26778,7 +26778,7 @@
       "id": "sage:model/TakeOnAccountDetail",
       "label": "TakeOnAccountDetail",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TakeOnAccountDetail. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 4 captured fields (ID, TakeOnAccountGroups, TakeOnDate, TakeOnSuspenseAcountBalance). It is used as response of POST /TakeOnBalance/Get; request of POST /TakeOnBalance/Save; response of POST /TakeOnBalance/Save. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -26835,7 +26835,7 @@
       "id": "sage:model/TakeOnAccountGroup",
       "label": "TakeOnAccountGroup",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TakeOnAccountGroup. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 4 captured fields (TakeOnAccountBalances, Order, AddUrl, Name). It is used as field TakeOnAccountDetail.TakeOnAccountGroups. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
@@ -28236,7 +28236,7 @@
       "id": "sage:model/TimeTrackingFilterRequestModel",
       "label": "TimeTrackingFilterRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TimeTrackingFilterRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 3 captured fields (CustomerId, ProjectId, TaskId). It is used as request of POST /TimeTrackingTask/GetTasksFiltered; request of POST /TimeTrackingTask/GetUsersFiltered. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -28664,7 +28664,7 @@
       "id": "sage:model/TimeTrackingProjectStaff",
       "label": "TimeTrackingProjectStaff",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TimeTrackingProjectStaff. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 5 captured fields (ProjectID, TimeTrackingUserId, BillingRate, CostPerHour, UserType). It is used as request of PUT /TimeTrackingProject/RemoveProjectStaff/{id}; field TimeTrackingProject.ProjectStaff; field TimeTrackingUser.UserProjects. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -28734,7 +28734,7 @@
       "id": "sage:model/TimeTrackingProjectTask",
       "label": "TimeTrackingProjectTask",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TimeTrackingProjectTask. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 7 captured fields (ID, ProjectID, TaskID, BillToClient, BillingRate, BudgetedHours, TotalHoursLogged). It is used as request of PUT /TimeTrackingProject/RemoveProjectTasks/{id}; request of PUT /TimeTrackingTask/RemoveProjectsFromTask/{id}; field TimeTrackingProject.ProjectTasks. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -28824,7 +28824,7 @@
       "id": "sage:model/TimeTrackingSummaryEntryRequestModel",
       "label": "TimeTrackingSummaryEntryRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TimeTrackingSummaryEntryRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 7 captured fields (Type, Date, RangeType, CustomerId, ProjectId, TaskId, FilterId). It is used as request of POST /TimeTrackingTimesheet/GetTimesheetSummaryDetail. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -29282,7 +29282,7 @@
       "id": "sage:model/TimeTrackingTimesheetRequestModel",
       "label": "TimeTrackingTimesheetRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TimeTrackingTimesheetRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (Date, TimeTrackingUserId). It is used as request of POST /TimeTrackingTimesheet/GetByDateAndUser; request of POST /TimeTrackingTimesheet/GetWeeklyByDateAndUser; request of POST /TimeTrackingTimesheet/GetWeeklyByDate. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -29317,7 +29317,7 @@
       "id": "sage:model/TimeTrackingUpdateProjectRequestModel",
       "label": "TimeTrackingUpdateProjectRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TimeTrackingUpdateProjectRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (TimeTrackingProject, UpdateRecurringInvoices). It is used as request of POST /TimeTrackingProject/Save. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -29352,7 +29352,7 @@
       "id": "sage:model/TimeTrackingUpdateRecurringInvoicesRequestModel",
       "label": "TimeTrackingUpdateRecurringInvoicesRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TimeTrackingUpdateRecurringInvoicesRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 2 captured fields (TaskIds, ProjectId). It is used as request of POST /TimeTrackingTask/CheckForRecurringInvoicesByTasksAndProject. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -29387,7 +29387,7 @@
       "id": "sage:model/TimeTrackingUpdateTaskRequestModel",
       "label": "TimeTrackingUpdateTaskRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TimeTrackingUpdateTaskRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 3 captured fields (TimeTrackingTask, UpdateProjectTasks, UpdateRecurringInvoices). It is used as request of POST /TimeTrackingTask/SaveAndUpdateProjectTaskRate. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -29567,7 +29567,7 @@
       "id": "sage:model/TopCustomersByOutstandingBalanceRequestModel",
       "label": "TopCustomersByOutstandingBalanceRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TopCustomersByOutstandingBalanceRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 1 captured fields (ViewTop). It is used as request of POST /TopCustomersByOutstandingBalance/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -29591,7 +29591,7 @@
       "id": "sage:model/TopCustomersBySalesRequestModel",
       "label": "TopCustomersBySalesRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TopCustomersBySalesRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 5 captured fields (FromDate, ToDate, CustomerId, IncludeCreditNotes, ViewTop). It is used as request of POST /TopCustomersBySales/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -29659,7 +29659,7 @@
       "id": "sage:model/TopPurchasedItemRequestModel",
       "label": "TopPurchasedItemRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TopPurchasedItemRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 4 captured fields (FromDate, ToDate, IncludeOption, ViewTop). It is used as request of POST /TopPurchasedItems/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -29716,7 +29716,7 @@
       "id": "sage:model/TopSellingItemByValueOnHandRequestModel",
       "label": "TopSellingItemByValueOnHandRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TopSellingItemByValueOnHandRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 3 captured fields (RunAtDate, UseLastCost, ViewTop). It is used as request of POST /TopSellingItemsByValueOnHand/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -29762,7 +29762,7 @@
       "id": "sage:model/TopSellingItemRequestModel",
       "label": "TopSellingItemRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TopSellingItemRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 4 captured fields (FromDate, ToDate, IncludeOption, ViewTop). It is used as request of POST /TopSellingItems/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -29819,7 +29819,7 @@
       "id": "sage:model/TopSuppliersByOutstandingBalanceRequestModel",
       "label": "TopSuppliersByOutstandingBalanceRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TopSuppliersByOutstandingBalanceRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 1 captured fields (ViewTop). It is used as request of POST /TopSuppliersByOutstandingBalance/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -29843,7 +29843,7 @@
       "id": "sage:model/TopSuppliersByPurchasesRequestModel",
       "label": "TopSuppliersByPurchasesRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TopSuppliersByPurchasesRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 5 captured fields (FromDate, ToDate, SupplierId, IncludeSupplierReturns, ViewTop). It is used as request of POST /TopSuppliersByPurchases/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -29911,7 +29911,7 @@
       "id": "sage:model/TrialBalanceRequestModel",
       "label": "TrialBalanceRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named TrialBalanceRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 6 captured fields (FromDate, ToDate, ShowMovement, DisplayReportingGroupDetail, Comparative, CurrencyId). It is used as request of POST /TrialBalance/Export. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -29990,7 +29990,7 @@
       "id": "sage:model/UserExistance",
       "label": "UserExistance",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named UserExistance. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 1 captured fields (UserInSageId). It is used as response of GET /SageIdUser/SageIdWithEmail. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -30014,7 +30014,7 @@
       "id": "sage:model/VAT201ReportRequestModel",
       "label": "VAT201ReportRequestModel",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named VAT201ReportRequestModel. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 5 captured fields (FromDate, ToDate, IncludeAdjustments, OffsetCredits, TaxPeriodId). It is used as request of GET /VAT201Report/Get. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "resource-models.json",
@@ -30082,7 +30082,7 @@
       "id": "sage:model/Version",
       "label": "Version",
       "kind": "resourceModel",
-      "definition": "A Sage API resource model named Version. Its business meaning is not further defined in the captured ResourceModel contract.",
+      "definition": "A Sage One Accounting API model with 6 captured fields (Major, Minor, Build, Revision, MajorRevision, MinorRevision). It is used as field HttpResponseMessage.Version; field application/octet-stream.Version. The captured API contract defines its wire structure; it does not provide additional model-level business prose.",
       "definitionStatus": "structurally-defined",
       "source": {
         "snapshot": "model-extensions.json",
