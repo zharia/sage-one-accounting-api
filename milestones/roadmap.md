@@ -27,11 +27,9 @@ M006 Banking, reporting, advanced domains
    v                    v                   v
 M008 Quality and        M009 Sage Accounting MCP  M010 Engineering Quality
 production assurance    Service                    Hardening
-(in progress; WP008.4   (planned; parallel         (planned; parallel
-live verification       adapter workstream)        verification/docs controls)
+(in progress; WP008.4   (five sprints complete;    (planned; four sprints)
+live verification       private / unpublished)     |
 remains)                 |                          |
-   |                     v                          |
-   |                M009-S01 → S05                  |
    |                     |                          |
    +---------------------+--------------------------+
                          |
@@ -60,14 +58,15 @@ remains)                 |                          |
 
 ## M011 — Formal ontology and semantic assurance
 
-M011's initial ontology baseline was accepted on 2026-12-06. A follow-up audit against the public Sage One Accounting API v2.0.0 is implemented on the dedicated `development` branch. The current candidate covers 226 resource models and 2,711 properties, 125 API schema records, 44 endpoint-response-derived models and two models recovered from public ResourceModel field tables. It includes structural definitions for 45 operations with no prose, six services with no service-level prose, and capability-enriched definitions for 14 services whose service description says only that authentication is required. `TaxReportingType`, `DocumentHistory`, `ExchangeRateResponse`, and 13 additional response models are now defined with provenance. Three operation-level nested transaction-detail references and four resource-model property references remain unresolved (two nested detail types and two framework types) because the public specification does not expose the required nested/framework definitions. CI verification for this follow-up is pending; the earlier API-alignment baseline passed Nix, Node 24/26 CI, Security and Documentation workflows. See [M011 specification](./milestones/M011-formal-ontology.md) and [ADR-023](../docs/architecture/adr/ADR-023-formal-ontology.md). See [M011 specification](./milestones/M011-formal-ontology.md) and [ADR-023](../docs/architecture/adr/ADR-023-formal-ontology.md).
+M011 — Formal ontology and semantic assurance — is **accepted and merged to main** (2026-12-06; [PR #19](https://github.com/zharia/sage-one-accounting-api/pull/19), merge commit [f3664ab](https://github.com/zharia/sage-one-accounting-api/commit/f3664ab)). The accepted ontology covers 25 supporting concepts, 162 services, 622 operations, 226 resource models, 23 enumerations, 2,711 properties and 125 API schema records. It includes 44 endpoint-response-derived models and two models recovered from public ResourceModel field tables, with explicit provenance. The remaining references are intentionally unresolved: three operation-schema references across BankAccountTransactionListingDetail and TransactionListingDetail, and four resource-property references (BankAccountTransactionListingDetail, TransactionListingDetail, HttpContent, HttpMethod). These are source-recovery exceptions, not permission to invent schemas. Revisit only when primary evidence becomes available. The ontology is scoped to captured public Sage One Accounting API v2.0.0; it is not a universal accounting ontology. M011 does not establish live compatibility, which remains M008 WP008.4. See [M011 specification](./milestones/M011-formal-ontology.md), [ontology guide](../docs/ontology/README.md) and [ADR-023](../docs/architecture/adr/ADR-023-formal-ontology.md).
 
 ## Current status
 
 - **M001–M006:** accepted (2026-11-21).
 - **M008:** in progress. WP008.1–008.3, WP008.2R, WP008.5 and WP008.6 are recorded complete; WP008.4 live verification remains gated on dedicated owner sandbox credentials (TD-006). See [M008 specification](./milestones/M008-production-quality-control.md).
-- **M009:** all five sprints complete (S05 closed 2026-12-05): independent package, stdio + Streamable HTTP transports, curated capabilities, security/acceptance suite, controlled mutations, deployment docs and release preflight. The package stays **private** (not published). Production release remains gated by M008 live verification (WP008.4), SDK compatibility and M009 security acceptance. See [M009 specification](./milestones/M009-sage-accounting-mcp.md) and the [M009-S05 release review](./sprints/M009-S05-remote-release.md).
-- **M010:** planned. Four sprints address mandatory coverage enforcement, full generator reproducibility, documentation truth and integrated assurance. It does not replace M008 live verification. See [M010 specification](./milestones/M010-engineering-quality-hardening.md).
+- **M009:** all five sprints complete (S05 closed 2026-12-05): independent package, stdio + Streamable HTTP transports, curated capabilities, security/acceptance suite, controlled mutations, deployment docs and release preflight. The package stays **private and unpublished**. M009 implementation is complete; validate its live integration only within M008 WP008.4 and retain the existing production/security gates. See [M009 specification](./milestones/M009-sage-accounting-mcp.md) and the [M009-S05 release review](./sprints/M009-S05-remote-release.md).
+- **M010:** planned and next engineering workstream. Four sprints address mandatory coverage enforcement, full generator reproducibility, documentation truth and integrated assurance. It does not replace M008 live verification. M007 requires M010 acceptance. See [M010 specification](./milestones/M010-engineering-quality-hardening.md).
+- **M011:** accepted (2026-12-06; PR #19 merged to main). No further ontology expansion is scheduled without new primary evidence.
 - **M007:** SDK production release; follows acceptance of M008 and M010.
 
 ## M009 sprint sequence
@@ -89,6 +88,19 @@ M011's initial ontology baseline was accepted on 2026-12-06. A follow-up audit a
 | [M010-S03](./sprints/M010-S03-documentation-truth-and-coverage.md) | Reconcile typing claims, evidence levels, coverage counts and architecture docs | Source-of-truth audit |
 | [M010-S04](./sprints/M010-S04-integrated-assurance-and-closeout.md) | Clean-checkout integration, negative-path tests and closeout | S01 + S02 + S03 |
 
+## Recommended execution sequence
+
+The project has completed its broad implementation, MCP adapter and formal ontology foundations. The remaining work is evidence and release assurance, not another round of speculative feature expansion.
+
+1. **M008 WP008.4 — live Sage verification (critical blocker).** Obtain a dedicated owner-controlled sandbox/test company and credentials. Extend the opt-in live suite beyond authentication/company listing to a controlled, non-destructive read workflow and a carefully bounded customer/invoice lifecycle where the live API semantics permit it. Verify request/response shape, identifiers, pagination/filtering, tax/totals and error handling. Do not assume customer creation or invoice draft semantics that the public API does not document. Any mutation must have explicit preconditions, unique test data, cleanup/reconciliation, and a recorded outcome. No production-account experimentation.
+2. **M010 S01–S04 — engineering quality hardening.** Enforce the existing coverage thresholds in pnpm verify (85% statements, 70% branches, 85% functions, 85% lines); prove enforcement with a negative test. Execute the real generator and compare the complete generated artefact set deterministically; prove drift detection with a negative test. Reconcile documentation claims and complete integrated clean-checkout assurance. Do not lower thresholds or hand-edit generated outputs to obtain a pass.
+3. **M011 — retain the accepted ontology; source recovery only.** The four model-property references and three operation-schema references remain explicit unknowns. Revisit only when Sage primary documentation or controlled live evidence supports resolution. Do not invent nested structures, framework types or business semantics. Do not broaden the ontology beyond the captured API contract.
+4. **M009 — validate integration evidence under M008.** M009's five implementation sprints are complete, but its package remains private/unpublished. Exercise only supported capabilities against the sandbox where WP008.4 prerequisites and safety controls allow; preserve fixture/live evidence distinctions and mutation safeguards.
+5. **M007 — production release.** Begin only after M008 and M010 are formally accepted, release gates and technical debt are reviewed, package-consumer verification succeeds, and stable release evidence is recorded. M011 acceptance alone does not authorise a 1.0 release.
+
+### Live verification workflow boundary
+
+The current live smoke harness proves only the narrow authentication and company-listing path. It must not be described as customer/invoice lifecycle verification. Customer creation semantics for POST Customer/Save and an invoice draft lifecycle are currently undocumented; tests and MCP capabilities must not encode guessed behaviour. Start with read-only workflows and add mutation tests only where the API contract, sandbox and recovery procedure justify them.
 ## Risk register (top)
 
 | Risk | Milestone | Mitigation |
