@@ -31144,6 +31144,94 @@
         "sage:enum"
       ],
       "definition": "A property type resolves to an enumeration captured from Sage ResourceModel discovery. This is a structural type reference."
+    },
+    {
+      "id": "rel:role-of",
+      "label": "role of",
+      "domain": [
+        "accountingConcept"
+      ],
+      "range": [
+        "accountingConcept"
+      ],
+      "definition": "A role-specific concept is played by a broader party or entity concept; this is not a disjointness or identity assertion."
+    },
+    {
+      "id": "rel:part-of",
+      "label": "part of",
+      "domain": [
+        "accountingConcept"
+      ],
+      "range": [
+        "accountingConcept"
+      ],
+      "definition": "A constituent concept belongs to a larger conceptual structure."
+    },
+    {
+      "id": "rel:side-of",
+      "label": "side of",
+      "domain": [
+        "accountingConcept"
+      ],
+      "range": [
+        "accountingConcept"
+      ],
+      "definition": "A debit or credit denotes a side/classification of a posting, not an absolute increase/decrease."
+    },
+    {
+      "id": "rel:denominated-in",
+      "label": "denominated in",
+      "domain": [
+        "accountingConcept"
+      ],
+      "range": [
+        "accountingConcept"
+      ],
+      "definition": "A monetary amount is interpreted in a currency context."
+    },
+    {
+      "id": "rel:rate-for",
+      "label": "rate for",
+      "domain": [
+        "accountingConcept"
+      ],
+      "range": [
+        "accountingConcept"
+      ],
+      "definition": "A tax rate is associated with a tax rule or tax concept."
+    },
+    {
+      "id": "rel:balance-of",
+      "label": "balance of",
+      "domain": [
+        "accountingConcept"
+      ],
+      "range": [
+        "accountingConcept"
+      ],
+      "definition": "A reported or computed balance is associated with an account."
+    },
+    {
+      "id": "rel:allocates-settlement-to",
+      "label": "allocates settlement to",
+      "domain": [
+        "accountingConcept"
+      ],
+      "range": [
+        "accountingConcept"
+      ],
+      "definition": "An allocation links settlement value to a business document or outstanding balance."
+    },
+    {
+      "id": "rel:recorded-in",
+      "label": "recorded in",
+      "domain": [
+        "accountingConcept"
+      ],
+      "range": [
+        "accountingConcept"
+      ],
+      "definition": "An accounting record is assigned to a reporting period."
     }
   ],
   "serviceModelAssociations": [
@@ -32420,6 +32508,68 @@
       "source": "sage:model/TimeTrackingProject",
       "property": "InvoicingMethodID",
       "target": "sage:enum/TimeTrackingInvoicingMethodType"
+    }
+  ],
+  "conceptRelations": [
+    {
+      "subject": "acct:customer",
+      "predicate": "rel:role-of",
+      "object": "acct:party",
+      "evidence": "ontology-defined"
+    },
+    {
+      "subject": "acct:supplier",
+      "predicate": "rel:role-of",
+      "object": "acct:party",
+      "evidence": "ontology-defined"
+    },
+    {
+      "subject": "acct:posting",
+      "predicate": "rel:part-of",
+      "object": "acct:journal-entry",
+      "evidence": "ontology-defined"
+    },
+    {
+      "subject": "acct:debit",
+      "predicate": "rel:side-of",
+      "object": "acct:posting",
+      "evidence": "ontology-defined"
+    },
+    {
+      "subject": "acct:credit",
+      "predicate": "rel:side-of",
+      "object": "acct:posting",
+      "evidence": "ontology-defined"
+    },
+    {
+      "subject": "acct:money-amount",
+      "predicate": "rel:denominated-in",
+      "object": "acct:currency",
+      "evidence": "ontology-defined"
+    },
+    {
+      "subject": "acct:tax-rate",
+      "predicate": "rel:rate-for",
+      "object": "acct:tax",
+      "evidence": "ontology-defined"
+    },
+    {
+      "subject": "acct:balance",
+      "predicate": "rel:balance-of",
+      "object": "acct:account",
+      "evidence": "ontology-defined"
+    },
+    {
+      "subject": "acct:allocation",
+      "predicate": "rel:allocates-settlement-to",
+      "object": "acct:business-document",
+      "evidence": "ontology-defined"
+    },
+    {
+      "subject": "acct:journal-entry",
+      "predicate": "rel:recorded-in",
+      "object": "acct:accounting-period",
+      "evidence": "ontology-defined"
     }
   ]
 }
