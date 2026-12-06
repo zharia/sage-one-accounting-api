@@ -31888,6 +31888,423 @@
           "description": ""
         }
       ]
+    },
+    {
+      "id": "sage:model/AccountantEvent",
+      "label": "AccountantEvent",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 5 captured fields (CompanyId, TotalTasks, TotalNotes, EventDate, ID). Sage API response item returned by POST /AccountantEvent/GetEventsInDateRange. The public response example exposes company identity, task and note totals, event date and event identifier. The model is structurally-defined from the public endpoint contract, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-AccountantEvent-GetEventsInDateRange"
+      },
+      "properties": [
+        {
+          "name": "CompanyId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "TotalTasks",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "TotalNotes",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "EventDate",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "ID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/BudgetAccountBalance",
+      "label": "BudgetAccountBalance",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 2 captured fields (ID, AccountBalances). Sage API response item returned by GET /AccountBalance/GetAccountBudgets. The public response example exposes an identifier and a collection of account-balance entries. The model is structurally-defined from the public endpoint contract, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-AccountBalance-GetAccountBudgets"
+      },
+      "properties": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "AccountBalances",
+          "type": "Account Balance",
+          "modelRef": "AccountBalance",
+          "isCollection": true,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/ReportingGroup",
+      "label": "ReportingGroup",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 4 captured fields (ID, ParentReportingGroupId, Description, AccountCategory). Sage API response item returned by GET /ReportingGroup/Get. The public response example exposes the reporting-group identifier, parent reporting-group identifier, description and associated account category. The model is structurally-defined from the public endpoint contract, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ReportingGroup-Get"
+      },
+      "properties": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "ParentReportingGroupId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "AccountCategory",
+          "type": "Account Category",
+          "modelRef": "AccountCategory",
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/SalesByItem",
+      "label": "SalesByItem",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 17 captured fields (ID, TransactionID, DocumentTypeId, DocumentNumber, CustomerName, ItemCode, ItemDescription, ItemCodeAndDescription, and 9 further fields). Sage API response item returned by POST /SalesByItem/Get. The public response example exposes document/customer/item identity, unit price, quantity, cost and selling totals, transaction date and gross-profit amount/percentage. The model is structurally-defined from the public endpoint contract, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-SalesByItem-Get"
+      },
+      "properties": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "TransactionID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DocumentTypeId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DocumentNumber",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "CustomerName",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "ItemCode",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "ItemDescription",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "ItemCodeAndDescription",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "UnitPriceExclusive",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Quantity",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "TotalCost",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "TotalSelling",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Date",
+          "type": "date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "LastCost",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "PriceExclusive",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "GPAmount",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "GPPercentage",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/TopCustomersBySales",
+      "label": "TopCustomersBySales",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 4 captured fields (CustomerId, Name, Exclusive, Total). Sage API response item returned by POST /TopCustomersBySales/Get. The public response example exposes customer identity/name and exclusive and total sales amounts. The model is structurally-defined from the public endpoint contract, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TopCustomersBySales-Get"
+      },
+      "properties": [
+        {
+          "name": "CustomerId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Exclusive",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Total",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
     }
   ],
   "relations": [
@@ -32758,19 +33175,19 @@
   ],
   "statistics": {
     "serviceCount": 162,
-    "modelCount": 190,
-    "propertyCount": 2261,
+    "modelCount": 195,
+    "propertyCount": 2293,
     "conceptCount": 25,
     "unresolvedModelReferenceCount": 3,
     "enumCount": 22,
-    "modelReferenceCount": 101,
+    "modelReferenceCount": 103,
     "enumReferenceCount": 24,
     "operationCount": 622,
     "schemaModelCount": 137,
-    "operationModelReferenceCount": 1175,
+    "operationModelReferenceCount": 1185,
     "operationEnumReferenceCount": 123,
     "operationSchemaModelReferenceCount": 263,
-    "unresolvedOperationReferenceCount": 101,
+    "unresolvedOperationReferenceCount": 91,
     "duplicatePropertyNameCount": 1
   },
   "modelReferenceEdges": [
@@ -33278,6 +33695,16 @@
       "source": "sage:model/CustomerSalesHistory",
       "property": "Customer",
       "target": "sage:model/Customer"
+    },
+    {
+      "source": "sage:model/BudgetAccountBalance",
+      "property": "AccountBalances",
+      "target": "sage:model/AccountBalance"
+    },
+    {
+      "source": "sage:model/ReportingGroup",
+      "property": "AccountCategory",
+      "target": "sage:model/AccountCategory"
     }
   ],
   "enumReferenceEdges": [
@@ -33480,10 +33907,10 @@
     ],
     "sampleJsonPolicy": "Excluded from the ontology because Sage sample payloads are illustrative, not normative model definitions.",
     "operationReferenceStatistics": {
-      "modelReferenceCount": 1175,
+      "modelReferenceCount": 1185,
       "enumReferenceCount": 123,
       "schemaModelReferenceCount": 263,
-      "unresolvedReferenceCount": 101
+      "unresolvedReferenceCount": 91
     },
     "schemaModels": "operations/schema-models.json",
     "schemaModelCount": 137
