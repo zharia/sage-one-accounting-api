@@ -32,7 +32,7 @@ Every term has an explicit definition status:
 - `name-only` — only a name is supported by available evidence;
 - `unresolved` — no target or meaning is asserted.
 
-Structural references do not imply identity, ownership, cardinality beyond recorded flags, lifecycle, legal status or transaction semantics. Unresolved references remain visible.
+Structural references do not imply identity, ownership, cardinality beyond recorded flags, lifecycle, legal status or transaction semantics. Unresolved references remain visible. Where a linked ResourceModel page is available, its field table is admitted as structural evidence; where only an endpoint response table/example exists, the derived model retains that endpoint URL and is never promoted to Sage-authored business prose. The TaxReportingType enum is sourced from its public enum page.
 
 ## Semantic guardrails
 
