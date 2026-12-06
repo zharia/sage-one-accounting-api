@@ -105,7 +105,8 @@ The validator is also part of `pnpm verify`. It checks:
 - class kind/domain/range correctness;
 - model/enum reference resolution and unresolved-reference completeness;
 - edge-to-property consistency;
-- source snapshot coverage and recorded totals;\n- exact duplicate-property audit against the source snapshots;
+- source snapshot coverage and recorded totals;
+- exact duplicate-property audit against the source snapshots;
 - semantic axioms that guard against common category errors.
 
 The validator is intentionally strict about internal consistency and intentionally modest about truth: it can establish that a claim is well-formed and traceable, not that a Sage behaviour absent from the source is true.
