@@ -146,7 +146,13 @@ type OntologyDocument = {
   modelReferenceEdges: { source: string; property: string; target: string }[];
   enumReferenceEdges: { source: string; property: string; target: string }[];
   unresolvedModelReferences: { source: string; property: string; name: string; reason: string }[];
-  duplicatePropertyNames: { model: string; property: string; occurrences: number[]; indexBase: number; reason: string }[];
+  duplicatePropertyNames: {
+    model: string;
+    property: string;
+    occurrences: number[];
+    indexBase: number;
+    reason: string;
+  }[];
   operationCatalog: {
     index: string;
     count: number;
@@ -427,7 +433,6 @@ const duplicatePropertyAudit = modelClasses.flatMap((model) => {
 });
 assert.deepEqual(ontology.duplicatePropertyNames, duplicatePropertyAudit);
 assert.equal(ontology.statistics.duplicatePropertyNameCount, duplicatePropertyAudit.length);
-
 
 const expectedSchemaModels = new Map<string, SchemaModel>();
 for (const endpoint of catalogue.endpoints) {
