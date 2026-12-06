@@ -11,7 +11,7 @@ The machine-readable authority is [`contracts/ontology/ontology.json`](../../con
 - all 211 resource models assembled from the base and additive snapshots, including 31 response models defined from public Sage endpoint response documentation;
 - all 22 captured enumerations and their literal values;
 - all 162 endpoint resource groupings and 138 API schema records discovered from operation contracts, classified as 129 object schemas, 3 primitive types, 2 media types and 4 framework types;
-- every captured resource-model property (2,293 in the current snapshot), plus operation request/response fields;
+- every captured resource-model property (2,454 in the current snapshot), plus operation request/response fields;
 - typed model and enum reference edges, plus unresolved references (including 3 resource-model references and 8 operation-schema references that remain undocumented or unresolvable);
 - source metadata, evidence status and ontology axioms.
 
