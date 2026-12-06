@@ -257,14 +257,15 @@
       "id": "sage:service/AccountantNote",
       "label": "Accountant Note",
       "kind": "apiService",
-      "definition": "This service requires authentication.",
-      "definitionStatus": "source-defined",
+      "definition": "The public Sage One Accounting API describes Accountant Note only with the service-level statement \"This service requires authentication.\" The published operation catalogue provides the following more specific surface: POST /AccountantNote/Save: Saves the specified Accountant Note.; DELETE /AccountantNote/Delete/{id}: No operation prose is published.; GET /AccountantNote/Get: No operation prose is published.; GET /AccountantNote/Get/{id}: No operation prose is published.; GET /AccountantNote/GetLatest: No operation prose is published.. This composite definition is derived from the listed endpoint summaries and routes; it does not infer behaviour beyond them.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": true,
       "operationCount": 5,
       "source": {
         "snapshot": "endpoint-catalogue.json",
         "serviceId": "AccountantNote"
-      }
+      },
+      "sourceDescription": "This service requires authentication."
     },
     {
       "id": "sage:service/AccountantNoteAttachment",
@@ -309,14 +310,15 @@
       "id": "sage:service/AccountBalance",
       "label": "Account Balance",
       "kind": "apiService",
-      "definition": "This service requires authentication.",
-      "definitionStatus": "source-defined",
+      "definition": "The public Sage One Accounting API describes Account Balance only with the service-level statement \"This service requires authentication.\" The published operation catalogue provides the following more specific surface: POST /AccountBalance/Get: No operation prose is published.; GET /AccountBalance/GetAccountBudgetsById: No operation prose is published.; GET /AccountBalance/GetAccountBudgets: No operation prose is published.. This composite definition is derived from the listed endpoint summaries and routes; it does not infer behaviour beyond them.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": true,
       "operationCount": 3,
       "source": {
         "snapshot": "endpoint-catalogue.json",
         "serviceId": "AccountBalance"
-      }
+      },
+      "sourceDescription": "This service requires authentication."
     },
     {
       "id": "sage:service/AccountCategory",
@@ -816,14 +818,15 @@
       "id": "sage:service/Currency",
       "label": "Currency",
       "kind": "apiService",
-      "definition": "This service requires authentication.",
-      "definitionStatus": "source-defined",
+      "definition": "The public Sage One Accounting API describes Currency only with the service-level statement \"This service requires authentication.\" The published operation catalogue provides the following more specific surface: GET /Currency/Get: Get all currencies for the company.; GET /Currency/Get/{id}: Gets the specified Currency based on the identifier.. This composite definition is derived from the listed endpoint summaries and routes; it does not infer behaviour beyond them.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": true,
       "operationCount": 2,
       "source": {
         "snapshot": "endpoint-catalogue.json",
         "serviceId": "Currency"
-      }
+      },
+      "sourceDescription": "This service requires authentication."
     },
     {
       "id": "sage:service/Customer",
@@ -855,14 +858,15 @@
       "id": "sage:service/CustomerAdditionalContactOptions",
       "label": "Customer Additional Contact Options",
       "kind": "apiService",
-      "definition": "This service requires authentication.",
-      "definitionStatus": "source-defined",
+      "definition": "The public Sage One Accounting API describes Customer Additional Contact Options only with the service-level statement \"This service requires authentication.\" The published operation catalogue provides the following more specific surface: GET /CustomerAdditionalContactOptions/Get: No operation prose is published.; GET /CustomerAdditionalContactOptions/Get/{id}: No operation prose is published.; POST /CustomerAdditionalContactOptions/SaveList: No operation prose is published.. This composite definition is derived from the listed endpoint summaries and routes; it does not infer behaviour beyond them.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": true,
       "operationCount": 3,
       "source": {
         "snapshot": "endpoint-catalogue.json",
         "serviceId": "CustomerAdditionalContactOptions"
-      }
+      },
+      "sourceDescription": "This service requires authentication."
     },
     {
       "id": "sage:service/CustomerAdjustment",
@@ -1037,27 +1041,29 @@
       "id": "sage:service/CustomerZone",
       "label": "Customer Zone",
       "kind": "apiService",
-      "definition": "This service requires authentication.",
-      "definitionStatus": "source-defined",
+      "definition": "The public Sage One Accounting API describes Customer Zone only with the service-level statement \"This service requires authentication.\" The published operation catalogue provides the following more specific surface: POST /CustomerZone/GetCustomerZoneInvoiceUrl: Gets the Customer Zone URL of a specified Invoice; POST /CustomerZone/GetCustomerZoneQuoteUrl: Gets the Customer Zone URL of a specified Quote. This composite definition is derived from the listed endpoint summaries and routes; it does not infer behaviour beyond them.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": true,
       "operationCount": 2,
       "source": {
         "snapshot": "endpoint-catalogue.json",
         "serviceId": "CustomerZone"
-      }
+      },
+      "sourceDescription": "This service requires authentication."
     },
     {
       "id": "sage:service/DashboardDebtorsManager",
       "label": "Dashboard Debtors Manager",
       "kind": "apiService",
-      "definition": "This service requires authentication.",
-      "definitionStatus": "source-defined",
+      "definition": "The public Sage One Accounting API describes Dashboard Debtors Manager only with the service-level statement \"This service requires authentication.\" The published operation catalogue provides the following more specific surface: GET /DashboardDebtorsManager/GetDashboardTiles: No operation prose is published.; GET /DashboardDebtorsManager/GetDashboardReminders: No operation prose is published.; GET /DashboardDebtorsManager/GetLongestOverdue: No operation prose is published.. This composite definition is derived from the listed endpoint summaries and routes; it does not infer behaviour beyond them.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": true,
       "operationCount": 3,
       "source": {
         "snapshot": "endpoint-catalogue.json",
         "serviceId": "DashboardDebtorsManager"
-      }
+      },
+      "sourceDescription": "This service requires authentication."
     },
     {
       "id": "sage:service/DateFormat",
@@ -1089,27 +1095,29 @@
       "id": "sage:service/DeveloperData",
       "label": "Developer Data",
       "kind": "apiService",
-      "definition": "This service requires authentication.",
-      "definitionStatus": "source-defined",
+      "definition": "The public Sage One Accounting API describes Developer Data only with the service-level statement \"This service requires authentication.\" The published operation catalogue provides the following more specific surface: POST /DeveloperData/SaveUserData: No operation prose is published.; POST /DeveloperData/SaveRegistrationData: No operation prose is published.; POST /DeveloperData/SaveCompanyData: No operation prose is published.; GET /DeveloperData/GetUserData: No operation prose is published.; GET /DeveloperData/GetUserData/{id}: No operation prose is published.; GET /DeveloperData/GetRegistrationData: No operation prose is published.; GET /DeveloperData/GetRegistrationData/{id}: No operation prose is published.; GET /DeveloperData/GetCompanyData: No operation prose is published.; GET /DeveloperData/GetCompanyData/{id}: No operation prose is published.; DELETE /DeveloperData/DeleteUserData/{id}: No operation prose is published.; DELETE /DeveloperData/DeleteRegistrationData/{id}: No operation prose is published.; DELETE /DeveloperData/DeleteCompanyData/{id}: No operation prose is published.. This composite definition is derived from the listed endpoint summaries and routes; it does not infer behaviour beyond them.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": true,
       "operationCount": 12,
       "source": {
         "snapshot": "endpoint-catalogue.json",
         "serviceId": "DeveloperData"
-      }
+      },
+      "sourceDescription": "This service requires authentication."
     },
     {
       "id": "sage:service/DocumentFileAttachment",
       "label": "Document File Attachment",
       "kind": "apiService",
-      "definition": "This service requires authentication.",
-      "definitionStatus": "source-defined",
+      "definition": "The public Sage One Accounting API describes Document File Attachment only with the service-level statement \"This service requires authentication.\" The published operation catalogue provides the following more specific surface: POST /DocumentFileAttachment/GetWithFilter: No operation prose is published.; DELETE /DocumentFileAttachment/Delete: No operation prose is published.. This composite definition is derived from the listed endpoint summaries and routes; it does not infer behaviour beyond them.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": true,
       "operationCount": 2,
       "source": {
         "snapshot": "endpoint-catalogue.json",
         "serviceId": "DocumentFileAttachment"
-      }
+      },
+      "sourceDescription": "This service requires authentication."
     },
     {
       "id": "sage:service/DocumentHeaderNote",
@@ -1206,27 +1214,29 @@
       "id": "sage:service/ExchangeRates",
       "label": "Exchange Rates",
       "kind": "apiService",
-      "definition": "This service requires authentication.",
-      "definitionStatus": "source-defined",
+      "definition": "The public Sage One Accounting API describes Exchange Rates only with the service-level statement \"This service requires authentication.\" The published operation catalogue provides the following more specific surface: GET /ExchangeRates/Get: Gets the Exchange Rates for the Date and comma seperated Currency IDs (if supplied). If not it returns all currencies with today's exchange rate.. This composite definition is derived from the listed endpoint summaries and routes; it does not infer behaviour beyond them.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": true,
       "operationCount": 1,
       "source": {
         "snapshot": "endpoint-catalogue.json",
         "serviceId": "ExchangeRates"
-      }
+      },
+      "sourceDescription": "This service requires authentication."
     },
     {
       "id": "sage:service/FinalAccounts",
       "label": "Final Accounts",
       "kind": "apiService",
-      "definition": "This service requires authentication.",
-      "definitionStatus": "source-defined",
+      "definition": "The public Sage One Accounting API describes Final Accounts only with the service-level statement \"This service requires authentication.\" The published operation catalogue provides the following more specific surface: GET /FinalAccounts/Get: No operation prose is published.; GET /FinalAccounts/Get: No operation prose is published.; GET /FinalAccounts/GetByCompanyId: No operation prose is published.; POST /FinalAccounts/Delete: No operation prose is published.; POST /FinalAccounts/DeleteBatch: No operation prose is published.; POST /FinalAccounts/LinkToFinalAccountsOnlineByCompanyId: No operation prose is published.; POST /FinalAccounts/LinkToFinalAccountsOnline: No operation prose is published.. This composite definition is derived from the listed endpoint summaries and routes; it does not infer behaviour beyond them.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": true,
       "operationCount": 7,
       "source": {
         "snapshot": "endpoint-catalogue.json",
         "serviceId": "FinalAccounts"
-      }
+      },
+      "sourceDescription": "This service requires authentication."
     },
     {
       "id": "sage:service/FinancialYear",
@@ -1401,14 +1411,15 @@
       "id": "sage:service/Localization",
       "label": "Localization",
       "kind": "apiService",
-      "definition": "This service requires authentication.",
-      "definitionStatus": "source-defined",
+      "definition": "The public Sage One Accounting API describes Localization only with the service-level statement \"This service requires authentication.\" The published operation catalogue provides the following more specific surface: POST /Localization/Get: No operation prose is published.. This composite definition is derived from the listed endpoint summaries and routes; it does not infer behaviour beyond them.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": true,
       "operationCount": 1,
       "source": {
         "snapshot": "endpoint-catalogue.json",
         "serviceId": "Localization"
-      }
+      },
+      "sourceDescription": "This service requires authentication."
     },
     {
       "id": "sage:service/Login",
@@ -1466,14 +1477,15 @@
       "id": "sage:service/PriceListingReport",
       "label": "Price Listing Report",
       "kind": "apiService",
-      "definition": "This service requires authentication.",
-      "definitionStatus": "source-defined",
+      "definition": "The public Sage One Accounting API describes Price Listing Report only with the service-level statement \"This service requires authentication.\" The published operation catalogue provides the following more specific surface: POST /PriceListingReport/Get: No operation prose is published.. This composite definition is derived from the listed endpoint summaries and routes; it does not infer behaviour beyond them.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": true,
       "operationCount": 1,
       "source": {
         "snapshot": "endpoint-catalogue.json",
         "serviceId": "PriceListingReport"
-      }
+      },
+      "sourceDescription": "This service requires authentication."
     },
     {
       "id": "sage:service/ProcessBankAndCreditCardMapping",
@@ -1570,14 +1582,15 @@
       "id": "sage:service/RecurringInvoice",
       "label": "Recurring Invoice",
       "kind": "apiService",
-      "definition": "This service requires authentication.",
-      "definitionStatus": "source-defined",
+      "definition": "The public Sage One Accounting API describes Recurring Invoice only with the service-level statement \"This service requires authentication.\" The published operation catalogue provides the following more specific surface: GET /RecurringInvoice/Get: Gets a list of Recurring Invoices.; GET /RecurringInvoice/Get/{id}: Gets the specified Recurring Invoice based on the identifier.; POST /RecurringInvoice/Save: Saves the specified recurring Invoice.; POST /RecurringInvoice/Delete/{id}: Deletes the specified Recurring Invoice based on the identifier. If the Recurring Invoice is not in use.. This composite definition is derived from the listed endpoint summaries and routes; it does not infer behaviour beyond them.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": true,
       "operationCount": 4,
       "source": {
         "snapshot": "endpoint-catalogue.json",
         "serviceId": "RecurringInvoice"
-      }
+      },
+      "sourceDescription": "This service requires authentication."
     },
     {
       "id": "sage:service/RecurringJournal",
@@ -2311,14 +2324,15 @@
       "id": "sage:service/UserDefinedField",
       "label": "User Defined Field",
       "kind": "apiService",
-      "definition": "This service requires authentication.",
-      "definitionStatus": "source-defined",
+      "definition": "The public Sage One Accounting API describes User Defined Field only with the service-level statement \"This service requires authentication.\" The published operation catalogue provides the following more specific surface: GET /UserDefinedField/Get: Gets a list of User Defined Fields.; GET /UserDefinedField/Get/{id}: Gets User Defined Field for the specified id. This composite definition is derived from the listed endpoint summaries and routes; it does not infer behaviour beyond them.",
+      "definitionStatus": "structurally-defined",
       "requiresAuthentication": true,
       "operationCount": 2,
       "source": {
         "snapshot": "endpoint-catalogue.json",
         "serviceId": "UserDefinedField"
-      }
+      },
+      "sourceDescription": "This service requires authentication."
     },
     {
       "id": "sage:service/VAT201Report",
