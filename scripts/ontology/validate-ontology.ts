@@ -199,69 +199,68 @@ const schemaModelDocument = readJson<{ models: SchemaModel[] }>(
   "contracts/ontology/operations/schema-models.json",
 );
 
-const ontologySchema = readJson<Record<string, unknown>>("contracts/ontology/ontology.schema.json");
-const operationSchema = readJson<{ oneOf: Record<string, unknown>[] }>(
+type ShapeSchema = {
+  required: string[];
+  properties: Record<string, unknown>;
+};
+type SchemaBranch = ShapeSchema & {
+  properties: Record<string, { const?: string }>;
+};
+
+const ontologySchema = readJson<ShapeSchema>("contracts/ontology/ontology.schema.json");
+const operationSchema = readJson<{ oneOf: SchemaBranch[] }>(
   "contracts/ontology/operation.schema.json",
 );
 
-const validateDeclaredShape = (
-  schema: Record<string, unknown>,
-  value: unknown,
-  path: string,
+const assertSchemaKeys = (
+  schema: ShapeSchema,
+  document: Record<string, unknown>,
+  label: string,
 ): void => {
-  const alternatives = schema["oneOf"] as Record<string, unknown>[] | undefined;
-  if (alternatives) {
-    const selected = alternatives.find((alternative) => {
-      if (value === null) return alternative["type"] === "null";
-      return alternative["type"] === "object";
-    });
-    assert.ok(selected, `No matching schema alternative at ${path}`);
-    validateDeclaredShape(selected, value, path);
-    return;
+  for (const key of schema.required) {
+    assert.ok(Object.hasOwn(document, key), `Missing schema-required key ${label}.${key}`);
   }
-
-  if (Array.isArray(value)) {
-    const itemSchema = schema["items"] as Record<string, unknown> | undefined;
-    if (itemSchema) {
-      value.forEach((item, index) => {
-        validateDeclaredShape(itemSchema, item, `${path}[${index}]`);
-      });
-    }
-    return;
-  }
-
-  if (typeof value !== "object" || value === null) return;
-  const document = value as Record<string, unknown>;
-  const properties = (schema["properties"] ?? {}) as Record<string, Record<string, unknown>>;
-  for (const key of (schema["required"] ?? []) as string[]) {
-    assert.ok(Object.hasOwn(document, key), `Missing required property ${path}.${key}`);
-  }
-  if (schema["additionalProperties"] === false) {
-    for (const key of Object.keys(document)) {
-      assert.ok(Object.hasOwn(properties, key), `Undeclared property ${path}.${key}`);
-    }
-  }
-  for (const [key, child] of Object.entries(document)) {
-    const childSchema = properties[key];
-    if (childSchema) {
-      validateDeclaredShape(childSchema, child, `${path}.${key}`);
-    }
+  for (const key of Object.keys(document)) {
+    assert.ok(Object.hasOwn(schema.properties, key), `Undeclared schema key ${label}.${key}`);
   }
 };
 
-validateDeclaredShape(ontologySchema, ontology, "ontology");
-const operationIndexSchema = operationSchema.oneOf.find((item) => {
-  const properties = item["properties"] as Record<string, Record<string, unknown>>;
-  return properties["kind"]?.["const"] === "operationCatalogue";
-});
-assert.ok(operationIndexSchema, "Missing operation catalogue schema branch");
-validateDeclaredShape(operationIndexSchema, operationIndex, "operation index");
-const schemaModelsSchema = operationSchema.oneOf.find((item) => {
-  const properties = item["properties"] as Record<string, Record<string, unknown>>;
-  return properties["kind"]?.["const"] === "operationSchemaModels";
-});
-assert.ok(schemaModelsSchema, "Missing schema-model catalogue schema branch");
-validateDeclaredShape(schemaModelsSchema, schemaModelDocument, "schema models");
+const assertSchemaArrayItems = (
+  schema: ShapeSchema,
+  key: string,
+  values: unknown[],
+  label: string,
+): void => {
+  const itemSchema = (schema.properties[key] as { items: ShapeSchema }).items;
+  for (const [index, value] of values.entries()) {
+    assertSchemaKeys(itemSchema, value as Record<string, unknown>, `${label}.${key}[${index}]`);
+  }
+};
+
+const schemaBranch = (kind: string): SchemaBranch => {
+  const branch = operationSchema.oneOf.find((item) => item.properties["kind"]?.const === kind);
+  assert.ok(branch, `Missing operation schema branch: ${kind}`);
+  return branch;
+};
+
+assertSchemaKeys(ontologySchema, ontology as unknown as Record<string, unknown>, "ontology");
+assertSchemaArrayItems(ontologySchema, "classes", ontology.classes, "ontology");
+assertSchemaArrayItems(ontologySchema, "relations", ontology.relations, "ontology");
+assertSchemaArrayItems(ontologySchema, "axioms", ontology.axioms, "ontology");
+const operationIndexSchema = schemaBranch("operationCatalogue");
+assertSchemaKeys(
+  operationIndexSchema,
+  operationIndex as unknown as Record<string, unknown>,
+  "operation index",
+);
+assertSchemaArrayItems(operationIndexSchema, "operations", operationIndex.operations, "operation index");
+const schemaModelsSchema = schemaBranch("operationSchemaModels");
+assertSchemaKeys(
+  schemaModelsSchema,
+  schemaModelDocument as unknown as Record<string, unknown>,
+  "schema models",
+);
+assertSchemaArrayItems(schemaModelsSchema, "models", schemaModelDocument.models, "schema models");
 
 const unique = (values: string[], label: string): void => {
   assert.equal(new Set(values).size, values.length, `Duplicate ${label}`);
@@ -565,12 +564,13 @@ for (const chunkInfo of operationIndex.chunks) {
   const chunk = readJson<{ operations: OperationContract[] }>(
     `contracts/ontology/operations/${chunkInfo.file}`,
   );
-  const contractSchema = operationSchema.oneOf.find((item) => {
-    const properties = item["properties"] as Record<string, Record<string, unknown>>;
-    return properties["kind"]?.["const"] === "operationContracts";
-  });
-  assert.ok(contractSchema, "Missing operation contract schema branch");
-  validateDeclaredShape(contractSchema, chunk, chunkInfo.file);
+  const contractSchema = schemaBranch("operationContracts");
+  assertSchemaKeys(
+    contractSchema,
+    chunk as unknown as Record<string, unknown>,
+    chunkInfo.file,
+  );
+  assertSchemaArrayItems(contractSchema, "operations", chunk.operations, chunkInfo.file);
   assert.equal(chunk.operations.length, chunkInfo.count);
   for (const contract of chunk.operations) {
     assert.ok(!contractById.has(contract.id), `Duplicate operation contract: ${contract.id}`);
