@@ -7,7 +7,7 @@ The ontology is the repository's explicit semantic layer for the Sage One Accoun
 The machine-readable authority is [`contracts/ontology/ontology.json`](../../contracts/ontology/ontology.json). Its JSON Schema is [`ontology.schema.json`](../../contracts/ontology/ontology.schema.json). The ontology covers:
 
 - 25 supporting accounting concepts used only to interpret concepts and fields exposed by the Sage API (not an exhaustive accounting vocabulary);
-- all 162 services and all 622 operations in the captured endpoint catalogue, including explicit structural definitions for operations whose public documentation supplies no prose;
+- all 162 services and all 622 operations in the captured endpoint catalogue, including structural service definitions for six undocumented services and capability-enriched definitions for 14 services whose service-level text says only that authentication is required;
 - all 213 resource models assembled from the base and additive snapshots, including 31 endpoint-response-derived models and two additional models recovered from public ResourceModel field tables;
 - all 23 captured enumerations and their literal values;
 - all 162 endpoint resource groupings and 138 API schema records discovered from operation contracts, classified as 129 object schemas, 3 primitive types, 2 media types and 4 framework types;
