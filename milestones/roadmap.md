@@ -58,7 +58,7 @@ remains)                 |                          |
 | M010 | Enforced quality gates, reproducible code generation and accurate implementation/coverage claims |
 | M007 | Production-ready SDK and stable `1.0.0` release |
 
-## Current status
+## M011 — Formal ontology and semantic assurance\n\nM011 is in progress. The ontology now covers the captured services, resource models, enums and all 622 operation contracts, with source-parity validation integrated into `pnpm verify`. Final acceptance is gated by the full verification run on the PR head. See [M011 specification](./milestones/M011-formal-ontology.md) and [ADR-023](../docs/architecture/adr/ADR-023-formal-ontology.md).\n\n## Current status
 
 - **M001–M006:** accepted (2026-11-21).
 - **M008:** in progress. WP008.1–008.3, WP008.2R, WP008.5 and WP008.6 are recorded complete; WP008.4 live verification remains gated on dedicated owner sandbox credentials (TD-006). See [M008 specification](./milestones/M008-production-quality-control.md).
