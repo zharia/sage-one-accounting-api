@@ -15,6 +15,7 @@ pnpm format:check
 step "2/10 Linting & architectural boundary checks"
 pnpm lint
 node scripts/verification/check-boundaries.ts
+node scripts/ontology/validate-ontology.ts
 
 step "3/10 Type checking"
 pnpm typecheck
