@@ -32,6 +32,10 @@ jobs:
       - name: Install dependencies (frozen lockfile)
         run: nix develop --command pnpm install --frozen-lockfile
 
+      - name: Diagnose validator formatting
+        run: |
+          nix develop --command sh -c 'pnpm exec prettier scripts/ontology/validate-ontology.ts > /tmp/validate-ontology.formatted.ts && diff -u scripts/ontology/validate-ontology.ts /tmp/validate-ontology.formatted.ts || true'
+
       - name: Full verification
         run: nix develop --command pnpm verify
 
