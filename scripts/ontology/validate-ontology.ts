@@ -20,7 +20,7 @@ type OntologyClass = {
   kind: string;
   definition: string;
   definitionStatus: string;
-  source?: { snapshot?: string; sourceUrl?: string };
+  source?: { snapshot?: string; sourceUrl?: string; sourceKind?: string };
   properties?: Property[];
   values?: EnumValue[];
   requiresAuthentication?: boolean;
@@ -484,6 +484,19 @@ assert.equal(exchangeRateResponse?.properties?.length, 17);
 assert.equal(
   exchangeRateResponse?.source?.sourceUrl,
   "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ExchangeRates-Get_date_currencyIds",
+);
+assert.equal(exchangeRateResponse?.source?.sourceKind, "endpoint-response-example");
+assert.ok(
+  exchangeRateResponse?.definition.includes("not a normative schema"),
+  "Example-derived ExchangeRateResponse must not be represented as a normative schema",
+);
+assert.equal(
+  exchangeRateResponse?.properties?.find((property) => property.name === "GroupId")?.type,
+  "string",
+);
+assert.equal(
+  exchangeRateResponse?.properties?.find((property) => property.name === "RateDate")?.type,
+  "string",
 );
 
 for (const service of catalogue.services) {
