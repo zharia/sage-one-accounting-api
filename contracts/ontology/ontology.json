@@ -35094,7 +35094,7 @@
       "source": "sage:model/BASReport",
       "property": "TaxReportingType",
       "name": "TaxReportingType",
-      "reason": "The BASReport model exposes this Sage type reference, but the captured public API documentation does not provide its field schema or enumeration values; it remains unresolved."
+      "reason": "The public BASReport response table exposes TaxReportingType as a report field and its example returns 0. The linked TaxReportingType ResourceModel page is unavailable, so its allowed values and exact semantics remain unresolved."
     },
     {
       "source": "sage:model/HttpRequestMessage",
