@@ -48,6 +48,17 @@ type EndpointSchema = {
   fields: SourceProperty[];
   sampleJson?: string | null;
 } | null;
+type ApiParameter = {
+  name: string;
+  type: string;
+  modelRef: string | null;
+  isCollection: boolean;
+  required: boolean;
+  readOnly: boolean;
+  nullable: boolean;
+  annotations: string[];
+  description: string;
+};
 type Endpoint = {
   id: string;
   service: string;
@@ -55,8 +66,8 @@ type Endpoint = {
   operation: string;
   method: string;
   route: string;
-  queryParameters: unknown[];
-  pathParameters: unknown[];
+  queryParameters: ApiParameter[];
+  pathParameters: ApiParameter[];
   requestContentType: string | null;
   requestSchema: EndpointSchema;
   responseContentType: string | null;
@@ -259,7 +270,7 @@ const parameterKeys = [
   "annotations",
   "description",
 ].sort();
-const apiParameterSchema = operationSchema.$defs?.apiParameter;
+const apiParameterSchema = operationSchema.$defs?.["apiParameter"];
 assert.ok(apiParameterSchema, "Missing API parameter schema definition");
 assert.deepEqual(
   Object.keys(apiParameterSchema.properties).sort(),
