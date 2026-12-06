@@ -28,7 +28,7 @@ Make domain definitions, Sage API representations and semantic relationships exp
 - [x] All 162 services are represented.
 - [x] All 622 endpoint operations are represented and linked to service/resource terms.
 - [x] All captured resource models, enum values and field flags are represented without wire-name normalisation.
-- [x] Thirty-one additional response models are defined from public endpoint response tables/examples where ResourceModel pages are unavailable; provenance remains explicit.
+- [x] Thirty-one additional response models now have public Sage documentation provenance: one is source-defined from a ResourceModel field table and 30 are structurally-defined from endpoint response tables/examples where separate ResourceModel pages are unavailable; provenance remains explicit.
 - [x] Forty-five operations with no public prose description have structural definitions derived from their documented route and request/response contract.
 - [x] All six services without public prose descriptions have structural definitions based on their exposed routes and available contracts.
 - [x] Query/path parameter objects are covered by a shared, strongly typed JSON Schema definition.
