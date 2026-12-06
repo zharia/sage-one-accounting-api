@@ -122,3 +122,8 @@ The validator is intentionally strict about internal consistency and intentional
 7. Record material semantic decisions in an ADR and update the ontology version when compatibility changes.
 
 The ontology is not a synonym dictionary or a loose glossary. It is the checkable contract between domain language, source evidence and software representation.
+
+
+## Verification
+
+The public Sage API v2.0.0 alignment audit passes full Nix verification and the Node 24/26 CI matrix on [commit 2b2feb9](https://github.com/zharia/sage-one-accounting-api/commit/2b2feb901110e0c54c62cbc7986c0afaa2a0ee96) ([CI run 47651433031](https://github.com/zharia/sage-one-accounting-api/actions/runs/47651433031)). Security and Documentation workflows pass on the same head ([47651432901](https://github.com/zharia/sage-one-accounting-api/actions/runs/47651432901), [47651432937](https://github.com/zharia/sage-one-accounting-api/actions/runs/47651432937)).
