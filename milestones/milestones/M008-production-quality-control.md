@@ -1491,3 +1491,38 @@ M008 converts the project's existing implementation into a demonstrably dependab
 ---
 
 **End of M008 Specification**
+
+---
+
+## WP008.4 execution addendum — live verification programme (2026-12-06)
+
+This addendum makes the remaining live-verification work explicit. It does not mark WP008.4 complete. The existing opt-in harness at `tests/live/live-smoke.test.ts` currently verifies authentication and company listing only; it does not establish customer or invoice lifecycle compatibility.
+
+### Entry conditions
+
+- A dedicated owner-controlled Sage sandbox/test company is available; no production company is used.
+- Credentials are supplied through the documented environment-variable mechanism and are never committed, logged or included in CI artefacts.
+- The live suite remains opt-in (`SAGE_LIVE_TESTS=true`). A preflight must fail closed when the target company is not the explicitly designated test company.
+- Every live test records the SDK revision, API base URL, company-safe identifier, test name, timestamp and outcome without exposing secrets or personal/accounting data.
+- Tests are idempotent where possible. Mutations require unique test data, explicit cleanup or reconciliation, and an `outcome_unknown` recovery procedure. Never blindly retry a potentially completed financial mutation.
+
+### Required progression
+
+1. **Authentication and company context.** Verify credentials, session handling and the intended test-company binding. Retain the existing company-listing smoke test and assert that the configured company is the one under test.
+2. **Read-only resource access.** Exercise representative customer, supplier, account and tax-related list/detail operations where the published API contract supports them. Validate response schemas, identifiers, nullability and pagination against live responses.
+3. **Invoice read path.** Retrieve existing sandbox invoice records and verify documented header fields, line collections, tax fields, totals, status values and pagination/filter behaviour. Do not infer undocumented lifecycle transitions from a status label.
+4. **Controlled mutation eligibility review.** Before any write test, identify the exact Sage help-page contract, required fields, update/create semantics, expected side effects and cleanup method. If any of these are undocumented, classify the operation as blocked rather than guessing.
+5. **Permitted mutation test.** Only where the contract and sandbox controls justify it, run a uniquely identified, reversible or safely reconcilable mutation. Capture the returned identifier, read the record back, verify the persisted result, then clean up or document why cleanup is not supported. Never auto-retry an ambiguous mutation.
+6. **Failure and resilience behaviour.** Verify representative authentication failure, validation error, not-found, rate-limit and transient transport handling only where tests can be run without triggering account lockouts or service disruption. Rate-limit tests must not intentionally exhaust Sage production limits.
+
+### Explicit semantic restrictions
+
+- The public documentation does not establish what `POST Customer/Save` does when `ID` is absent or zero. Do not use it as a customer-create operation until authoritative documentation or controlled evidence resolves that behaviour.
+- The public API documentation does not establish an invoice draft lifecycle for `POST TaxInvoice/Save` / `POST TaxInvoice/Submit`. Do not label an invoice as a draft or create a draft workflow based on assumption.
+- The M009 customer update mutation remains fixture-verified until it is exercised against the dedicated sandbox. Any live result must be separately recorded; it does not automatically validate other mutations.
+- A live read or mutation of one operation does not make all 622 operations live-verified. Report evidence at operation/workflow granularity.
+
+### Acceptance evidence
+
+WP008.4 closeout must include the sandbox ownership/identity confirmation (without publishing credentials), exact commands and environment requirements, operation-level live evidence, redacted request/response summaries or safe assertions, test outcomes, cleanup/reconciliation records, known unsupported semantics, and a clear separation of fixture-verified from live-verified operations. If credentials remain unavailable, the work package remains blocked and M008 cannot be represented as fully accepted.
+
