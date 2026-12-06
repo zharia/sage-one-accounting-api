@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const ontology = JSON.parse(readFileSync(resolve(process.cwd(), "contracts/ontology/ontology.json"), "utf8"));\nconst operationIndex = JSON.parse(readFileSync(resolve(process.cwd(), "contracts/ontology/operations/index.json"), "utf8"));
+const ontology = JSON.parse(readFileSync(resolve(process.cwd(), "contracts/ontology/ontology.json"), "utf8"));
+const operationIndex = JSON.parse(readFileSync(resolve(process.cwd(), "contracts/ontology/operations/index.json"), "utf8"));
 
 describe("formal accounting ontology", () => {
   it("defines core accounting terms and evidence status", () => {
@@ -29,7 +30,13 @@ describe("formal accounting ontology", () => {
     expect(ontology.statistics.serviceCount).toBe(162);
     expect(ontology.statistics.modelCount).toBe(180);
     expect(ontology.statistics.enumCount).toBe(22);
-    expect(ontology.statistics.propertyCount).toBe(2200);\n    expect(ontology.statistics.operationCount).toBe(622);\n    expect(ontology.statistics.schemaModelCount).toBe(137);\n    expect(operationIndex.operationCount).toBe(622);\n    expect(operationIndex.operations).toHaveLength(622);\n    expect(operationIndex.serviceOperationEdges).toHaveLength(622);\n    expect(operationIndex.resourceOperationEdges).toHaveLength(622);
+    expect(ontology.statistics.propertyCount).toBe(2200);
+    expect(ontology.statistics.operationCount).toBe(622);
+    expect(ontology.statistics.schemaModelCount).toBe(137);
+    expect(operationIndex.operationCount).toBe(622);
+    expect(operationIndex.operations).toHaveLength(622);
+    expect(operationIndex.serviceOperationEdges).toHaveLength(622);
+    expect(operationIndex.resourceOperationEdges).toHaveLength(622);
     expect(ontology.sources.every((source: { artifact: string }) => source.artifact.length > 0)).toBe(true);
   });
 
