@@ -16509,7 +16509,7 @@
       "definition": "Endpoint catalogue resource grouping BankAccountTransactionListing. Source service description: The Bank Account Transaction Listing Service provides methods to get a list of Bank Account Transactions. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "BankAccountTransactionListing",
-      "modelClass": null
+      "modelClass": "sage:model/BankAccountTransactionListing"
     },
     {
       "id": "sage:resource/BankImportMapping",
@@ -16623,7 +16623,7 @@
       "id": "sage:resource/CoreEvents",
       "label": "CoreEvents",
       "kind": "apiResource",
-      "definition": "Sage API service exposing PUT /CoreEvents/Subscribe. The public specification does not describe the event subscription payload or delivery semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Core Events. Its documented operation surface is PUT /CoreEvents/Subscribe. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "serviceId": "CoreEvents",
       "modelClass": null
@@ -16632,7 +16632,7 @@
       "id": "sage:resource/CoreTokens",
       "label": "CoreTokens",
       "kind": "apiResource",
-      "definition": "Sage API service exposing DELETE /CoreTokens/Delete, with the token supplied as a query parameter. The public specification does not define further token lifecycle semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Core Tokens. Its documented operation surface is DELETE /CoreTokens/Delete. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "serviceId": "CoreTokens",
       "modelClass": null
@@ -16824,7 +16824,7 @@
       "definition": "Endpoint catalogue resource grouping DetailedLedgerTransaction. Source service description: The Detailed Ledger Service provides methods that allow for the retrieval of Detailed Ledger Transactions. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "DetailedLedgerTransaction",
-      "modelClass": null
+      "modelClass": "sage:model/DetailedLedgerTransaction"
     },
     {
       "id": "sage:resource/DeveloperData",
@@ -16860,7 +16860,7 @@
       "definition": "Endpoint catalogue resource grouping DocumentHistory. Source service description: The Document History controller returns the history for a transaction This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "DocumentHistory",
-      "modelClass": null
+      "modelClass": "sage:model/DocumentHistory"
     },
     {
       "id": "sage:resource/DocumentMessage",
@@ -16995,7 +16995,7 @@
       "definition": "Endpoint catalogue resource grouping ItemMovement. Source service description: The Item Movement Service provides methods that allow for the retrieval of Item Movement Transactions. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ItemMovement",
-      "modelClass": null
+      "modelClass": "sage:model/ItemMovement"
     },
     {
       "id": "sage:resource/ItemNote",
@@ -17082,7 +17082,7 @@
       "id": "sage:resource/Payroll",
       "label": "Payroll",
       "kind": "apiResource",
-      "definition": "Sage API service exposing POST /Payroll/ReceivePayrollWebhook. The endpoint is marked experimental and accepts an untyped request body; the public specification does not define the webhook payload or delivery semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Payroll. Its documented operation surface is POST /Payroll/ReceivePayrollWebhook. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "serviceId": "Payroll",
       "modelClass": null
@@ -17190,7 +17190,7 @@
       "id": "sage:resource/SageIdUser",
       "label": "SageIdUser",
       "kind": "apiResource",
-      "definition": "Sage API service exposing GET /SageIdUser/SageIdWithEmail. Its captured response contains the boolean field UserInSageId; the public specification does not define further identity or account-linking semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Sage Id User. Its documented operation surface is GET /SageIdUser/SageIdWithEmail. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "serviceId": "SageIdUser",
       "modelClass": null
@@ -17451,7 +17451,7 @@
       "id": "sage:resource/SupportLoginAudit",
       "label": "SupportLoginAudit",
       "kind": "apiResource",
-      "definition": "Sage API service exposing POST /SupportLoginAudit/Save. Its captured request records username, support-request UID, company and user identifiers, title, URL and creation date; the public specification does not define audit-retention semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Support Login Audit. Its documented operation surface is POST /SupportLoginAudit/Save. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "serviceId": "SupportLoginAudit",
       "modelClass": null
@@ -17523,7 +17523,7 @@
       "id": "sage:resource/Test",
       "label": "Test",
       "kind": "apiResource",
-      "definition": "Sage API service exposing GET /Test/Get and GET /Test/Policy. The public specification provides no operation descriptions or typed response schemas sufficient to infer their purpose.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Test. Its documented operation surface is GET /Test/Get; GET /Test/Policy. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "serviceId": "Test",
       "modelClass": null
@@ -17797,6 +17797,10 @@
       "modelClass": "sage:model/BankAccountOpeningBalance"
     },
     {
+      "resourceClass": "sage:resource/BankAccountTransactionListing",
+      "modelClass": "sage:model/BankAccountTransactionListing"
+    },
+    {
       "resourceClass": "sage:resource/BankImportMapping",
       "modelClass": "sage:model/BankImportMapping"
     },
@@ -17889,12 +17893,20 @@
       "modelClass": "sage:model/DateFormat"
     },
     {
+      "resourceClass": "sage:resource/DetailedLedgerTransaction",
+      "modelClass": "sage:model/DetailedLedgerTransaction"
+    },
+    {
       "resourceClass": "sage:resource/DeveloperData",
       "modelClass": "sage:model/DeveloperData"
     },
     {
       "resourceClass": "sage:resource/DocumentHeaderNote",
       "modelClass": "sage:model/DocumentHeaderNote"
+    },
+    {
+      "resourceClass": "sage:resource/DocumentHistory",
+      "modelClass": "sage:model/DocumentHistory"
     },
     {
       "resourceClass": "sage:resource/DocumentMessage",
@@ -17935,6 +17947,10 @@
     {
       "resourceClass": "sage:resource/ItemCategory",
       "modelClass": "sage:model/ItemCategory"
+    },
+    {
+      "resourceClass": "sage:resource/ItemMovement",
+      "modelClass": "sage:model/ItemMovement"
     },
     {
       "resourceClass": "sage:resource/ItemNote",
