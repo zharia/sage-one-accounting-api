@@ -1,7 +1,7 @@
 # M007 — Production readiness
 
-- **Status:** not started (gated on M008 — quality and production assurance runs first; see `M008-production-quality-control.md`)
-- **Prerequisites:** M008 accepted (itself preceded by M006)
+- **Status:** not started; release gate is closed until M008 and M010 are accepted.
+- **Prerequisites:** M008 accepted (including WP008.4 live verification) **and** M010 accepted (enforced quality gates, complete generator reproducibility and documentation/integrated assurance); M006 remains the implementation baseline.
 
 ## Objective
 
@@ -53,6 +53,12 @@ In: coverage closure, documentation completion, live test suite, release pipelin
 - [ ] GitHub CI passes
 - [ ] Reproducible Arch Linux environment via Nix Flakes
 - [ ] First stable release (`1.0.0`) published to npm with release notes
+
+## Release gate clarification
+
+M011 formal ontology acceptance is a completed semantic-assurance deliverable; it does not establish live Sage compatibility and does not waive any M008 or M010 requirement. M009's MCP package is a separate, completed implementation workstream and remains private/unpublished. The SDK's stable 1.0.0 release must not proceed solely because endpoint methods, fixtures or ontology entries exist.
+
+Before release, the evidence pack must distinguish discovered operations, implemented SDK methods, operation-level schema validation, fixture-verified operations, live-verified operations and model-field completeness. A nested fallback or unresolved model reference must remain visible in the release documentation.
 
 ## Risks
 
