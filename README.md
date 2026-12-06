@@ -19,6 +19,7 @@
 </p>
 
 <p align="center">
+  <a href="https://zharia.github.io/sage-one-accounting-api/">Project website</a> ·
   <a href="#what-is-it">What is it?</a> ·
   <a href="./docs/guide/README.md">Guide</a> ·
   <a href="#api-coverage">API coverage</a> ·

@@ -54,6 +54,18 @@ export default tseslint.config(
     },
   },
   {
+    // Jekyll site script runs in the browser (no bundler injects globals) —
+    // declare exactly the hosts it uses.
+    files: ["site/**/*.js"],
+    languageOptions: {
+      globals: {
+        document: "readonly",
+        window: "readonly",
+        navigator: "readonly",
+      },
+    },
+  },
+  {
     // The packed-package consumer program runs under plain Node (no bundler
     // injects globals) — declare exactly the hosts it uses.
     files: ["tests/e2e/consumer/**/*.mjs"],

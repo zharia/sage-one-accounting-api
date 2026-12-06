@@ -1,0 +1,20 @@
+- title: PROJECT
+  items:
+    - title: Project overview
+      url: /guide/
+    - title: Architecture
+      url: /architecture/
+    - title: API coverage
+      url: /api/
+- title: BUILD WITH THE SDK
+  items:
+    - title: Integration guide
+      url: /integration/
+    - title: Financial safety
+      url: /integration/financial-safety/
+- title: ENGINEERING
+  items:
+    - title: Development
+      url: /development/
+    - title: Architecture decisions
+      url: /decisions/
