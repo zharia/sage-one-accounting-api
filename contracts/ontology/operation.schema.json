@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zharia.github.io/sage-one-accounting-api/contracts/ontology/operation.schema.json",
+  "title": "Sage operation ontology index and contract bundles",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "ontologyId",
+        "kind",
+        "source",
+        "operationCount",
+        "operations",
+        "serviceOperationEdges",
+        "resourceTerms",
+        "resourceOperationEdges",
+        "resourceModelEdges",
+        "chunks"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "ontologyId": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "operationCatalogue"
+        },
+        "source": {
+          "type": "object"
+        },
+        "operationCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "kind",
+              "definition",
+              "definitionStatus",
+              "service",
+              "resource",
+              "method",
+              "route",
+              "contractFile"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "apiOperation"
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definitionStatus": {
+                "type": "string"
+              },
+              "service": {
+                "type": "string"
+              },
+              "resource": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "method": {
+                "type": "string"
+              },
+              "route": {
+                "type": "string"
+              },
+              "contractFile": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "serviceOperationEdges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "serviceClass",
+              "operationClass"
+            ]
+          }
+        },
+        "resourceTerms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "kind",
+              "definition",
+              "definitionStatus"
+            ]
+          }
+        },
+        "resourceOperationEdges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "resourceClass",
+              "operationClass"
+            ]
+          }
+        },
+        "resourceModelEdges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "resourceClass",
+              "modelClass"
+            ]
+          }
+        },
+        "chunks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "file",
+              "from",
+              "to",
+              "count"
+            ]
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "ontologyId",
+        "kind",
+        "source",
+        "operations"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string"
+        },
+        "ontologyId": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "operationContracts"
+        },
+        "source": {
+          "type": "object"
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "service",
+              "resource",
+              "method",
+              "route",
+              "requestSchema",
+              "responseSchema"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "service": {
+                "type": "string"
+              },
+              "resource": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "method": {
+                "type": "string"
+              },
+              "route": {
+                "type": "string"
+              },
+              "requestSchema": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "responseSchema": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  ]
+}
