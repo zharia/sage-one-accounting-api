@@ -1,6 +1,6 @@
 # M011 — Formal ontology and semantic assurance
 
-- **Status:** baseline accepted; public API alignment audit in progress (2026-12-06)
+- **Status:** baseline accepted; public API alignment audit verified (2026-12-06) (2026-12-06)
 - **Priority:** high
 - **Scope:** cross-cutting semantic authority for the Sage One Accounting SDK
 - **Decision:** [ADR-023](../../docs/architecture/adr/ADR-023-formal-ontology.md)
@@ -37,11 +37,11 @@ Make domain definitions, Sage API representations and semantic relationships exp
 - [x] Operation request/response schemas are compared to the endpoint catalogue.
 - [x] Semantic guardrails prevent role disjointness and simplistic debit/credit sign assertions.
 - [x] Validator is part of mandatory `pnpm verify`.
-- [ ] Full `pnpm verify` passes on the final audit PR head.
+- [x] Full `pnpm verify` passes on the final audit PR head.
 
 ## Verification evidence
 
-The original ontology baseline passed full verification, Node 24 and Node 26 CI jobs, Security and Documentation workflows on commit [96a846a](https://github.com/zharia/sage-one-accounting-api/commit/96a846a059fc1dd7f1711a126b37aa81809cc9ff). That run predates the current public API alignment audit and is not evidence for the current PR head. The audit revision remains pending a fresh full verification run.
+The original ontology baseline passed full verification, Node 24 and Node 26 CI jobs, Security and Documentation workflows on commit [96a846a](https://github.com/zharia/sage-one-accounting-api/commit/96a846a059fc1dd7f1711a126b37aa81809cc9ff). The public API alignment audit now also passes full Nix verification and the Node 24/26 matrix on [commit 2b2feb9](https://github.com/zharia/sage-one-accounting-api/commit/2b2feb901110e0c54c62cbc7986c0afaa2a0ee96), CI run [47651433031](https://github.com/zharia/sage-one-accounting-api/actions/runs/47651433031). Security and Documentation workflows pass on the same head in runs [47651432901](https://github.com/zharia/sage-one-accounting-api/actions/runs/47651432901) and [47651432937](https://github.com/zharia/sage-one-accounting-api/actions/runs/47651432937).
 
 ## Current inventory
 
