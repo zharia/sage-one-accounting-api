@@ -31251,9 +31251,31 @@
         "apiOperation"
       ],
       "range": [
+        "apiResource"
+      ],
+      "definition": "The endpoint catalogue associates an operation with a resource grouping by its resource field. This is a structural catalogue association."
+    },
+    {
+      "id": "rel:resource-has-operation",
+      "label": "resource has operation",
+      "domain": [
+        "apiResource"
+      ],
+      "range": [
+        "apiOperation"
+      ],
+      "definition": "An endpoint catalogue resource grouping contains an operation."
+    },
+    {
+      "id": "rel:resource-represented-by-model",
+      "label": "resource represented by model",
+      "domain": [
+        "apiResource"
+      ],
+      "range": [
         "resourceModel"
       ],
-      "definition": "The endpoint catalogue associates an operation with a resource model by its resource field. This is a structural catalogue association."
+      "definition": "A resource grouping has an exact-name captured Sage resource model; absent exact-name matches remain unlinked."
     }
   ],
   "serviceModelAssociations": [
