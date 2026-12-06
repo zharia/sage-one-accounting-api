@@ -1,5 +1,14 @@
 # @bytemoney/sage-one-accounting-mcp
 
+## 0.2.0-next.0
+
+### Minor Changes
+
+- 4884d74: Add the Streamable HTTP transport with remote authentication, application
+  sessions, deployment controls, health/readiness, graceful shutdown and
+  operational telemetry, alongside the existing stdio transport served from the
+  same server factory and capability registry (M009-S05).
+
 ## 0.1.0
 
 ### Major Changes
