@@ -33128,10 +33128,10 @@
     ],
     "sampleJsonPolicy": "Excluded from the ontology because Sage sample payloads are illustrative, not normative model definitions.",
     "operationReferenceStatistics": {
-      "modelReferenceCount": 1153,
+      "modelReferenceCount": 1167,
       "enumReferenceCount": 123,
       "schemaModelReferenceCount": 263,
-      "unresolvedReferenceCount": 123
+      "unresolvedReferenceCount": 109
     },
     "schemaModels": "operations/schema-models.json",
     "schemaModelCount": 137
