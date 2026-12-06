@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "apiVersion": "2.0.0",
-  "note": "Additive discovery output (WP008.1): ResourceModel help pages for model references missing from resource-models.json. Property tables become model definitions, 'Possible enumeration values' tables become enum definitions, everything else is reported as unresolved rather than guessed.",
-  "generatedAt": "2026-11-29T16:59:04.959Z",
+  "note": "Additive Sage API model discovery. ResourceModel field tables and enumeration tables are admitted directly. Where a ResourceModel page is unavailable, public endpoint response field tables/examples may supply a structurally-defined response model; such models retain endpoint-page provenance and are not promoted to source-defined prose definitions. Unresolved pages remain reported rather than guessed.",
+  "generatedAt": "2026-12-06T13:00:00Z",
   "models": {
     "AccountBalance": [
       {
@@ -3545,6 +3545,3141 @@
         "annotations": [],
         "description": ""
       }
+    ],
+    "CurrencyResponse": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Code",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Symbol",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "BankStatementTransaction": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Date",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "BankAccountId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "BankAccount",
+        "type": "Bank Account",
+        "modelRef": "BankAccount",
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Selection",
+        "type": "object",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Reference",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Tax",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Total",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "BankUniqueIdentifier",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "MatchedBankTransactionID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "CashMovement": [
+      {
+        "name": "BankAccount",
+        "type": "Bank Account",
+        "modelRef": "BankAccount",
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Date",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Total",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "CustomerSalesHistory": [
+      {
+        "name": "Date",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Customer",
+        "type": "Customer",
+        "modelRef": "Customer",
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Exclusive",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "EmailTemplatePlaceHolder": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "EmailTemplateTypeId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PlaceHolder",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PropertyName",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Type",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "ToDoListItem": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ToDoListCategory",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DueDate",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Printed",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Amount",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "AgeingTransaction": [
+      {
+        "name": "DocumentHeaderId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DocumentTypeId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DocumentNumber",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Reference",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DocumentType",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Comment",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Date",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DueDate",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Total",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Current",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Days30",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Days60",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Days90",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Days120Plus",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "PeriodGrouping": [
+      {
+        "name": "Description",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "StartDate",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "EndDate",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PeriodComparativeType",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "ComparativeProfitAndLossStatementLine": [
+      {
+        "name": "AccountId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Total",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": true,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "IsSpecialLine",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "IncomeVsExpensesPeriodGrouping": [
+      {
+        "name": "IncomeAmount",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ExpenseAmount",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "StartDate",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "EndDate",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PeriodComparativeType",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "AccountantEvent": [
+      {
+        "name": "CompanyId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TotalTasks",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TotalNotes",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "EventDate",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "BudgetAccountBalance": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "AccountBalances",
+        "type": "Account Balance",
+        "modelRef": "AccountBalance",
+        "isCollection": true,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "ReportingGroup": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ParentReportingGroupId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "AccountCategory",
+        "type": "Account Category",
+        "modelRef": "AccountCategory",
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "SalesByItem": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TransactionID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DocumentTypeId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DocumentNumber",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "CustomerName",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ItemCode",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ItemDescription",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ItemCodeAndDescription",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "UnitPriceExclusive",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Quantity",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TotalCost",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TotalSelling",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Date",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "LastCost",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PriceExclusive",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "GPAmount",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "GPPercentage",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "TopCustomersBySales": [
+      {
+        "name": "CustomerId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Exclusive",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Total",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "TopPurchasedItem": [
+      {
+        "name": "ItemId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Exclusive",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Total",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Quantity",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "TopSellingItem": [
+      {
+        "name": "ItemId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Exclusive",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Total",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Quantity",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "TopSellingItemByValueOnHand": [
+      {
+        "name": "ItemId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "QuantityOnHand",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "AverageCost",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ValueOnHand",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "TopSuppliersByPurchases": [
+      {
+        "name": "Name",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Exclusive",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Total",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "SupplierPurchaseHistory": [
+      {
+        "name": "Date",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Supplier",
+        "type": "Supplier",
+        "modelRef": "Supplier",
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Exclusive",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "SupplierStatement": [
+      {
+        "name": "Supplier",
+        "type": "Supplier",
+        "modelRef": "Supplier",
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "StatementLines",
+        "type": "Supplier Statement Line",
+        "modelRef": "SupplierStatementLine",
+        "isCollection": true,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Date",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TotalDue",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TotalPaid",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Current",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Days30",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Days60",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Days90",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Days120Plus",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "SupplierStatementLine": [
+      {
+        "name": "DocumentHeaderId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DocumentTypeId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Date",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DocumentNumber",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Reference",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Comment",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "OutstandingCustomerDocument": [
+      {
+        "name": "DocumentTypeId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DueDate",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ExpectedPaymentDate",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "CustomerId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "CustomerName",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Customer",
+        "type": "Customer",
+        "modelRef": "Customer",
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "SalesRepresentativeId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "SalesRepresentative",
+        "type": "Sales Representative",
+        "modelRef": "SalesRepresentative",
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "StatusId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Modified",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Created",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Customer_CurrencyId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Customer_ExchangeRate",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Date",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Inclusive",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DiscountPercentage",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TaxReference",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DocumentNumber",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Reference",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Message",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Discount",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Exclusive",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Tax",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Rounding",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Total",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "AmountDue",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PostalAddress01",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PostalAddress02",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PostalAddress03",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PostalAddress04",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PostalAddress05",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DeliveryAddress01",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DeliveryAddress02",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DeliveryAddress03",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DeliveryAddress04",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DeliveryAddress05",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Printed",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TaxPeriodId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Editable",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "HasAttachments",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "HasNotes",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "HasAnticipatedDate",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "HasSpecialCountryTax",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "AnticipatedDate",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ExternalReference",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "UID",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Lines",
+        "type": "Commercial Document Line",
+        "modelRef": "CommercialDocumentLine",
+        "isCollection": true,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "ScheduleFrequency": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "UserDefinedField": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "UserDefinedType",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TextField1",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TextField2",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TextField3",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "NumberField1",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "NumberField2",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "NumberField3",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "BoolField1",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "BoolField2",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "BoolField3",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DateField1",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DateField2",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DateField3",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "TrialBalanceExportMapping": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "AccountId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "AccountNumber",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "AccountTypeId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TrialBalanceAccountTypeId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ExportCode",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "VAT201Data": [
+      {
+        "name": "VatCode",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "VatCodeDescription",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Total",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Vat",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "VatType",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "SortInd",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "PriceListReportLineItem": [
+      {
+        "name": "AdditionalPriceListID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "UnitPrice",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "UnitPriceInclusive",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "UnitPriceExclusive",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "SecretarialStakeHolder": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "IDNumber",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DateOfBirth",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Nationality",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TaxNumber",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "HasOwnership",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "OwnershipAppointmentDate",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "OwnershipResignationDate",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "OwnershipHoldingAmount",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Active",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "IsPerson",
+        "type": "bool",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PostalAddress01",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PostalAddress02",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PostalAddress03",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PostalAddress04",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PostalAddress05",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PhysicalAddress01",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PhysicalAddress02",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PhysicalAddress03",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PhysicalAddress04",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PhysicalAddress05",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "BusinessAddress01",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "BusinessAddress02",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "BusinessAddress03",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "BusinessAddress04",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "BusinessAddress05",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Telephone",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Mobile",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Email",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "DocumentUserDefinedField": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DocumentTypeId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TextField1",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TextField2",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TextField3",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DateField1",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DateField2",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DateField3",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "TimeTrackingSummaryEntry": [
+      {
+        "name": "BillableHours",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "NonBillableHours",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DayPart",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "MonthWeekPart",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "YearPart",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Date",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": true,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "DocumentHistory": [
+      {
+        "name": "DocumentHistoryId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "CompanyId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DocumentHeaderId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Date",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "UserId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Username",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Change",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": "String length: inclusive between 0 and 255"
+      },
+      {
+        "name": "Detail",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "ExchangeRateResponse": [
+      {
+        "name": "IsBaseCurrency",
+        "type": "boolean",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "BaseCurrencyCode",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "CurrencyCode",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "CurrencyDescription",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "CurrencySymbol",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "HasActivity",
+        "type": "boolean",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "IsFutureRate",
+        "type": "boolean",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "RateInverse",
+        "type": "number",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "OriginalRateInverse",
+        "type": "number",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "GroupId",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "RateDate",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ExchangeRateId",
+        "type": "number",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "CurrencyId",
+        "type": "number",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Rate",
+        "type": "number",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "OriginalRate",
+        "type": "number",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "HasManualRate",
+        "type": "boolean",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Note",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
     ]
   },
   "modelSources": {
@@ -3682,6 +6817,171 @@
       "url": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=Version",
       "retrievedAt": "2026-11-22T04:47:24.280Z",
       "sha256": "1256d8bd6a6b5fa34b04de361fac57e67132bf92135ef3a686628a53b6914ce8"
+    },
+    "CurrencyResponse": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=CurrencyResponse",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "resource-model-field-table"
+    },
+    "BankStatementTransaction": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-BankStatementTransaction-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "CashMovement": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-CashMovement-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "CustomerSalesHistory": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-CustomerSalesHistory-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "EmailTemplatePlaceHolder": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-EmailTemplatePlaceHolder-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "ToDoListItem": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ToDoList-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "AgeingTransaction": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-CustomerAgeing-GetSummary",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-model-field-table-and-example"
+    },
+    "PeriodGrouping": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-Budget-GetBudgetReport-id_removeZeroValues",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-model-field-table-and-example"
+    },
+    "ComparativeProfitAndLossStatementLine": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-Budget-GetBudgetReport-id_removeZeroValues",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-model-field-table-and-example"
+    },
+    "IncomeVsExpensesPeriodGrouping": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-IncomeVsExpense-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-model-field-table-and-example"
+    },
+    "AccountantEvent": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-AccountantEvent-GetEventsInDateRange",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-model-field-table-and-example"
+    },
+    "BudgetAccountBalance": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-AccountBalance-GetAccountBudgets",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-model-field-table-and-example"
+    },
+    "ReportingGroup": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ReportingGroup-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-model-field-table-and-example"
+    },
+    "SalesByItem": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-SalesByItem-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-model-field-table-and-example"
+    },
+    "TopCustomersBySales": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TopCustomersBySales-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-model-field-table-and-example"
+    },
+    "TopPurchasedItem": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TopPurchasedItems-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "TopSellingItem": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TopSellingItems-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "TopSellingItemByValueOnHand": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TopSellingItemsByValueOnHand-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "TopSuppliersByPurchases": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TopSuppliersByPurchases-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "SupplierPurchaseHistory": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-SupplierPurchaseHistory-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "SupplierStatement": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-SupplierStatement-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "SupplierStatementLine": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-SupplierStatement-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "OutstandingCustomerDocument": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-OutstandingCustomerDocument-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "ScheduleFrequency": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ScheduleFrequency-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "UserDefinedField": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-UserDefinedField-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "TrialBalanceExportMapping": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-TrialBalanceExportMapping-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "VAT201Data": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-VAT201Report-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "PriceListReportLineItem": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-PriceListingReport-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "SecretarialStakeHolder": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-SecretarialStakeHolder-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-example"
+    },
+    "DocumentUserDefinedField": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-DocumentUserDefinedFields-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-field-table-and-example"
+    },
+    "TimeTrackingSummaryEntry": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-TimeTrackingProject-GetProjectSummary-id_methodId",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-field-table-and-example"
+    },
+    "DocumentHistory": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=DocumentHistory",
+      "retrievedAt": "2026-12-06T12:55:00Z",
+      "sourceKind": "resource-model-field-table"
+    },
+    "ExchangeRateResponse": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ExchangeRates-Get_date_currencyIds",
+      "retrievedAt": "2026-12-06T12:55:00Z",
+      "sourceKind": "endpoint-response-example"
     }
   },
   "enums": {
@@ -4571,58 +7871,50 @@
         "retrievedAt": "2026-11-22T04:37:03.535Z",
         "sha256": "7924f4f9a21d6b49199254c0d7885f84546d1937eb7f3e1656f86898307d3666"
       }
+    },
+    "TaxReportingType": {
+      "modelName": "TaxReportingType",
+      "displayName": "Tax Reporting Type",
+      "values": [
+        {
+          "name": "None",
+          "value": 0,
+          "description": ""
+        },
+        {
+          "name": "SimpleBAS",
+          "value": 1,
+          "description": ""
+        },
+        {
+          "name": "SST",
+          "value": 2,
+          "description": ""
+        }
+      ],
+      "source": {
+        "url": "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TaxReportingType",
+        "retrievedAt": "2026-12-06T12:55:00Z"
+      }
     }
   },
   "unresolved": {
-    "AccountantEvent": "help site returned error/offline pages after retries (rate limited)",
-    "AgeingTransaction": "help site returned error/offline pages after retries (rate limited)",
-    "AllocatedCustomerDocument": "help site returned error/offline pages after retries (rate limited)",
-    "AllocatedSupplierDocument": "help site returned error/offline pages after retries (rate limited)",
-    "BalanceSheetReportingLevel": "help site returned error/offline pages after retries (rate limited)",
-    "BankAccountTransactionListing": "fetch failed: fetch failed",
-    "BankAccountTransactionListingDetail": "help site returned error/offline pages after retries (rate limited)",
-    "BankStatementTransaction": "help site returned error/offline pages after retries (rate limited)",
-    "BudgetAccountBalance": "help site returned error/offline pages after retries (rate limited)",
-    "CashMovement": "help site returned error/offline pages after retries (rate limited)",
-    "ComparativeProfitAndLossStatementLine": "help site returned error/offline pages after retries (rate limited)",
-    "CurrencyResponse": "help site returned error/offline pages after retries (rate limited)",
-    "CustomerSalesHistory": "help site returned error/offline pages after retries (rate limited)",
-    "DetailedLedgerTransaction": "help site returned error/offline pages after retries (rate limited)",
-    "DocumentHistory": "help site returned error/offline pages after retries (rate limited)",
-    "DocumentUserDefinedField": "help site returned error/offline pages after retries (rate limited)",
-    "EmailTemplatePlaceHolder": "help site returned error/offline pages after retries (rate limited)",
-    "ExchangeRateResponse": "help site returned error/offline pages after retries (rate limited)",
-    "HttpContent": "help site returned error/offline pages after retries (rate limited)",
-    "HttpMethod": "help site returned error/offline pages after retries (rate limited)",
-    "IncomeVsExpensesPeriodGrouping": "help site returned error/offline pages after retries (rate limited)",
-    "ItemMovement": "help site returned error/offline pages after retries (rate limited)",
-    "OutstandingCustomerDocument": "help site returned error/offline pages after retries (rate limited)",
-    "PeriodGrouping": "help site returned error/offline pages after retries (rate limited)",
-    "PriceListReportLine": "help site returned error/offline pages after retries (rate limited)",
-    "PriceListReportLineItem": "help site returned error/offline pages after retries (rate limited)",
-    "ProfitAndLossReportingLevel": "help site returned error/offline pages after retries (rate limited)",
-    "ReportingGroup": "help site returned error/offline pages after retries (rate limited)",
-    "SalesByItem": "help site returned error/offline pages after retries (rate limited)",
-    "ScheduleFrequency": "help site returned error/offline pages after retries (rate limited)",
-    "SecretarialStakeHolder": "help site returned error/offline pages after retries (rate limited)",
-    "SupplierPurchaseHistory": "help site returned error/offline pages after retries (rate limited)",
-    "SupplierStatement": "help site returned error/offline pages after retries (rate limited)",
-    "TaxReportingType": "help site returned error/offline pages after retries (rate limited)",
-    "TimeTrackingExpenseExtended": "help site returned error/offline pages after retries (rate limited)",
-    "TimeTrackingProjectInvoice": "help site returned error/offline pages after retries (rate limited)",
-    "TimeTrackingProjectListingSummary": "help site returned error/offline pages after retries (rate limited)",
-    "TimeTrackingProjectSummary": "help site returned error/offline pages after retries (rate limited)",
-    "TimeTrackingSummaryEntry": "help site returned error/offline pages after retries (rate limited)",
-    "ToDoListItem": "help site returned error/offline pages after retries (rate limited)",
-    "TopCustomersBySales": "help site returned error/offline pages after retries (rate limited)",
-    "TopPurchasedItem": "help site returned error/offline pages after retries (rate limited)",
-    "TopSellingItem": "help site returned error/offline pages after retries (rate limited)",
-    "TopSellingItemByValueOnHand": "help site returned error/offline pages after retries (rate limited)",
-    "TopSuppliersByPurchases": "help site returned error/offline pages after retries (rate limited)",
-    "TransactionListing": "help site returned error/offline pages after retries (rate limited)",
-    "TransactionListingDetail": "help site returned error/offline pages after retries (rate limited)",
-    "TrialBalanceExportMapping": "help site returned error/offline pages after retries (rate limited)",
-    "UserDefinedField": "help site returned error/offline pages after retries (rate limited)",
-    "VAT201Data": "help site returned error/offline pages after retries (rate limited)"
+    "AllocatedCustomerDocument": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "AllocatedSupplierDocument": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "BalanceSheetReportingLevel": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "BankAccountTransactionListing": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "BankAccountTransactionListingDetail": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "DetailedLedgerTransaction": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "HttpContent": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "HttpMethod": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "ItemMovement": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "PriceListReportLine": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "ProfitAndLossReportingLevel": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "TimeTrackingExpenseExtended": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "TimeTrackingProjectInvoice": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "TimeTrackingProjectListingSummary": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "TimeTrackingProjectSummary": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "TransactionListing": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred.",
+    "TransactionListingDetail": "The public Sage API ResourceModel page was unavailable or returned an error during capture; no field schema was recovered from the accessible endpoint documentation. No target definition is inferred."
   }
 }

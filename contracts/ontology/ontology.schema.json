@@ -1,0 +1,644 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zharia.github.io/sage-one-accounting-api/contracts/ontology/ontology.schema.json",
+  "title": "Sage One Accounting SDK Ontology",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "ontologyId",
+    "ontologyVersion",
+    "title",
+    "purpose",
+    "sourcePolicy",
+    "sources",
+    "definitionStatus",
+    "classes",
+    "relations",
+    "serviceModelAssociations",
+    "unresolvedModelReferences",
+    "axioms",
+    "statistics",
+    "modelReferenceEdges",
+    "enumReferenceEdges",
+    "conceptRelations",
+    "operationCatalog",
+    "duplicatePropertyNames"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "ontologyId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ontologyVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourcePolicy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "accessedAt",
+          "artifact"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "accessedAt": {
+            "type": "string"
+          },
+          "artifact": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "definitionStatus": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "source-defined",
+          "ontology-defined",
+          "structurally-defined",
+          "name-only",
+          "unresolved"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "kind",
+          "definition",
+          "definitionStatus"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "accountingConcept",
+              "apiService",
+              "resourceModel",
+              "enumeration"
+            ]
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definitionStatus": {
+            "type": "string",
+            "enum": [
+              "source-defined",
+              "ontology-defined",
+              "structurally-defined",
+              "name-only",
+              "unresolved"
+            ]
+          },
+          "properties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "type",
+                "modelRef",
+                "isCollection",
+                "required",
+                "readOnly",
+                "nullable"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "modelRef": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "isCollection": {
+                  "type": "boolean"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "readOnly": {
+                  "type": "boolean"
+                },
+                "nullable": {
+                  "type": "boolean"
+                },
+                "annotations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "value"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "number",
+                    "integer"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "source": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "domain",
+          "range",
+          "definition"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "accountingConcept",
+                "apiService",
+                "resourceModel",
+                "enumeration",
+                "property",
+                "sage:apiService",
+                "sage:resourceModel",
+                "sage:enum",
+                "apiOperation",
+                "apiResource",
+                "apiSchemaModel"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "range": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "accountingConcept",
+                "apiService",
+                "resourceModel",
+                "enumeration",
+                "property",
+                "sage:apiService",
+                "sage:resourceModel",
+                "sage:enum",
+                "apiOperation",
+                "apiResource",
+                "apiSchemaModel"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "definition": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "axioms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "statement",
+          "verification"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "verification": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "statistics": {
+      "type": "object",
+      "required": [
+        "serviceCount",
+        "modelCount",
+        "propertyCount",
+        "conceptCount",
+        "unresolvedModelReferenceCount",
+        "duplicatePropertyNameCount",
+        "enumCount",
+        "modelReferenceCount",
+        "enumReferenceCount",
+        "operationCount",
+        "schemaModelCount",
+        "operationModelReferenceCount",
+        "operationEnumReferenceCount",
+        "operationSchemaModelReferenceCount",
+        "unresolvedOperationReferenceCount"
+      ],
+      "properties": {
+        "serviceCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "modelCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "propertyCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "conceptCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operationCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "schemaModelCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicatePropertyNameCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolvedModelReferenceCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "enumCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "modelReferenceCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "enumReferenceCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operationModelReferenceCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operationEnumReferenceCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operationSchemaModelReferenceCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolvedOperationReferenceCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "duplicatePropertyNames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "model",
+          "property",
+          "occurrences",
+          "indexBase",
+          "reason"
+        ],
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "property": {
+            "type": "string"
+          },
+          "occurrences": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2
+          },
+          "indexBase": {
+            "type": "integer",
+            "const": 0
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "operationCatalog": {
+      "type": "object",
+      "required": [
+        "index",
+        "schema",
+        "count",
+        "termIdPattern",
+        "contractChunks",
+        "sampleJsonPolicy",
+        "operationReferenceStatistics",
+        "schemaModels",
+        "schemaModelCount"
+      ],
+      "properties": {
+        "index": {
+          "type": "string"
+        },
+        "schema": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "termIdPattern": {
+          "type": "string"
+        },
+        "contractChunks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "schemaModels": {
+          "type": "string"
+        },
+        "schemaModelCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sampleJsonPolicy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operationReferenceStatistics": {
+          "type": "object",
+          "required": [
+            "modelReferenceCount",
+            "enumReferenceCount",
+            "schemaModelReferenceCount",
+            "unresolvedReferenceCount"
+          ],
+          "properties": {
+            "modelReferenceCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "enumReferenceCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "schemaModelReferenceCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unresolvedReferenceCount": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "serviceModelAssociations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "serviceClass",
+          "modelClass"
+        ],
+        "properties": {
+          "serviceClass": {
+            "type": "string",
+            "minLength": 1
+          },
+          "modelClass": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "modelReferenceEdges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "property",
+          "target"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "property": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "enumReferenceEdges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "property",
+          "target"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "property": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "unresolvedModelReferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "property",
+          "name",
+          "reason"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "property": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "conceptRelations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "subject",
+          "predicate",
+          "object",
+          "evidence"
+        ],
+        "properties": {
+          "subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "predicate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "object": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "const": "ontology-defined"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

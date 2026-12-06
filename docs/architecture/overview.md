@@ -59,6 +59,7 @@ Sage One Accounting API
 
 ## Related documents
 
+- [Formal ontology](../ontology/README.md) — evidence-labelled domain definitions and checkable Sage/API semantics
 - [Design principles](./design-principles.md)
 - [Module boundaries](./module-boundaries.md)
 - [Authentication](./authentication.md) — verified in M002 (Basic + `apikey` + `CompanyId`; live confirmation pending WP008.4)

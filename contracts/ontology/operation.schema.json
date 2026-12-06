@@ -1,0 +1,1094 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zharia.github.io/sage-one-accounting-api/contracts/ontology/operation.schema.json",
+  "title": "Sage operation ontology index and contract bundles",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "ontologyId",
+        "kind",
+        "definition",
+        "source",
+        "operationCount",
+        "operations",
+        "serviceOperationEdges",
+        "resourceTerms",
+        "resourceOperationEdges",
+        "resourceModelEdges",
+        "chunks",
+        "schemaModels",
+        "operationModelReferenceEdges",
+        "operationEnumReferenceEdges",
+        "operationSchemaModelEdges",
+        "unresolvedOperationReferences",
+        "operationReferenceStatistics"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "ontologyId": {
+          "type": "string",
+          "const": "sage-one-accounting-sdk"
+        },
+        "kind": {
+          "type": "string",
+          "const": "operationCatalogue"
+        },
+        "source": {
+          "type": "object"
+        },
+        "operationCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "kind",
+              "definition",
+              "definitionStatus",
+              "service",
+              "resource",
+              "operation",
+              "method",
+              "route",
+              "summary",
+              "authenticationRequired",
+              "pagingBehaviour",
+              "odataSupport",
+              "documentationUrl",
+              "contractFile"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "apiOperation"
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definitionStatus": {
+                "type": "string",
+                "enum": [
+                  "source-defined",
+                  "ontology-defined",
+                  "structurally-defined",
+                  "name-only",
+                  "unresolved"
+                ]
+              },
+              "service": {
+                "type": "string"
+              },
+              "resource": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "PATCH",
+                  "DELETE",
+                  "HEAD",
+                  "OPTIONS"
+                ]
+              },
+              "route": {
+                "type": "string"
+              },
+              "contractFile": {
+                "type": "string",
+                "pattern": "^operations-\\\\d{3}\\\\.json$"
+              },
+              "operation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "summary": {
+                "type": "string"
+              },
+              "authenticationRequired": {
+                "type": "boolean"
+              },
+              "pagingBehaviour": {
+                "type": "string",
+                "minLength": 1
+              },
+              "odataSupport": {
+                "type": "boolean"
+              },
+              "documentationUrl": {
+                "type": "string",
+                "format": "uri"
+              },
+              "queryParameters": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/apiParameter"
+                }
+              },
+              "pathParameters": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/apiParameter"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "serviceOperationEdges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "serviceClass",
+              "operationClass"
+            ],
+            "properties": {
+              "serviceClass": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operationClass": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "resourceTerms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "kind",
+              "definition",
+              "definitionStatus",
+              "serviceId",
+              "modelClass"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "const": "apiResource"
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definitionStatus": {
+                "type": "string",
+                "enum": [
+                  "source-defined",
+                  "ontology-defined",
+                  "structurally-defined",
+                  "name-only",
+                  "unresolved"
+                ]
+              },
+              "serviceId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "modelClass": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "resourceOperationEdges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "resourceClass",
+              "operationClass"
+            ],
+            "properties": {
+              "resourceClass": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operationClass": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "resourceModelEdges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "resourceClass",
+              "modelClass"
+            ],
+            "properties": {
+              "resourceClass": {
+                "type": "string",
+                "minLength": 1
+              },
+              "modelClass": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "chunks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "file",
+              "from",
+              "to",
+              "count"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "pattern": "^operations-\\\\d{3}\\\\.json$"
+              },
+              "from": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "schemaModels": {
+          "type": "object",
+          "required": [
+            "file",
+            "count",
+            "ids"
+          ],
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "operationModelReferenceEdges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "slot",
+              "target"
+            ],
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "slot": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "operationEnumReferenceEdges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "slot",
+              "target"
+            ],
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "slot": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "operationSchemaModelEdges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "slot",
+              "target"
+            ],
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "slot": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "unresolvedOperationReferences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "slot",
+              "name",
+              "reason"
+            ],
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "slot": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "operationReferenceStatistics": {
+          "type": "object",
+          "required": [
+            "modelReferenceCount",
+            "enumReferenceCount",
+            "schemaModelReferenceCount",
+            "unresolvedReferenceCount"
+          ],
+          "properties": {
+            "modelReferenceCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "enumReferenceCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "schemaModelReferenceCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unresolvedReferenceCount": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "ontologyId",
+        "kind",
+        "source",
+        "operations"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "ontologyId": {
+          "type": "string",
+          "const": "sage-one-accounting-sdk"
+        },
+        "kind": {
+          "type": "string",
+          "const": "operationContracts"
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "artifact",
+            "accessedAt",
+            "totalEndpoints"
+          ],
+          "properties": {
+            "artifact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accessedAt": {
+              "type": "string",
+              "format": "date"
+            },
+            "totalEndpoints": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "service",
+              "resource",
+              "operation",
+              "method",
+              "route",
+              "queryParameters",
+              "pathParameters",
+              "requestContentType",
+              "requestSchema",
+              "responseContentType",
+              "responseSchema",
+              "authenticationRequired",
+              "pagingBehaviour",
+              "odataSupport",
+              "fileHandling",
+              "documentationUrl",
+              "summary",
+              "documentationCompleteness",
+              "implementationStatus",
+              "typeStatus",
+              "schemaStatus",
+              "unitTestStatus",
+              "contractTestStatus",
+              "documentationStatus"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "service": {
+                "type": "string",
+                "minLength": 1
+              },
+              "resource": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "operation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "PATCH",
+                  "DELETE",
+                  "HEAD",
+                  "OPTIONS"
+                ]
+              },
+              "route": {
+                "type": "string",
+                "minLength": 1
+              },
+              "queryParameters": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/apiParameter"
+                }
+              },
+              "pathParameters": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/apiParameter"
+                }
+              },
+              "requestContentType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "requestSchema": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "modelName",
+                      "itemModelName",
+                      "fields"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "modelName": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "itemModelName": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "name",
+                            "type",
+                            "modelRef",
+                            "isCollection",
+                            "required",
+                            "readOnly",
+                            "nullable",
+                            "annotations",
+                            "description"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "type": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "modelRef": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "isCollection": {
+                              "type": "boolean"
+                            },
+                            "required": {
+                              "type": "boolean"
+                            },
+                            "readOnly": {
+                              "type": "boolean"
+                            },
+                            "nullable": {
+                              "type": "boolean"
+                            },
+                            "annotations": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "description": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "responseContentType": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "responseSchema": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "modelName",
+                      "itemModelName",
+                      "fields"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "modelName": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "itemModelName": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "name",
+                            "type",
+                            "modelRef",
+                            "isCollection",
+                            "required",
+                            "readOnly",
+                            "nullable",
+                            "annotations",
+                            "description"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "type": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "modelRef": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "isCollection": {
+                              "type": "boolean"
+                            },
+                            "required": {
+                              "type": "boolean"
+                            },
+                            "readOnly": {
+                              "type": "boolean"
+                            },
+                            "nullable": {
+                              "type": "boolean"
+                            },
+                            "annotations": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "description": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "authenticationRequired": {
+                "type": "boolean"
+              },
+              "pagingBehaviour": {
+                "type": "string",
+                "minLength": 1
+              },
+              "odataSupport": {
+                "type": "boolean"
+              },
+              "fileHandling": {
+                "type": "string",
+                "minLength": 1
+              },
+              "documentationUrl": {
+                "type": "string",
+                "format": "uri"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "documentationCompleteness": {
+                "type": "string",
+                "minLength": 1
+              },
+              "implementationStatus": {
+                "type": "string",
+                "minLength": 1
+              },
+              "typeStatus": {
+                "type": "string",
+                "minLength": 1
+              },
+              "schemaStatus": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unitTestStatus": {
+                "type": "string",
+                "minLength": 1
+              },
+              "contractTestStatus": {
+                "type": "string",
+                "minLength": 1
+              },
+              "documentationStatus": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "ontologyId",
+        "kind",
+        "source",
+        "models"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "ontologyId": {
+          "type": "string",
+          "const": "sage-one-accounting-sdk"
+        },
+        "kind": {
+          "type": "string",
+          "const": "operationSchemaModels"
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "artifact",
+            "accessedAt",
+            "totalEndpoints"
+          ],
+          "properties": {
+            "artifact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accessedAt": {
+              "type": "string",
+              "format": "date"
+            },
+            "totalEndpoints": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "definition",
+              "definitionStatus",
+              "variants",
+              "sources",
+              "category"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "const": "apiSchemaModel"
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "definitionStatus": {
+                "type": "string",
+                "const": "structurally-defined"
+              },
+              "variants": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "signature",
+                    "properties"
+                  ],
+                  "properties": {
+                    "signature": {
+                      "type": "string"
+                    },
+                    "properties": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "name",
+                          "type",
+                          "modelRef",
+                          "isCollection",
+                          "required",
+                          "readOnly",
+                          "nullable",
+                          "annotations",
+                          "description"
+                        ],
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "modelRef": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "isCollection": {
+                            "type": "boolean"
+                          },
+                          "required": {
+                            "type": "boolean"
+                          },
+                          "readOnly": {
+                            "type": "boolean"
+                          },
+                          "nullable": {
+                            "type": "boolean"
+                          },
+                          "annotations": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "description": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "sources": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "operationId",
+                    "direction"
+                  ],
+                  "properties": {
+                    "operationId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "request",
+                        "response"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "object-schema",
+                  "primitive",
+                  "media-type",
+                  "framework-type"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "apiParameter": {
+      "type": "object",
+      "required": [
+        "name",
+        "type",
+        "modelRef",
+        "isCollection",
+        "required",
+        "readOnly",
+        "nullable",
+        "annotations",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modelRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "isCollection": {
+          "type": "boolean"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "readOnly": {
+          "type": "boolean"
+        },
+        "nullable": {
+          "type": "boolean"
+        },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

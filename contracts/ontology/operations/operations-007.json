@@ -1,0 +1,2978 @@
+{
+  "schemaVersion": "1.0.0",
+  "ontologyId": "sage-one-accounting-sdk",
+  "kind": "operationContracts",
+  "source": {
+    "artifact": "contracts/sage-api/endpoint-catalogue.json",
+    "accessedAt": "2026-11-21",
+    "totalEndpoints": 622
+  },
+  "operations": [
+    {
+      "id": "POST-TimeTrackingTimesheet-GetMonthlyByDate",
+      "service": "TimeTrackingTimesheet",
+      "resource": "TimeTrackingTimesheet",
+      "operation": "GetMonthlyByDate",
+      "method": "POST",
+      "route": "/TimeTrackingTimesheet/GetMonthlyByDate",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "object",
+        "modelName": "TimeTrackingTimesheetRequestModel",
+        "itemModelName": null,
+        "fields": [
+          {
+            "name": "Date",
+            "type": "nullable date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": true,
+            "annotations": [],
+            "description": "Any date in the desired week."
+          },
+          {
+            "name": "TimeTrackingUserId",
+            "type": "nullable integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": true,
+            "annotations": [],
+            "description": "The Time Tracking User Id for which all Time Tracking Entries will be retrieved."
+          }
+        ]
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "collection",
+        "modelName": "TimeTrackingTimesheet",
+        "itemModelName": "TimeTrackingTimesheet",
+        "fields": [
+          {
+            "name": "ID",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingUserId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingProjectId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingTaskId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingCustomerId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "Date",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "Hours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "Comments",
+            "type": "string",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "SystemGenerated",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Indicates whether the time sheet was system generated."
+          },
+          {
+            "name": "BilledAmount",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "BilledHours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "WrittenOffHours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "WrittenOffAmount",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "WeeklyEntries",
+            "type": "Collection of Date And Hours Struct",
+            "modelRef": "DateAndHoursStruct",
+            "isCollection": true,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "For reporting purposes - only populated with the GetWeeklyByDate and GetWeeklyByDateAndUser calls. Represents a full week of time sheet entries for a project. Returns a list of a minified Time Sheet."
+          },
+          {
+            "name": "MonthlyEntries",
+            "type": "Collection of Date And Hours Struct",
+            "modelRef": "DateAndHoursStruct",
+            "isCollection": true,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "For reporting purposes - only populated with the GetMonthlyByDate and GetMonthlyByDateAndUser calls. Represents a full month of time sheet entries for a project. Returns a list of a minified Time Sheet."
+          },
+          {
+            "name": "Locked",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "Time Sheets which have been billed will be in a Locked state."
+          },
+          {
+            "name": "LockedPartially",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "Indicates if a Time Sheet has been partially billed."
+          },
+          {
+            "name": "BillableHours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": ""
+          },
+          {
+            "name": "BillableAmount",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": ""
+          },
+          {
+            "name": "$SaveAndToggle",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "For internal use only."
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "none",
+      "odataSupport": false,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TimeTrackingTimesheet-GetMonthlyByDate",
+      "summary": "Get a list of Time Tracking Time Sheet entries for one month by Date.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "POST-TimeTrackingTimesheet-GetByProjects",
+      "service": "TimeTrackingTimesheet",
+      "resource": "TimeTrackingTimesheet",
+      "operation": "GetByProjects",
+      "method": "POST",
+      "route": "/TimeTrackingTimesheet/GetByProjects",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "collection",
+        "modelName": null,
+        "itemModelName": null,
+        "fields": []
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "collection",
+        "modelName": "TimeTrackingTimesheet",
+        "itemModelName": "TimeTrackingTimesheet",
+        "fields": [
+          {
+            "name": "ID",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingUserId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingProjectId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingTaskId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingCustomerId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "Date",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "Hours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "Comments",
+            "type": "string",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "SystemGenerated",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Indicates whether the time sheet was system generated."
+          },
+          {
+            "name": "BilledAmount",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "BilledHours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "WrittenOffHours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "WrittenOffAmount",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "WeeklyEntries",
+            "type": "Collection of Date And Hours Struct",
+            "modelRef": "DateAndHoursStruct",
+            "isCollection": true,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "For reporting purposes - only populated with the GetWeeklyByDate and GetWeeklyByDateAndUser calls. Represents a full week of time sheet entries for a project. Returns a list of a minified Time Sheet."
+          },
+          {
+            "name": "MonthlyEntries",
+            "type": "Collection of Date And Hours Struct",
+            "modelRef": "DateAndHoursStruct",
+            "isCollection": true,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "For reporting purposes - only populated with the GetMonthlyByDate and GetMonthlyByDateAndUser calls. Represents a full month of time sheet entries for a project. Returns a list of a minified Time Sheet."
+          },
+          {
+            "name": "Locked",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "Time Sheets which have been billed will be in a Locked state."
+          },
+          {
+            "name": "LockedPartially",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "Indicates if a Time Sheet has been partially billed."
+          },
+          {
+            "name": "BillableHours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": ""
+          },
+          {
+            "name": "BillableAmount",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": ""
+          },
+          {
+            "name": "$SaveAndToggle",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "For internal use only."
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "none",
+      "odataSupport": false,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TimeTrackingTimesheet-GetByProjects",
+      "summary": "Get a list of Time Tracking Time Sheet entries for selected projects.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "POST-TimeTrackingTimesheet-GetBilledByProjects",
+      "service": "TimeTrackingTimesheet",
+      "resource": "TimeTrackingTimesheet",
+      "operation": "GetBilledByProjects",
+      "method": "POST",
+      "route": "/TimeTrackingTimesheet/GetBilledByProjects",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "collection",
+        "modelName": null,
+        "itemModelName": null,
+        "fields": []
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "collection",
+        "modelName": "TimeTrackingTimesheet",
+        "itemModelName": "TimeTrackingTimesheet",
+        "fields": [
+          {
+            "name": "ID",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingUserId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingProjectId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingTaskId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingCustomerId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "Date",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "Hours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "Comments",
+            "type": "string",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "SystemGenerated",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Indicates whether the time sheet was system generated."
+          },
+          {
+            "name": "BilledAmount",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "BilledHours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "WrittenOffHours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "WrittenOffAmount",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "WeeklyEntries",
+            "type": "Collection of Date And Hours Struct",
+            "modelRef": "DateAndHoursStruct",
+            "isCollection": true,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "For reporting purposes - only populated with the GetWeeklyByDate and GetWeeklyByDateAndUser calls. Represents a full week of time sheet entries for a project. Returns a list of a minified Time Sheet."
+          },
+          {
+            "name": "MonthlyEntries",
+            "type": "Collection of Date And Hours Struct",
+            "modelRef": "DateAndHoursStruct",
+            "isCollection": true,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "For reporting purposes - only populated with the GetMonthlyByDate and GetMonthlyByDateAndUser calls. Represents a full month of time sheet entries for a project. Returns a list of a minified Time Sheet."
+          },
+          {
+            "name": "Locked",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "Time Sheets which have been billed will be in a Locked state."
+          },
+          {
+            "name": "LockedPartially",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "Indicates if a Time Sheet has been partially billed."
+          },
+          {
+            "name": "BillableHours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": ""
+          },
+          {
+            "name": "BillableAmount",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": ""
+          },
+          {
+            "name": "$SaveAndToggle",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "For internal use only."
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "none",
+      "odataSupport": false,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TimeTrackingTimesheet-GetBilledByProjects",
+      "summary": "Gets billed Timesheets by projects.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "POST-TimeTrackingTimesheet-GetWrittenOffByProjects",
+      "service": "TimeTrackingTimesheet",
+      "resource": "TimeTrackingTimesheet",
+      "operation": "GetWrittenOffByProjects",
+      "method": "POST",
+      "route": "/TimeTrackingTimesheet/GetWrittenOffByProjects",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "collection",
+        "modelName": null,
+        "itemModelName": null,
+        "fields": []
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfTimeTrackingTimesheet",
+        "itemModelName": "TimeTrackingTimesheet",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of Time Tracking Timesheet",
+            "modelRef": "TimeTrackingTimesheet",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TimeTrackingTimesheet-GetWrittenOffByProjects",
+      "summary": "Gets list of written off time sheet entries for selected projects. Written off time is set when time on a time sheet is unbillable.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "POST-TimeTrackingTimesheet-WriteOffHours",
+      "service": "TimeTrackingTimesheet",
+      "resource": "TimeTrackingTimesheet",
+      "operation": "WriteOffHours",
+      "method": "POST",
+      "route": "/TimeTrackingTimesheet/WriteOffHours",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "collection",
+        "modelName": "TimeTrackingTimesheet",
+        "itemModelName": "TimeTrackingTimesheet",
+        "fields": [
+          {
+            "name": "ID",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingUserId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingProjectId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingTaskId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "TimeTrackingCustomerId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "Date",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "Hours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "Comments",
+            "type": "string",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "SystemGenerated",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Indicates whether the time sheet was system generated."
+          },
+          {
+            "name": "BilledAmount",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "BilledHours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "WrittenOffHours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "WrittenOffAmount",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "WeeklyEntries",
+            "type": "Collection of Date And Hours Struct",
+            "modelRef": "DateAndHoursStruct",
+            "isCollection": true,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "For reporting purposes - only populated with the GetWeeklyByDate and GetWeeklyByDateAndUser calls. Represents a full week of time sheet entries for a project. Returns a list of a minified Time Sheet."
+          },
+          {
+            "name": "MonthlyEntries",
+            "type": "Collection of Date And Hours Struct",
+            "modelRef": "DateAndHoursStruct",
+            "isCollection": true,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "For reporting purposes - only populated with the GetMonthlyByDate and GetMonthlyByDateAndUser calls. Represents a full month of time sheet entries for a project. Returns a list of a minified Time Sheet."
+          },
+          {
+            "name": "Locked",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "Time Sheets which have been billed will be in a Locked state."
+          },
+          {
+            "name": "LockedPartially",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "Indicates if a Time Sheet has been partially billed."
+          },
+          {
+            "name": "BillableHours",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": ""
+          },
+          {
+            "name": "BillableAmount",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": ""
+          },
+          {
+            "name": "$SaveAndToggle",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": true,
+            "nullable": false,
+            "annotations": [
+              "Read Only / System Generated"
+            ],
+            "description": "For internal use only."
+          }
+        ]
+      },
+      "responseContentType": null,
+      "responseSchema": {
+        "kind": "empty",
+        "modelName": null,
+        "itemModelName": null,
+        "fields": []
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "none",
+      "odataSupport": false,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TimeTrackingTimesheet-WriteOffHours",
+      "summary": "Write off hours for selected timesheet entries.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "DELETE-TimeTrackingTimesheet-Delete-id",
+      "service": "TimeTrackingTimesheet",
+      "resource": "TimeTrackingTimesheet",
+      "operation": "Delete",
+      "method": "DELETE",
+      "route": "/TimeTrackingTimesheet/Delete/{id}",
+      "queryParameters": [],
+      "pathParameters": [
+        {
+          "name": "id",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": true,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [
+            "Required"
+          ],
+          "description": "The identifier."
+        }
+      ],
+      "requestContentType": null,
+      "requestSchema": {
+        "kind": "empty",
+        "modelName": null,
+        "itemModelName": null,
+        "fields": []
+      },
+      "responseContentType": null,
+      "responseSchema": {
+        "kind": "empty",
+        "modelName": null,
+        "itemModelName": null,
+        "fields": []
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "none",
+      "odataSupport": false,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/DELETE-TimeTrackingTimesheet-Delete-id",
+      "summary": "Deletes the specified Time Tracking Timesheet based on the identifier. If the TimeTrackingTimesheet is not in use.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "POST-TimeTrackingTimesheet-GetTimesheetSummaryDetail",
+      "service": "TimeTrackingTimesheet",
+      "resource": "TimeTrackingTimesheet",
+      "operation": "GetTimesheetSummaryDetail",
+      "method": "POST",
+      "route": "/TimeTrackingTimesheet/GetTimesheetSummaryDetail",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "object",
+        "modelName": "TimeTrackingSummaryEntryRequestModel",
+        "itemModelName": null,
+        "fields": [
+          {
+            "name": "Type",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "Date",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "RangeType",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": true,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [
+              "Required"
+            ],
+            "description": ""
+          },
+          {
+            "name": "CustomerId",
+            "type": "nullable integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": true,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ProjectId",
+            "type": "nullable integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": true,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "TaskId",
+            "type": "nullable integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": true,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "FilterId",
+            "type": "nullable integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": true,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfTimeTrackingSummaryEntry",
+        "itemModelName": "TimeTrackingSummaryEntry",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of Time Tracking Summary Entry",
+            "modelRef": "TimeTrackingSummaryEntry",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TimeTrackingTimesheet-GetTimesheetSummaryDetail",
+      "summary": "Gets the timesheet summary detail. The request model type can be either Customers=1, Projects=2, Tasks=3 or Users=4. The dateRangeType can be either All=0, Monthly=1, Weekly=2 or Daily=3",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "GET-TimeTrackingUser-Get",
+      "service": "TimeTrackingUser",
+      "resource": "TimeTrackingUser",
+      "operation": "Get",
+      "method": "GET",
+      "route": "/TimeTrackingUser/Get",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": null,
+      "requestSchema": {
+        "kind": "empty",
+        "modelName": null,
+        "itemModelName": null,
+        "fields": []
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfTimeTrackingUser",
+        "itemModelName": "TimeTrackingUser",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of Time Tracking User",
+            "modelRef": "TimeTrackingUser",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-TimeTrackingUser-Get",
+      "summary": "Gets a list of Time Tracking Users.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "GET-TimeTrackingUser-Get-id",
+      "service": "TimeTrackingUser",
+      "resource": "TimeTrackingUser",
+      "operation": "GetById",
+      "method": "GET",
+      "route": "/TimeTrackingUser/Get/{id}",
+      "queryParameters": [],
+      "pathParameters": [
+        {
+          "name": "id",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": true,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [
+            "Required"
+          ],
+          "description": "The identifier."
+        }
+      ],
+      "requestContentType": null,
+      "requestSchema": {
+        "kind": "empty",
+        "modelName": null,
+        "itemModelName": null,
+        "fields": []
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "object",
+        "modelName": "TimeTrackingUser",
+        "itemModelName": null,
+        "fields": [
+          {
+            "name": "ID",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "UserId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Email",
+            "type": "string",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "FirstName",
+            "type": "string",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "LastName",
+            "type": "string",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "FullName",
+            "type": "string",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "DefaultUser",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "BillingRate",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "CostPerHour",
+            "type": "decimal",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Deleted",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "UserProjects",
+            "type": "Collection of Time Tracking Project Staff",
+            "modelRef": "TimeTrackingProjectStaff",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "none",
+      "odataSupport": false,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-TimeTrackingUser-Get-id",
+      "summary": "Gets the specified Time Tracking User based on the identifier.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "GET-ToDoList-Get",
+      "service": "ToDoList",
+      "resource": "ToDoList",
+      "operation": "Get",
+      "method": "GET",
+      "route": "/ToDoList/Get",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": null,
+      "requestSchema": {
+        "kind": "empty",
+        "modelName": null,
+        "itemModelName": null,
+        "fields": []
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfToDoListItem",
+        "itemModelName": "ToDoListItem",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of To Do List Item",
+            "modelRef": "ToDoListItem",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ToDoList-Get",
+      "summary": "Gets a list of To Do list items.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "POST-TopCustomersByOutstandingBalance-Get",
+      "service": "TopCustomersByOutstandingBalance",
+      "resource": "TopCustomersByOutstandingBalance",
+      "operation": "Get",
+      "method": "POST",
+      "route": "/TopCustomersByOutstandingBalance/Get",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "object",
+        "modelName": "TopCustomersByOutstandingBalanceRequestModel",
+        "itemModelName": null,
+        "fields": [
+          {
+            "name": "ViewTop",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfCustomer",
+        "itemModelName": "Customer",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of Customer",
+            "modelRef": "Customer",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TopCustomersByOutstandingBalance-Get",
+      "summary": "Gets a list of Customers based on the request model.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "POST-TopCustomersBySales-Get",
+      "service": "TopCustomersBySales",
+      "resource": "TopCustomersBySales",
+      "operation": "Get",
+      "method": "POST",
+      "route": "/TopCustomersBySales/Get",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "object",
+        "modelName": "TopCustomersBySalesRequestModel",
+        "itemModelName": null,
+        "fields": [
+          {
+            "name": "FromDate",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Gets or sets From Date."
+          },
+          {
+            "name": "ToDate",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Gets or sets To Date."
+          },
+          {
+            "name": "CustomerId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "IncludeCreditNotes",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ViewTop",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfTopCustomersBySales",
+        "itemModelName": "TopCustomersBySales",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of Top Customers By Sales",
+            "modelRef": "TopCustomersBySales",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TopCustomersBySales-Get",
+      "summary": "Gets the Top Customers by Sales based on the request.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "POST-TopPurchasedItems-Get",
+      "service": "TopPurchasedItems",
+      "resource": "TopPurchasedItems",
+      "operation": "Get",
+      "method": "POST",
+      "route": "/TopPurchasedItems/Get",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "object",
+        "modelName": "TopPurchasedItemRequestModel",
+        "itemModelName": null,
+        "fields": [
+          {
+            "name": "FromDate",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Gets or sets From Date."
+          },
+          {
+            "name": "ToDate",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Gets or sets To Date."
+          },
+          {
+            "name": "IncludeOption",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Gets or sets a value indicating the dashboard widget's boolean value."
+          },
+          {
+            "name": "ViewTop",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Gets or sets the View Top."
+          }
+        ]
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfTopPurchasedItem",
+        "itemModelName": "TopPurchasedItem",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of Top Purchased Item",
+            "modelRef": "TopPurchasedItem",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TopPurchasedItems-Get",
+      "summary": "Gets a list of Top Purchased Items.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "POST-TopSellingItems-Get",
+      "service": "TopSellingItems",
+      "resource": "TopSellingItems",
+      "operation": "Get",
+      "method": "POST",
+      "route": "/TopSellingItems/Get",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "object",
+        "modelName": "TopSellingItemRequestModel",
+        "itemModelName": null,
+        "fields": [
+          {
+            "name": "FromDate",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Gets or sets From Date."
+          },
+          {
+            "name": "ToDate",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Gets or sets To Date."
+          },
+          {
+            "name": "IncludeOption",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Gets or sets a value indicating the dashboard widget's boolean value."
+          },
+          {
+            "name": "ViewTop",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Gets or sets the View Top."
+          }
+        ]
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfTopSellingItem",
+        "itemModelName": "TopSellingItem",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of Top Selling Item",
+            "modelRef": "TopSellingItem",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TopSellingItems-Get",
+      "summary": "Gets the Top Selling Item.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "POST-TopSellingItemsByValueOnHand-Get",
+      "service": "TopSellingItemsByValueOnHand",
+      "resource": "TopSellingItemsByValueOnHand",
+      "operation": "Get",
+      "method": "POST",
+      "route": "/TopSellingItemsByValueOnHand/Get",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "object",
+        "modelName": "TopSellingItemByValueOnHandRequestModel",
+        "itemModelName": null,
+        "fields": [
+          {
+            "name": "RunAtDate",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "UseLastCost",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ViewTop",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfTopSellingItemByValueOnHand",
+        "itemModelName": "TopSellingItemByValueOnHand",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of Top Selling Item By Value On Hand",
+            "modelRef": "TopSellingItemByValueOnHand",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TopSellingItemsByValueOnHand-Get",
+      "summary": "Gets the Top Selling Items by Value based on the request model sent through.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "POST-TopSuppliersByOutstandingBalance-Get",
+      "service": "TopSuppliersByOutstandingBalance",
+      "resource": "TopSuppliersByOutstandingBalance",
+      "operation": "Get",
+      "method": "POST",
+      "route": "/TopSuppliersByOutstandingBalance/Get",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "object",
+        "modelName": "TopSuppliersByOutstandingBalanceRequestModel",
+        "itemModelName": null,
+        "fields": [
+          {
+            "name": "ViewTop",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfSupplier",
+        "itemModelName": "Supplier",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of Supplier",
+            "modelRef": "Supplier",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TopSuppliersByOutstandingBalance-Get",
+      "summary": "Gets a list of Suppliers based on the request model.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "POST-TopSuppliersByPurchases-Get",
+      "service": "TopSuppliersByPurchases",
+      "resource": "TopSuppliersByPurchases",
+      "operation": "Get",
+      "method": "POST",
+      "route": "/TopSuppliersByPurchases/Get",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "object",
+        "modelName": "TopSuppliersByPurchasesRequestModel",
+        "itemModelName": null,
+        "fields": [
+          {
+            "name": "FromDate",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Gets or sets From Date."
+          },
+          {
+            "name": "ToDate",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": "Gets or sets To Date."
+          },
+          {
+            "name": "SupplierId",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "IncludeSupplierReturns",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ViewTop",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfTopSuppliersByPurchases",
+        "itemModelName": "TopSuppliersByPurchases",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of Top Suppliers By Purchases",
+            "modelRef": "TopSuppliersByPurchases",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TopSuppliersByPurchases-Get",
+      "summary": "Gets the Top Suppliers by Purchases based on the request.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "POST-TrialBalance-Export",
+      "service": "TrialBalance",
+      "resource": "TrialBalance",
+      "operation": "Export",
+      "method": "POST",
+      "route": "/TrialBalance/Export",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "object",
+        "modelName": "TrialBalanceRequestModel",
+        "itemModelName": null,
+        "fields": [
+          {
+            "name": "FromDate",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ToDate",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ShowMovement",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "DisplayReportingGroupDetail",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Comparative",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "CurrencyId",
+            "type": "nullable integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": true,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "responseContentType": "application/octet-stream",
+      "responseSchema": {
+        "kind": "binary",
+        "modelName": "application/octet-stream",
+        "itemModelName": null,
+        "fields": []
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "none",
+      "odataSupport": false,
+      "fileHandling": "binary_download",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TrialBalance-Export",
+      "summary": "Exports the Trial Balance based on the Trial Balance request model sent through.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "GET-TrialBalanceExportMapping-Get",
+      "service": "TrialBalanceExportMapping",
+      "resource": "TrialBalanceExportMapping",
+      "operation": "Get",
+      "method": "GET",
+      "route": "/TrialBalanceExportMapping/Get",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": null,
+      "requestSchema": {
+        "kind": "empty",
+        "modelName": null,
+        "itemModelName": null,
+        "fields": []
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfTrialBalanceExportMapping",
+        "itemModelName": "TrialBalanceExportMapping",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of Trial Balance Export Mapping",
+            "modelRef": "TrialBalanceExportMapping",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-TrialBalanceExportMapping-Get",
+      "summary": "Retrieves a collection of Trial Balance Export Mappings.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "GET-UserDefinedField-Get",
+      "service": "UserDefinedField",
+      "resource": "UserDefinedField",
+      "operation": "Get",
+      "method": "GET",
+      "route": "/UserDefinedField/Get",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": null,
+      "requestSchema": {
+        "kind": "empty",
+        "modelName": null,
+        "itemModelName": null,
+        "fields": []
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfUserDefinedField",
+        "itemModelName": "UserDefinedField",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of User Defined Field",
+            "modelRef": "UserDefinedField",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-UserDefinedField-Get",
+      "summary": "Gets a list of User Defined Fields.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "GET-UserDefinedField-Get-id",
+      "service": "UserDefinedField",
+      "resource": "UserDefinedField",
+      "operation": "GetById",
+      "method": "GET",
+      "route": "/UserDefinedField/Get/{id}",
+      "queryParameters": [],
+      "pathParameters": [
+        {
+          "name": "id",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": true,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [
+            "Required"
+          ],
+          "description": ""
+        }
+      ],
+      "requestContentType": null,
+      "requestSchema": {
+        "kind": "empty",
+        "modelName": null,
+        "itemModelName": null,
+        "fields": []
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfUserDefinedField",
+        "itemModelName": "UserDefinedField",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of User Defined Field",
+            "modelRef": "UserDefinedField",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-UserDefinedField-Get-id",
+      "summary": "Gets User Defined Field for the specified id",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    },
+    {
+      "id": "GET-VAT201Report-Get",
+      "service": "VAT201Report",
+      "resource": "VAT201Report",
+      "operation": "Get",
+      "method": "GET",
+      "route": "/VAT201Report/Get",
+      "queryParameters": [],
+      "pathParameters": [],
+      "requestContentType": "application/json",
+      "requestSchema": {
+        "kind": "object",
+        "modelName": "VAT201ReportRequestModel",
+        "itemModelName": null,
+        "fields": [
+          {
+            "name": "FromDate",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ToDate",
+            "type": "date",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "IncludeAdjustments",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "OffsetCredits",
+            "type": "bool",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "TaxPeriodId",
+            "type": "nullable integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": true,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "responseContentType": "application/json",
+      "responseSchema": {
+        "kind": "page",
+        "modelName": "MetaDataResponseOfVAT201Data",
+        "itemModelName": "VAT201Data",
+        "fields": [
+          {
+            "name": "TotalResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "ReturnedResults",
+            "type": "integer",
+            "modelRef": null,
+            "isCollection": false,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          },
+          {
+            "name": "Results",
+            "type": "Collection of VAT201 Data",
+            "modelRef": "VAT201Data",
+            "isCollection": true,
+            "required": false,
+            "readOnly": false,
+            "nullable": false,
+            "annotations": [],
+            "description": ""
+          }
+        ]
+      },
+      "authenticationRequired": true,
+      "pagingBehaviour": "paged_envelope",
+      "odataSupport": true,
+      "fileHandling": "none",
+      "documentationUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-VAT201Report-Get",
+      "summary": "Gets the VAT201 Model based on the request model sent through.",
+      "documentationCompleteness": "full",
+      "implementationStatus": "Complete",
+      "typeStatus": "Complete",
+      "schemaStatus": "Complete",
+      "unitTestStatus": "Complete",
+      "contractTestStatus": "Complete",
+      "documentationStatus": "Complete"
+    }
+  ]
+}

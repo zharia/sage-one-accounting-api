@@ -6,6 +6,7 @@ Documentation is a deliverable (spec §19). Structure:
 |---|---|
 | [guide/](./guide/README.md) | **Start here:** what the SDK is, where it came from, who it is for, how it works, why use it |
 | [architecture/](./architecture/overview.md) | Layer model, boundaries, auth, transport, errors, logging, config, domain model, validation, ADRs |
+| [ontology/](./ontology/README.md) | **Formal ontology:** definitions, source evidence, model relationships and semantic verification |
 | [api/](./api/README.md) | Endpoint catalogue, coverage matrix, contract sources, auth/pagination/OData/attachment notes, known limitations |
 | [development/](./development/environment-setup.md) | Environment, Nix, toolchain, build, testing, debugging, releasing, troubleshooting |
 | [integration/](./integration/quick-start.md) | SDK consumer guides: setup, auth, workflows, errors, production |

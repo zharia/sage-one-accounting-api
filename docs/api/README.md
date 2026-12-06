@@ -4,6 +4,7 @@ Everything about the Sage One Accounting API surface as consumed by this SDK.
 
 | Document | Contents |
 |---|---|
+| [Ontology](../ontology/README.md) | Formal definitions and source-grounded semantic model for accounting concepts and Sage representations |
 | [coverage-matrix.md](./coverage-matrix.md) | Per-endpoint progress across 8 dimensions (spec §24) |
 | [endpoint-inventory.md](./endpoint-inventory.md) | Catalogued services and operations |
 | [contract-sources.md](./contract-sources.md) | Where contract data comes from, discovery dates |

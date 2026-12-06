@@ -26,6 +26,7 @@ Numbered ADRs per spec §21. Index below; files live in `../architecture/adr/`.
 | [020](../architecture/adr/ADR-020-mcp-capability-guard.md) | MCP capability guard — trusted context, fail-closed authorization, audit and limits | accepted |
 | [021](../architecture/adr/ADR-021-mcp-controlled-mutations.md) | MCP controlled mutations — prepare/commit lifecycle, server-side authorization, no-blind-retry | accepted |
 | [022](../architecture/adr/ADR-022-mcp-streamable-http-transport.md) | MCP Streamable HTTP — gate in front of the shared factory, server-side principals, application sessions | accepted |
+| [023](../architecture/adr/ADR-023-formal-ontology.md) | Formal ontology and evidence-governed semantics | accepted |
 
 All ADRs above are **accepted**. ADRs 001–015 followed M002 contract
 discovery and M003 core SDK implementation; 016–017 landed during M008
