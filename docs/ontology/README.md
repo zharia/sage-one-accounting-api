@@ -2,11 +2,11 @@
 
 ## Purpose
 
-The ontology is the repository's explicit semantic layer. It exists so that terms, API representations, field structures, relationships, and claims can be inspected and checked rather than inferred informally from names.
+The ontology is the repository's explicit semantic layer for the Sage One Accounting SDK/API (captured public API v2.0.0). It exists so that Sage services, operations, API representations, field structures, relationships and claims can be inspected and checked rather than inferred informally from names. It is deliberately scoped to this API surface; it is not intended to be a universal accounting ontology.
 
 The machine-readable authority is [`contracts/ontology/ontology.json`](../../contracts/ontology/ontology.json). Its JSON Schema is [`ontology.schema.json`](../../contracts/ontology/ontology.schema.json). The ontology covers:
 
-- 25 curated accounting concepts with explicit definitions;
+- 25 supporting accounting concepts used only to interpret concepts and fields exposed by the Sage API (not an exhaustive accounting vocabulary);
 - all 162 services and all 622 operations in the captured endpoint catalogue;
 - all 180 resource models assembled from the base and additive model snapshots;
 - all 22 captured enumerations and their literal values;
@@ -25,7 +25,7 @@ Three kinds of statement are deliberately separated:
 2. **Ontology-defined** — a curated conceptual definition adopted by this SDK. It is explicit and reviewable, but is not represented as a Sage statement.
 3. **Structural** — a fact about the shape of a captured API model, such as a field's type, nullability, collection flag or model reference.
 
-An API model is a representation of a domain concept; it is not automatically identical to that concept. A property called `Customer`, for example, may establish a structural model reference without establishing identity, ownership, lifecycle, legal status or transaction rules.
+A Sage API model is a wire-level representation; it is not automatically identical to a real-world domain concept. Definitions inferred from model field structure and operation usage are marked structurally-defined, not source-defined. A property called `Customer`, for example, may establish a structural model reference without establishing identity, ownership, lifecycle, legal status or transaction rules.
 
 No inference is made from undocumented Sage behaviour. Missing definitions and unresolved model references remain visible in the ontology's unresolved lists and must not be silently filled by implementers.
 
