@@ -20,6 +20,7 @@ type OntologyClass = {
   kind: string;
   definition: string;
   definitionStatus: string;
+  sourceDescription?: string;
   source?: { snapshot?: string; sourceUrl?: string; sourceKind?: string };
   properties?: Property[];
   values?: EnumValue[];
@@ -505,7 +506,25 @@ for (const service of catalogue.services) {
   assert.equal(item.label, service.serviceTitle);
   assert.equal(item.requiresAuthentication, service.requiresAuthentication);
   assert.equal(item.operationCount, service.operationCount);
-  if (service.description) {
+  if (service.description === "This service requires authentication.") {
+    assert.equal(item.sourceDescription, service.description);
+    assert.equal(item.definitionStatus, "structurally-defined");
+    assert.ok(item.definition.includes(service.description));
+    for (const endpoint of catalogue.endpoints.filter(
+      (candidate) => candidate.service === service.serviceId,
+    )) {
+      assert.ok(
+        item.definition.includes(endpoint.route),
+        `Composite service definition omits route ${endpoint.route}`,
+      );
+      if (endpoint.summary && !/no documentation available/i.test(endpoint.summary)) {
+        assert.ok(
+          item.definition.includes(endpoint.summary),
+          `Composite service definition omits operation summary: ${endpoint.id}`,
+        );
+      }
+    }
+  } else if (service.description) {
     assert.equal(item.definition, service.description);
     assert.equal(item.definitionStatus, "source-defined");
   } else {
