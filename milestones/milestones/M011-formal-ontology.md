@@ -47,7 +47,7 @@ Full verification, Node 24 and Node 26 CI jobs, Security and Documentation workf
 - 22 enumerations
 - 2,200 ResourceModel properties
 - 622 API operations
-- 137 operation schema models
+- 137 operation schema-name records
 - 123 operation-schema references explicitly unresolved
 
 Counts are derived from the committed discovery snapshots and checked by the validator. They are not asserted as timeless facts about future Sage API versions.
