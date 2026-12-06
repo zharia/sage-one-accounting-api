@@ -31301,14 +31301,14 @@
     },
     {
       "id": "rel:operation-uses-schema-model",
-      "label": "operation uses schema model",
+      "label": "operation uses schema-name record",
       "domain": [
         "apiOperation"
       ],
       "range": [
         "apiSchemaModel"
       ],
-      "definition": "An operation request or response schema references a wrapper or projection model discovered directly from endpoint schema definitions."
+      "definition": "An operation request or response schema references a non-ResourceModel schema name. Targets are classified as object-schema, primitive, media-type or framework-type; the edge records source linkage, not business equivalence."
     }
   ],
   "serviceModelAssociations": [
