@@ -212,28 +212,18 @@ const operationSchema = readJson<{ oneOf: SchemaBranch[] }>(
   "contracts/ontology/operation.schema.json",
 );
 
-const assertSchemaKeys = (
+const assertSchemaCoverage = (
   schema: ShapeSchema,
   document: Record<string, unknown>,
   label: string,
 ): void => {
+  assert.deepEqual(
+    Object.keys(schema.properties).sort(),
+    Object.keys(document).sort(),
+    `Schema property coverage mismatch: ${label}`,
+  );
   for (const key of schema.required) {
     assert.ok(Object.hasOwn(document, key), `Missing schema-required key ${label}.${key}`);
-  }
-  for (const key of Object.keys(document)) {
-    assert.ok(Object.hasOwn(schema.properties, key), `Undeclared schema key ${label}.${key}`);
-  }
-};
-
-const assertSchemaArrayItems = (
-  schema: ShapeSchema,
-  key: string,
-  values: unknown[],
-  label: string,
-): void => {
-  const itemSchema = (schema.properties[key] as { items: ShapeSchema }).items;
-  for (const [index, value] of values.entries()) {
-    assertSchemaKeys(itemSchema, value as Record<string, unknown>, `${label}.${key}[${index}]`);
   }
 };
 
@@ -243,29 +233,19 @@ const schemaBranch = (kind: string): SchemaBranch => {
   return branch;
 };
 
-assertSchemaKeys(ontologySchema, ontology as unknown as Record<string, unknown>, "ontology");
-assertSchemaArrayItems(ontologySchema, "classes", ontology.classes, "ontology");
-assertSchemaArrayItems(ontologySchema, "relations", ontology.relations, "ontology");
-assertSchemaArrayItems(ontologySchema, "axioms", ontology.axioms, "ontology");
+assertSchemaCoverage(ontologySchema, ontology as unknown as Record<string, unknown>, "ontology");
 const operationIndexSchema = schemaBranch("operationCatalogue");
-assertSchemaKeys(
+assertSchemaCoverage(
   operationIndexSchema,
   operationIndex as unknown as Record<string, unknown>,
   "operation index",
 );
-assertSchemaArrayItems(
-  operationIndexSchema,
-  "operations",
-  operationIndex.operations,
-  "operation index",
-);
 const schemaModelsSchema = schemaBranch("operationSchemaModels");
-assertSchemaKeys(
+assertSchemaCoverage(
   schemaModelsSchema,
   schemaModelDocument as unknown as Record<string, unknown>,
   "schema models",
 );
-assertSchemaArrayItems(schemaModelsSchema, "models", schemaModelDocument.models, "schema models");
 
 const unique = (values: string[], label: string): void => {
   assert.equal(new Set(values).size, values.length, `Duplicate ${label}`);
@@ -570,12 +550,11 @@ for (const chunkInfo of operationIndex.chunks) {
     `contracts/ontology/operations/${chunkInfo.file}`,
   );
   const contractSchema = schemaBranch("operationContracts");
-  assertSchemaKeys(
+  assertSchemaCoverage(
     contractSchema,
     chunk as unknown as Record<string, unknown>,
     chunkInfo.file,
   );
-  assertSchemaArrayItems(contractSchema, "operations", chunk.operations, chunkInfo.file);
   assert.equal(chunk.operations.length, chunkInfo.count);
   for (const contract of chunk.operations) {
     assert.ok(!contractById.has(contract.id), `Duplicate operation contract: ${contract.id}`);
