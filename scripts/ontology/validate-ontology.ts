@@ -25,7 +25,7 @@ for (const item of classes) {
 }
 for (const relation of ontology.relations) {
   for (const kind of [...relation.domain, ...relation.range]) {
-    assert.ok(["accountingConcept", "apiService", "resourceModel", "enumeration", "property"].includes(kind), `Invalid relation kind ${kind} in ${relation.id}`);
+    assert.ok(["accountingConcept", "apiService", "resourceModel", "enumeration", "property", "sage:resourceModel", "sage:enum"].includes(kind), `Invalid relation kind ${kind} in ${relation.id}`);
   }
 }
 const modelClasses = classes.filter((item) => item.kind === "resourceModel");
