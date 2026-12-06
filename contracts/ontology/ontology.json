@@ -37743,574 +37743,464 @@
   ],
   "serviceModelAssociations": [
     {
-      "serviceId": "Account",
       "serviceClass": "sage:service/Account",
-      "modelClass": "sage:model/Account",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/Account"
     },
     {
-      "serviceId": "AccountantNote",
+      "serviceClass": "sage:service/AccountantEvent",
+      "modelClass": "sage:model/AccountantEvent"
+    },
+    {
       "serviceClass": "sage:service/AccountantNote",
-      "modelClass": "sage:model/AccountantNote",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AccountantNote"
     },
     {
-      "serviceId": "AccountantTask",
       "serviceClass": "sage:service/AccountantTask",
-      "modelClass": "sage:model/AccountantTask",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AccountantTask"
     },
     {
-      "serviceId": "AccountantTaskRecurrence",
       "serviceClass": "sage:service/AccountantTaskRecurrence",
-      "modelClass": "sage:model/AccountantTaskRecurrence",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AccountantTaskRecurrence"
     },
     {
-      "serviceId": "AccountBalance",
       "serviceClass": "sage:service/AccountBalance",
-      "modelClass": "sage:model/AccountBalance",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AccountBalance"
     },
     {
-      "serviceId": "AccountCategory",
       "serviceClass": "sage:service/AccountCategory",
-      "modelClass": "sage:model/AccountCategory",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AccountCategory"
     },
     {
-      "serviceId": "AccountNote",
       "serviceClass": "sage:service/AccountNote",
-      "modelClass": "sage:model/AccountNote",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AccountNote"
     },
     {
-      "serviceId": "AccountOpeningBalance",
       "serviceClass": "sage:service/AccountOpeningBalance",
-      "modelClass": "sage:model/AccountOpeningBalance",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AccountOpeningBalance"
     },
     {
-      "serviceId": "AccountPayment",
       "serviceClass": "sage:service/AccountPayment",
-      "modelClass": "sage:model/AccountPayment",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AccountPayment"
     },
     {
-      "serviceId": "AccountReceipt",
       "serviceClass": "sage:service/AccountReceipt",
-      "modelClass": "sage:model/AccountReceipt",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AccountReceipt"
     },
     {
-      "serviceId": "AdditionalItemPrice",
       "serviceClass": "sage:service/AdditionalItemPrice",
-      "modelClass": "sage:model/AdditionalItemPrice",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AdditionalItemPrice"
     },
     {
-      "serviceId": "AdditionalPriceList",
       "serviceClass": "sage:service/AdditionalPriceList",
-      "modelClass": "sage:model/AdditionalPriceList",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AdditionalPriceList"
     },
     {
-      "serviceId": "Allocation",
       "serviceClass": "sage:service/Allocation",
-      "modelClass": "sage:model/Allocation",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/Allocation"
     },
     {
-      "serviceId": "AnalysisCategory",
       "serviceClass": "sage:service/AnalysisCategory",
-      "modelClass": "sage:model/AnalysisCategory",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AnalysisCategory"
     },
     {
-      "serviceId": "AnalysisType",
       "serviceClass": "sage:service/AnalysisType",
-      "modelClass": "sage:model/AnalysisType",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AnalysisType"
     },
     {
-      "serviceId": "Asset",
       "serviceClass": "sage:service/Asset",
-      "modelClass": "sage:model/Asset",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/Asset"
     },
     {
-      "serviceId": "AssetCategory",
       "serviceClass": "sage:service/AssetCategory",
-      "modelClass": "sage:model/AssetCategory",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AssetCategory"
     },
     {
-      "serviceId": "AssetLocation",
       "serviceClass": "sage:service/AssetLocation",
-      "modelClass": "sage:model/AssetLocation",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AssetLocation"
     },
     {
-      "serviceId": "AssetNote",
       "serviceClass": "sage:service/AssetNote",
-      "modelClass": "sage:model/AssetNote",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/AssetNote"
     },
     {
-      "serviceId": "Attachment",
       "serviceClass": "sage:service/Attachment",
-      "modelClass": "sage:model/Attachment",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/Attachment"
     },
     {
-      "serviceId": "BankAccount",
       "serviceClass": "sage:service/BankAccount",
-      "modelClass": "sage:model/BankAccount",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/BankAccount"
     },
     {
-      "serviceId": "BankAccountCategory",
       "serviceClass": "sage:service/BankAccountCategory",
-      "modelClass": "sage:model/BankAccountCategory",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/BankAccountCategory"
     },
     {
-      "serviceId": "BankAccountNote",
       "serviceClass": "sage:service/BankAccountNote",
-      "modelClass": "sage:model/BankAccountNote",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/BankAccountNote"
     },
     {
-      "serviceId": "BankAccountOpeningBalance",
       "serviceClass": "sage:service/BankAccountOpeningBalance",
-      "modelClass": "sage:model/BankAccountOpeningBalance",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/BankAccountOpeningBalance"
     },
     {
-      "serviceId": "BankImportMapping",
+      "serviceClass": "sage:service/BankAccountTransactionListing",
+      "modelClass": "sage:model/BankAccountTransactionListing"
+    },
+    {
       "serviceClass": "sage:service/BankImportMapping",
-      "modelClass": "sage:model/BankImportMapping",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/BankImportMapping"
     },
     {
-      "serviceId": "BASReport",
+      "serviceClass": "sage:service/BankStatementTransaction",
+      "modelClass": "sage:model/BankStatementTransaction"
+    },
+    {
       "serviceClass": "sage:service/BASReport",
-      "modelClass": "sage:model/BASReport",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/BASReport"
     },
     {
-      "serviceId": "Budget",
       "serviceClass": "sage:service/Budget",
-      "modelClass": "sage:model/Budget",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/Budget"
     },
     {
-      "serviceId": "City",
+      "serviceClass": "sage:service/CashMovement",
+      "modelClass": "sage:model/CashMovement"
+    },
+    {
       "serviceClass": "sage:service/City",
-      "modelClass": "sage:model/City",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/City"
     },
     {
-      "serviceId": "Company",
       "serviceClass": "sage:service/Company",
-      "modelClass": "sage:model/Company",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/Company"
     },
     {
-      "serviceId": "CompanyEntityType",
       "serviceClass": "sage:service/CompanyEntityType",
-      "modelClass": "sage:model/CompanyEntityType",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/CompanyEntityType"
     },
     {
-      "serviceId": "CompanyNote",
       "serviceClass": "sage:service/CompanyNote",
-      "modelClass": "sage:model/CompanyNote",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/CompanyNote"
     },
     {
-      "serviceId": "CRMActivity",
       "serviceClass": "sage:service/CRMActivity",
-      "modelClass": "sage:model/CRMActivity",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/CRMActivity"
     },
     {
-      "serviceId": "CRMActivityCategory",
       "serviceClass": "sage:service/CRMActivityCategory",
-      "modelClass": "sage:model/CRMActivityCategory",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/CRMActivityCategory"
     },
     {
-      "serviceId": "Customer",
       "serviceClass": "sage:service/Customer",
-      "modelClass": "sage:model/Customer",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/Customer"
     },
     {
-      "serviceId": "CustomerAdditionalContactDetail",
       "serviceClass": "sage:service/CustomerAdditionalContactDetail",
-      "modelClass": "sage:model/CustomerAdditionalContactDetail",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/CustomerAdditionalContactDetail"
     },
     {
-      "serviceId": "CustomerAdjustment",
       "serviceClass": "sage:service/CustomerAdjustment",
-      "modelClass": "sage:model/CustomerAdjustment",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/CustomerAdjustment"
     },
     {
-      "serviceId": "CustomerAgeing",
       "serviceClass": "sage:service/CustomerAgeing",
-      "modelClass": "sage:model/CustomerAgeing",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/CustomerAgeing"
     },
     {
-      "serviceId": "CustomerCategory",
       "serviceClass": "sage:service/CustomerCategory",
-      "modelClass": "sage:model/CustomerCategory",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/CustomerCategory"
     },
     {
-      "serviceId": "CustomerNote",
       "serviceClass": "sage:service/CustomerNote",
-      "modelClass": "sage:model/CustomerNote",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/CustomerNote"
     },
     {
-      "serviceId": "CustomerOpeningBalance",
       "serviceClass": "sage:service/CustomerOpeningBalance",
-      "modelClass": "sage:model/CustomerOpeningBalance",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/CustomerOpeningBalance"
     },
     {
-      "serviceId": "CustomerReceipt",
       "serviceClass": "sage:service/CustomerReceipt",
-      "modelClass": "sage:model/CustomerReceipt",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/CustomerReceipt"
     },
     {
-      "serviceId": "CustomerReturn",
       "serviceClass": "sage:service/CustomerReturn",
-      "modelClass": "sage:model/CustomerReturn",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/CustomerReturn"
     },
     {
-      "serviceId": "CustomerStatement",
+      "serviceClass": "sage:service/CustomerSalesHistory",
+      "modelClass": "sage:model/CustomerSalesHistory"
+    },
+    {
       "serviceClass": "sage:service/CustomerStatement",
-      "modelClass": "sage:model/CustomerStatement",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/CustomerStatement"
     },
     {
-      "serviceId": "CustomerWriteOff",
       "serviceClass": "sage:service/CustomerWriteOff",
-      "modelClass": "sage:model/CustomerWriteOff",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/CustomerWriteOff"
     },
     {
-      "serviceId": "DateFormat",
       "serviceClass": "sage:service/DateFormat",
-      "modelClass": "sage:model/DateFormat",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/DateFormat"
     },
     {
-      "serviceId": "DeveloperData",
+      "serviceClass": "sage:service/DetailedLedgerTransaction",
+      "modelClass": "sage:model/DetailedLedgerTransaction"
+    },
+    {
       "serviceClass": "sage:service/DeveloperData",
-      "modelClass": "sage:model/DeveloperData",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/DeveloperData"
     },
     {
-      "serviceId": "DocumentHeaderNote",
       "serviceClass": "sage:service/DocumentHeaderNote",
-      "modelClass": "sage:model/DocumentHeaderNote",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/DocumentHeaderNote"
     },
     {
-      "serviceId": "DocumentMessage",
+      "serviceClass": "sage:service/DocumentHistory",
+      "modelClass": "sage:model/DocumentHistory"
+    },
+    {
       "serviceClass": "sage:service/DocumentMessage",
-      "modelClass": "sage:model/DocumentMessage",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/DocumentMessage"
     },
     {
-      "serviceId": "DocumentNumber",
       "serviceClass": "sage:service/DocumentNumber",
-      "modelClass": "sage:model/DocumentNumber",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/DocumentNumber"
     },
     {
-      "serviceId": "EmailSignatureTemplate",
       "serviceClass": "sage:service/EmailSignatureTemplate",
-      "modelClass": "sage:model/EmailSignatureTemplate",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/EmailSignatureTemplate"
     },
     {
-      "serviceId": "FinancialYear",
+      "serviceClass": "sage:service/EmailTemplatePlaceHolder",
+      "modelClass": "sage:model/EmailTemplatePlaceHolder"
+    },
+    {
       "serviceClass": "sage:service/FinancialYear",
-      "modelClass": "sage:model/FinancialYear",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/FinancialYear"
     },
     {
-      "serviceId": "IncomeVsExpense",
       "serviceClass": "sage:service/IncomeVsExpense",
-      "modelClass": "sage:model/IncomeVsExpense",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/IncomeVsExpense"
     },
     {
-      "serviceId": "Item",
       "serviceClass": "sage:service/Item",
-      "modelClass": "sage:model/Item",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/Item"
     },
     {
-      "serviceId": "ItemAdjustment",
       "serviceClass": "sage:service/ItemAdjustment",
-      "modelClass": "sage:model/ItemAdjustment",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/ItemAdjustment"
     },
     {
-      "serviceId": "ItemBundle",
       "serviceClass": "sage:service/ItemBundle",
-      "modelClass": "sage:model/ItemBundle",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/ItemBundle"
     },
     {
-      "serviceId": "ItemCategory",
       "serviceClass": "sage:service/ItemCategory",
-      "modelClass": "sage:model/ItemCategory",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/ItemCategory"
     },
     {
-      "serviceId": "ItemNote",
+      "serviceClass": "sage:service/ItemMovement",
+      "modelClass": "sage:model/ItemMovement"
+    },
+    {
       "serviceClass": "sage:service/ItemNote",
-      "modelClass": "sage:model/ItemNote",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/ItemNote"
     },
     {
-      "serviceId": "ItemOpeningBalance",
       "serviceClass": "sage:service/ItemOpeningBalance",
-      "modelClass": "sage:model/ItemOpeningBalance",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/ItemOpeningBalance"
     },
     {
-      "serviceId": "ItemReportGroup",
       "serviceClass": "sage:service/ItemReportGroup",
-      "modelClass": "sage:model/ItemReportGroup",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/ItemReportGroup"
     },
     {
-      "serviceId": "JournalEntry",
       "serviceClass": "sage:service/JournalEntry",
-      "modelClass": "sage:model/JournalEntry",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/JournalEntry"
     },
     {
-      "serviceId": "OutstandingSupplierDocument",
+      "serviceClass": "sage:service/OutstandingCustomerDocument",
+      "modelClass": "sage:model/OutstandingCustomerDocument"
+    },
+    {
       "serviceClass": "sage:service/OutstandingSupplierDocument",
-      "modelClass": "sage:model/OutstandingSupplierDocument",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/OutstandingSupplierDocument"
     },
     {
-      "serviceId": "ProcessBankAndCreditCardMapping",
       "serviceClass": "sage:service/ProcessBankAndCreditCardMapping",
-      "modelClass": "sage:model/ProcessBankAndCreditCardMapping",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/ProcessBankAndCreditCardMapping"
     },
     {
-      "serviceId": "PurchaseOrder",
       "serviceClass": "sage:service/PurchaseOrder",
-      "modelClass": "sage:model/PurchaseOrder",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/PurchaseOrder"
     },
     {
-      "serviceId": "PurchasesByItem",
       "serviceClass": "sage:service/PurchasesByItem",
-      "modelClass": "sage:model/PurchasesByItem",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/PurchasesByItem"
     },
     {
-      "serviceId": "Quote",
       "serviceClass": "sage:service/Quote",
-      "modelClass": "sage:model/Quote",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/Quote"
     },
     {
-      "serviceId": "RecurringInvoice",
       "serviceClass": "sage:service/RecurringInvoice",
-      "modelClass": "sage:model/RecurringInvoice",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/RecurringInvoice"
     },
     {
-      "serviceId": "RecurringJournal",
       "serviceClass": "sage:service/RecurringJournal",
-      "modelClass": "sage:model/RecurringJournal",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/RecurringJournal"
     },
     {
-      "serviceId": "SalesBySalesRepresentative",
+      "serviceClass": "sage:service/ReportingGroup",
+      "modelClass": "sage:model/ReportingGroup"
+    },
+    {
+      "serviceClass": "sage:service/SalesByItem",
+      "modelClass": "sage:model/SalesByItem"
+    },
+    {
       "serviceClass": "sage:service/SalesBySalesRepresentative",
-      "modelClass": "sage:model/SalesBySalesRepresentative",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SalesBySalesRepresentative"
     },
     {
-      "serviceId": "SalesOrder",
       "serviceClass": "sage:service/SalesOrder",
-      "modelClass": "sage:model/SalesOrder",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SalesOrder"
     },
     {
-      "serviceId": "SalesRepresentative",
       "serviceClass": "sage:service/SalesRepresentative",
-      "modelClass": "sage:model/SalesRepresentative",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SalesRepresentative"
     },
     {
-      "serviceId": "SalesRepresentativeNote",
       "serviceClass": "sage:service/SalesRepresentativeNote",
-      "modelClass": "sage:model/SalesRepresentativeNote",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SalesRepresentativeNote"
     },
     {
-      "serviceId": "SecretarialCompanyRole",
+      "serviceClass": "sage:service/ScheduleFrequency",
+      "modelClass": "sage:model/ScheduleFrequency"
+    },
+    {
       "serviceClass": "sage:service/SecretarialCompanyRole",
-      "modelClass": "sage:model/SecretarialCompanyRole",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SecretarialCompanyRole"
     },
     {
-      "serviceId": "SecretarialShareClass",
       "serviceClass": "sage:service/SecretarialShareClass",
-      "modelClass": "sage:model/SecretarialShareClass",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SecretarialShareClass"
     },
     {
-      "serviceId": "SecretarialShareholder",
       "serviceClass": "sage:service/SecretarialShareholder",
-      "modelClass": "sage:model/SecretarialShareholder",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SecretarialShareholder"
     },
     {
-      "serviceId": "Supplier",
+      "serviceClass": "sage:service/SecretarialStakeHolder",
+      "modelClass": "sage:model/SecretarialStakeHolder"
+    },
+    {
       "serviceClass": "sage:service/Supplier",
-      "modelClass": "sage:model/Supplier",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/Supplier"
     },
     {
-      "serviceId": "SupplierAdditionalContactDetail",
       "serviceClass": "sage:service/SupplierAdditionalContactDetail",
-      "modelClass": "sage:model/SupplierAdditionalContactDetail",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SupplierAdditionalContactDetail"
     },
     {
-      "serviceId": "SupplierAdjustment",
       "serviceClass": "sage:service/SupplierAdjustment",
-      "modelClass": "sage:model/SupplierAdjustment",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SupplierAdjustment"
     },
     {
-      "serviceId": "SupplierAgeing",
       "serviceClass": "sage:service/SupplierAgeing",
-      "modelClass": "sage:model/SupplierAgeing",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SupplierAgeing"
     },
     {
-      "serviceId": "SupplierBankDetail",
       "serviceClass": "sage:service/SupplierBankDetail",
-      "modelClass": "sage:model/SupplierBankDetail",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SupplierBankDetail"
     },
     {
-      "serviceId": "SupplierCategory",
       "serviceClass": "sage:service/SupplierCategory",
-      "modelClass": "sage:model/SupplierCategory",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SupplierCategory"
     },
     {
-      "serviceId": "SupplierInvoice",
       "serviceClass": "sage:service/SupplierInvoice",
-      "modelClass": "sage:model/SupplierInvoice",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SupplierInvoice"
     },
     {
-      "serviceId": "SupplierNote",
       "serviceClass": "sage:service/SupplierNote",
-      "modelClass": "sage:model/SupplierNote",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SupplierNote"
     },
     {
-      "serviceId": "SupplierOpeningBalance",
       "serviceClass": "sage:service/SupplierOpeningBalance",
-      "modelClass": "sage:model/SupplierOpeningBalance",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SupplierOpeningBalance"
     },
     {
-      "serviceId": "SupplierPayment",
       "serviceClass": "sage:service/SupplierPayment",
-      "modelClass": "sage:model/SupplierPayment",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SupplierPayment"
     },
     {
-      "serviceId": "SupplierReturn",
+      "serviceClass": "sage:service/SupplierPurchaseHistory",
+      "modelClass": "sage:model/SupplierPurchaseHistory"
+    },
+    {
       "serviceClass": "sage:service/SupplierReturn",
-      "modelClass": "sage:model/SupplierReturn",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/SupplierReturn"
     },
     {
-      "serviceId": "TaxAdjustment",
+      "serviceClass": "sage:service/SupplierStatement",
+      "modelClass": "sage:model/SupplierStatement"
+    },
+    {
       "serviceClass": "sage:service/TaxAdjustment",
-      "modelClass": "sage:model/TaxAdjustment",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/TaxAdjustment"
     },
     {
-      "serviceId": "TaxInvoice",
       "serviceClass": "sage:service/TaxInvoice",
-      "modelClass": "sage:model/TaxInvoice",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/TaxInvoice"
     },
     {
-      "serviceId": "TaxPeriod",
       "serviceClass": "sage:service/TaxPeriod",
-      "modelClass": "sage:model/TaxPeriod",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/TaxPeriod"
     },
     {
-      "serviceId": "TaxRateAdjustment",
       "serviceClass": "sage:service/TaxRateAdjustment",
-      "modelClass": "sage:model/TaxRateAdjustment",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/TaxRateAdjustment"
     },
     {
-      "serviceId": "TaxType",
       "serviceClass": "sage:service/TaxType",
-      "modelClass": "sage:model/TaxType",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/TaxType"
     },
     {
-      "serviceId": "TimeTrackingExpense",
       "serviceClass": "sage:service/TimeTrackingExpense",
-      "modelClass": "sage:model/TimeTrackingExpense",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/TimeTrackingExpense"
     },
     {
-      "serviceId": "TimeTrackingProject",
       "serviceClass": "sage:service/TimeTrackingProject",
-      "modelClass": "sage:model/TimeTrackingProject",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/TimeTrackingProject"
     },
     {
-      "serviceId": "TimeTrackingTask",
       "serviceClass": "sage:service/TimeTrackingTask",
-      "modelClass": "sage:model/TimeTrackingTask",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/TimeTrackingTask"
     },
     {
-      "serviceId": "TimeTrackingTimesheet",
       "serviceClass": "sage:service/TimeTrackingTimesheet",
-      "modelClass": "sage:model/TimeTrackingTimesheet",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/TimeTrackingTimesheet"
     },
     {
-      "serviceId": "TimeTrackingUser",
       "serviceClass": "sage:service/TimeTrackingUser",
-      "modelClass": "sage:model/TimeTrackingUser",
-      "relation": "rel:service-exposes-model"
+      "modelClass": "sage:model/TimeTrackingUser"
+    },
+    {
+      "serviceClass": "sage:service/TopCustomersBySales",
+      "modelClass": "sage:model/TopCustomersBySales"
+    },
+    {
+      "serviceClass": "sage:service/TopSuppliersByPurchases",
+      "modelClass": "sage:model/TopSuppliersByPurchases"
+    },
+    {
+      "serviceClass": "sage:service/TrialBalanceExportMapping",
+      "modelClass": "sage:model/TrialBalanceExportMapping"
+    },
+    {
+      "serviceClass": "sage:service/UserDefinedField",
+      "modelClass": "sage:model/UserDefinedField"
     }
   ],
   "unresolvedModelReferences": [
