@@ -31298,6 +31298,17 @@
         "enumeration"
       ],
       "definition": "An operation schema field references a captured enumeration."
+    },
+    {
+      "id": "rel:operation-uses-schema-model",
+      "label": "operation uses schema model",
+      "domain": [
+        "apiOperation"
+      ],
+      "range": [
+        "apiSchemaModel"
+      ],
+      "definition": "An operation request or response schema references a wrapper or projection model discovered directly from endpoint schema definitions."
     }
   ],
   "serviceModelAssociations": [
@@ -32002,7 +32013,12 @@
     "modelReferenceCount": 90,
     "enumReferenceCount": 24,
     "operationCount": 622,
-    "operationClassCount": 622
+    "operationClassCount": 622,
+    "schemaModelCount": 137,
+    "operationModelReferenceCount": 1153,
+    "operationEnumReferenceCount": 123,
+    "operationSchemaModelReferenceCount": 263,
+    "unresolvedOperationReferenceCount": 123
   },
   "modelReferenceEdges": [
     {
@@ -32658,7 +32674,10 @@
     "operationReferenceStatistics": {
       "modelReferenceCount": 1153,
       "enumReferenceCount": 123,
-      "unresolvedReferenceCount": 386
-    }
+      "schemaModelReferenceCount": 263,
+      "unresolvedReferenceCount": 123
+    },
+    "schemaModels": "operations/schema-models.json",
+    "schemaModelCount": 137
   }
 }
