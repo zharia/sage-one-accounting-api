@@ -93,7 +93,7 @@ Coverage spans the principal accounting and business domains:
 
 The API documentation itself is not uniformly complete: the coverage catalogue records 552 fully documented, 56 partially documented, 8 experimental and 6 without model documentation. These distinctions are retained in the [coverage matrix](./docs/api/coverage-matrix.md), rather than being hidden behind the implementation-coverage figure.
 
-**Explore:** [Detailed API coverage matrix](./docs/api/coverage-matrix.md) · [Known API limitations](./docs/api/known-limitations.md)
+**Explore:** [Formal ontology](./docs/ontology/README.md) · [Detailed API coverage matrix](./docs/api/coverage-matrix.md) · [Known API limitations](./docs/api/known-limitations.md)
 
 ## Install
 
