@@ -31232,6 +31232,28 @@
         "accountingConcept"
       ],
       "definition": "An accounting record is assigned to a reporting period."
+    },
+    {
+      "id": "rel:service-has-operation",
+      "label": "service has operation",
+      "domain": [
+        "apiService"
+      ],
+      "range": [
+        "apiOperation"
+      ],
+      "definition": "An endpoint catalogue entry is assigned to the named service."
+    },
+    {
+      "id": "rel:operation-targets-resource",
+      "label": "operation targets resource",
+      "domain": [
+        "apiOperation"
+      ],
+      "range": [
+        "resourceModel"
+      ],
+      "definition": "The endpoint catalogue associates an operation with a resource model by its resource field. This is a structural catalogue association."
     }
   ],
   "serviceModelAssociations": [
@@ -31934,7 +31956,9 @@
     "unresolvedModelReferenceCount": 11,
     "enumCount": 22,
     "modelReferenceCount": 90,
-    "enumReferenceCount": 24
+    "enumReferenceCount": 24,
+    "operationCount": 622,
+    "operationClassCount": 622
   },
   "modelReferenceEdges": [
     {
@@ -32571,5 +32595,21 @@
       "object": "acct:accounting-period",
       "evidence": "ontology-defined"
     }
-  ]
+  ],
+  "operationCatalog": {
+    "index": "operations/index.json",
+    "schema": "operation.schema.json",
+    "count": 622,
+    "termIdPattern": "sage:operation/{endpointId}",
+    "contractChunks": [
+      "operations-001.json",
+      "operations-002.json",
+      "operations-003.json",
+      "operations-004.json",
+      "operations-005.json",
+      "operations-006.json",
+      "operations-007.json"
+    ],
+    "sampleJsonPolicy": "Excluded from the ontology because Sage sample payloads are illustrative, not normative model definitions."
+  }
 }
