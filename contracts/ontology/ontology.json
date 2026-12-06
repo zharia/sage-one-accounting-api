@@ -31276,6 +31276,28 @@
         "resourceModel"
       ],
       "definition": "A resource grouping has an exact-name captured Sage resource model; absent exact-name matches remain unlinked."
+    },
+    {
+      "id": "rel:operation-uses-model",
+      "label": "operation uses model",
+      "domain": [
+        "apiOperation"
+      ],
+      "range": [
+        "resourceModel"
+      ],
+      "definition": "An operation request or response schema names a captured resource model."
+    },
+    {
+      "id": "rel:operation-uses-enum",
+      "label": "operation uses enumeration",
+      "domain": [
+        "apiOperation"
+      ],
+      "range": [
+        "enumeration"
+      ],
+      "definition": "An operation schema field references a captured enumeration."
     }
   ],
   "serviceModelAssociations": [
@@ -32632,6 +32654,11 @@
       "operations-006.json",
       "operations-007.json"
     ],
-    "sampleJsonPolicy": "Excluded from the ontology because Sage sample payloads are illustrative, not normative model definitions."
+    "sampleJsonPolicy": "Excluded from the ontology because Sage sample payloads are illustrative, not normative model definitions.",
+    "operationReferenceStatistics": {
+      "modelReferenceCount": 1153,
+      "enumReferenceCount": 123,
+      "unresolvedReferenceCount": 386
+    }
   }
 }
