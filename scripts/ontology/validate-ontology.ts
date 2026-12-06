@@ -253,7 +253,12 @@ assertSchemaKeys(
   operationIndex as unknown as Record<string, unknown>,
   "operation index",
 );
-assertSchemaArrayItems(operationIndexSchema, "operations", operationIndex.operations, "operation index");
+assertSchemaArrayItems(
+  operationIndexSchema,
+  "operations",
+  operationIndex.operations,
+  "operation index",
+);
 const schemaModelsSchema = schemaBranch("operationSchemaModels");
 assertSchemaKeys(
   schemaModelsSchema,
