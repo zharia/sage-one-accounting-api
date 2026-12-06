@@ -16,7 +16,13 @@
         "resourceTerms",
         "resourceOperationEdges",
         "resourceModelEdges",
-        "chunks"
+        "chunks",
+        "schemaModels",
+        "operationModelReferenceEdges",
+        "operationEnumReferenceEdges",
+        "operationSchemaModelEdges",
+        "unresolvedOperationReferences",
+        "operationReferenceStatistics"
       ],
       "properties": {
         "schemaVersion": {
@@ -144,6 +150,103 @@
               "count"
             ]
           }
+        },
+        "schemaModels": {
+          "type": "object",
+          "required": [
+            "file",
+            "count",
+            "ids"
+          ],
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "operationModelReferenceEdges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "slot",
+              "target"
+            ]
+          }
+        },
+        "operationEnumReferenceEdges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "slot",
+              "target"
+            ]
+          }
+        },
+        "operationSchemaModelEdges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "slot",
+              "target"
+            ]
+          }
+        },
+        "unresolvedOperationReferences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "slot",
+              "name",
+              "reason"
+            ]
+          }
+        },
+        "operationReferenceStatistics": {
+          "type": "object",
+          "required": [
+            "modelReferenceCount",
+            "enumReferenceCount",
+            "schemaModelReferenceCount",
+            "unresolvedReferenceCount"
+          ],
+          "properties": {
+            "modelReferenceCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "enumReferenceCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "schemaModelReferenceCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unresolvedReferenceCount": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": true
         }
       },
       "additionalProperties": true
