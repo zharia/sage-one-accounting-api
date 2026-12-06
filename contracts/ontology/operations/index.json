@@ -17721,6 +17721,10 @@
       "modelClass": "sage:model/AccountReceipt"
     },
     {
+      "resourceClass": "sage:resource/AccountantEvent",
+      "modelClass": "sage:model/AccountantEvent"
+    },
+    {
       "resourceClass": "sage:resource/AccountantNote",
       "modelClass": "sage:model/AccountantNote"
     },
@@ -17797,6 +17801,10 @@
       "modelClass": "sage:model/BankImportMapping"
     },
     {
+      "resourceClass": "sage:resource/BankStatementTransaction",
+      "modelClass": "sage:model/BankStatementTransaction"
+    },
+    {
       "resourceClass": "sage:resource/Budget",
       "modelClass": "sage:model/Budget"
     },
@@ -17807,6 +17815,10 @@
     {
       "resourceClass": "sage:resource/CRMActivityCategory",
       "modelClass": "sage:model/CRMActivityCategory"
+    },
+    {
+      "resourceClass": "sage:resource/CashMovement",
+      "modelClass": "sage:model/CashMovement"
     },
     {
       "resourceClass": "sage:resource/City",
@@ -17861,6 +17873,10 @@
       "modelClass": "sage:model/CustomerReturn"
     },
     {
+      "resourceClass": "sage:resource/CustomerSalesHistory",
+      "modelClass": "sage:model/CustomerSalesHistory"
+    },
+    {
       "resourceClass": "sage:resource/CustomerStatement",
       "modelClass": "sage:model/CustomerStatement"
     },
@@ -17891,6 +17907,10 @@
     {
       "resourceClass": "sage:resource/EmailSignatureTemplate",
       "modelClass": "sage:model/EmailSignatureTemplate"
+    },
+    {
+      "resourceClass": "sage:resource/EmailTemplatePlaceHolder",
+      "modelClass": "sage:model/EmailTemplatePlaceHolder"
     },
     {
       "resourceClass": "sage:resource/FinancialYear",
@@ -17933,6 +17953,10 @@
       "modelClass": "sage:model/JournalEntry"
     },
     {
+      "resourceClass": "sage:resource/OutstandingCustomerDocument",
+      "modelClass": "sage:model/OutstandingCustomerDocument"
+    },
+    {
       "resourceClass": "sage:resource/OutstandingSupplierDocument",
       "modelClass": "sage:model/OutstandingSupplierDocument"
     },
@@ -17961,6 +17985,14 @@
       "modelClass": "sage:model/RecurringJournal"
     },
     {
+      "resourceClass": "sage:resource/ReportingGroup",
+      "modelClass": "sage:model/ReportingGroup"
+    },
+    {
+      "resourceClass": "sage:resource/SalesByItem",
+      "modelClass": "sage:model/SalesByItem"
+    },
+    {
       "resourceClass": "sage:resource/SalesBySalesRepresentative",
       "modelClass": "sage:model/SalesBySalesRepresentative"
     },
@@ -17977,6 +18009,10 @@
       "modelClass": "sage:model/SalesRepresentativeNote"
     },
     {
+      "resourceClass": "sage:resource/ScheduleFrequency",
+      "modelClass": "sage:model/ScheduleFrequency"
+    },
+    {
       "resourceClass": "sage:resource/SecretarialCompanyRole",
       "modelClass": "sage:model/SecretarialCompanyRole"
     },
@@ -17987,6 +18023,10 @@
     {
       "resourceClass": "sage:resource/SecretarialShareholder",
       "modelClass": "sage:model/SecretarialShareholder"
+    },
+    {
+      "resourceClass": "sage:resource/SecretarialStakeHolder",
+      "modelClass": "sage:model/SecretarialStakeHolder"
     },
     {
       "resourceClass": "sage:resource/Supplier",
@@ -18029,8 +18069,16 @@
       "modelClass": "sage:model/SupplierPayment"
     },
     {
+      "resourceClass": "sage:resource/SupplierPurchaseHistory",
+      "modelClass": "sage:model/SupplierPurchaseHistory"
+    },
+    {
       "resourceClass": "sage:resource/SupplierReturn",
       "modelClass": "sage:model/SupplierReturn"
+    },
+    {
+      "resourceClass": "sage:resource/SupplierStatement",
+      "modelClass": "sage:model/SupplierStatement"
     },
     {
       "resourceClass": "sage:resource/TaxAdjustment",
@@ -18071,6 +18119,22 @@
     {
       "resourceClass": "sage:resource/TimeTrackingUser",
       "modelClass": "sage:model/TimeTrackingUser"
+    },
+    {
+      "resourceClass": "sage:resource/TopCustomersBySales",
+      "modelClass": "sage:model/TopCustomersBySales"
+    },
+    {
+      "resourceClass": "sage:resource/TopSuppliersByPurchases",
+      "modelClass": "sage:model/TopSuppliersByPurchases"
+    },
+    {
+      "resourceClass": "sage:resource/TrialBalanceExportMapping",
+      "modelClass": "sage:model/TrialBalanceExportMapping"
+    },
+    {
+      "resourceClass": "sage:resource/UserDefinedField",
+      "modelClass": "sage:model/UserDefinedField"
     }
   ],
   "operationModelReferenceEdges": [
