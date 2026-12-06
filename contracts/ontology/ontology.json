@@ -34113,6 +34113,186 @@
           "description": ""
         }
       ]
+    },
+    {
+      "id": "sage:model/DocumentUserDefinedField",
+      "label": "DocumentUserDefinedField",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 8 captured fields (ID, DocumentTypeId, TextField1, TextField2, TextField3, DateField1, DateField2, DateField3). Sage API response item returned by GET /DocumentUserDefinedFields/Get. The public response example exposes an identifier, document-type identifier, three text slots and three date-named slots. The sample serializes the date-named slots as strings, so that observed wire representation is retained. The model is structurally-defined from the public endpoint documentation, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-DocumentUserDefinedFields-Get"
+      },
+      "properties": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DocumentTypeId",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "TextField1",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "TextField2",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "TextField3",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DateField1",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DateField2",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DateField3",
+          "type": "string",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "sage:model/TimeTrackingSummaryEntry",
+      "label": "TimeTrackingSummaryEntry",
+      "kind": "resourceModel",
+      "definition": "Sage One Accounting API model with 6 captured fields (BillableHours, NonBillableHours, DayPart, MonthWeekPart, YearPart, Date). Sage API response item referenced as TimeTrackingSummaryEntry by the operation contract. The public method page labels the response resource Time Tracking Project Summary and documents billable/non-billable hours, day/month-week/year grouping values and a nullable date. The naming discrepancy is preserved as source provenance rather than normalized away. The model is structurally-defined from the public endpoint documentation, not from a separately retrievable ResourceModel page.",
+      "definitionStatus": "structurally-defined",
+      "source": {
+        "snapshot": "model-extensions.json",
+        "sourceUrl": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-TimeTrackingProject-GetProjectSummary-id_methodId"
+      },
+      "properties": [
+        {
+          "name": "BillableHours",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "NonBillableHours",
+          "type": "decimal",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "DayPart",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "MonthWeekPart",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "YearPart",
+          "type": "integer",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": false,
+          "annotations": [],
+          "description": ""
+        },
+        {
+          "name": "Date",
+          "type": "nullable date",
+          "modelRef": null,
+          "isCollection": false,
+          "required": false,
+          "readOnly": false,
+          "nullable": true,
+          "annotations": [],
+          "description": ""
+        }
+      ]
     }
   ],
   "relations": [
@@ -34983,8 +35163,8 @@
   ],
   "statistics": {
     "serviceCount": 162,
-    "modelCount": 209,
-    "propertyCount": 2440,
+    "modelCount": 211,
+    "propertyCount": 2454,
     "conceptCount": 25,
     "unresolvedModelReferenceCount": 3,
     "enumCount": 22,
@@ -34992,10 +35172,10 @@
     "enumReferenceCount": 24,
     "operationCount": 622,
     "schemaModelCount": 138,
-    "operationModelReferenceCount": 1212,
+    "operationModelReferenceCount": 1216,
     "operationEnumReferenceCount": 123,
     "operationSchemaModelReferenceCount": 315,
-    "unresolvedOperationReferenceCount": 12,
+    "unresolvedOperationReferenceCount": 8,
     "duplicatePropertyNameCount": 1
   },
   "modelReferenceEdges": [
@@ -35745,10 +35925,10 @@
     ],
     "sampleJsonPolicy": "Excluded from the ontology because Sage sample payloads are illustrative, not normative model definitions.",
     "operationReferenceStatistics": {
-      "modelReferenceCount": 1212,
+      "modelReferenceCount": 1216,
       "enumReferenceCount": 123,
       "schemaModelReferenceCount": 315,
-      "unresolvedReferenceCount": 12
+      "unresolvedReferenceCount": 8
     },
     "schemaModels": "operations/schema-models.json",
     "schemaModelCount": 137
