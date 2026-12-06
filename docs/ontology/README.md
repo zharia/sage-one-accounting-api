@@ -100,12 +100,12 @@ node scripts/ontology/validate-ontology.ts
 The validator is also part of `pnpm verify`. It checks:
 
 - JSON parseability and required ontology metadata;
-- unique class, relation and property identifiers;
+- unique class and relation identifiers; source property order is preserved, and duplicate property declarations are audited rather than deduplicated;
 - non-empty definitions and recognised evidence statuses;
 - class kind/domain/range correctness;
 - model/enum reference resolution and unresolved-reference completeness;
 - edge-to-property consistency;
-- source snapshot coverage and recorded totals;
+- source snapshot coverage and recorded totals;\n- exact duplicate-property audit against the source snapshots;
 - semantic axioms that guard against common category errors.
 
 The validator is intentionally strict about internal consistency and intentionally modest about truth: it can establish that a claim is well-formed and traceable, not that a Sage behaviour absent from the source is true.
