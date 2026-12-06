@@ -145,7 +145,8 @@ type OntologyDocument = {
   serviceModelAssociations: { serviceClass: string; modelClass: string }[];
   modelReferenceEdges: { source: string; property: string; target: string }[];
   enumReferenceEdges: { source: string; property: string; target: string }[];
-  unresolvedModelReferences: { source: string; property: string; name: string; reason: string }[];\n  duplicatePropertyNames: { model: string; property: string; occurrences: number[]; indexBase: number; reason: string }[];
+  unresolvedModelReferences: { source: string; property: string; name: string; reason: string }[];
+  duplicatePropertyNames: { model: string; property: string; occurrences: number[]; indexBase: number; reason: string }[];
   operationCatalog: {
     index: string;
     count: number;
@@ -159,7 +160,8 @@ type OntologyDocument = {
     enumCount: number;
     propertyCount: number;
     conceptCount: number;
-    unresolvedModelReferenceCount: number;\n    duplicatePropertyNameCount: number;
+    unresolvedModelReferenceCount: number;
+    duplicatePropertyNameCount: number;
     operationCount: number;
     schemaModelCount: number;
     operationModelReferenceCount: number;
