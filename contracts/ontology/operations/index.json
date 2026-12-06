@@ -16509,7 +16509,7 @@
       "definition": "Endpoint catalogue resource grouping BankAccountTransactionListing. Source service description: The Bank Account Transaction Listing Service provides methods to get a list of Bank Account Transactions. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "BankAccountTransactionListing",
-      "modelClass": null
+      "modelClass": "sage:model/BankAccountTransactionListing"
     },
     {
       "id": "sage:resource/BankImportMapping",
@@ -16623,7 +16623,7 @@
       "id": "sage:resource/CoreEvents",
       "label": "CoreEvents",
       "kind": "apiResource",
-      "definition": "Sage API service exposing PUT /CoreEvents/Subscribe. The public specification does not describe the event subscription payload or delivery semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Core Events. Its documented operation surface is PUT /CoreEvents/Subscribe. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "serviceId": "CoreEvents",
       "modelClass": null
@@ -16632,7 +16632,7 @@
       "id": "sage:resource/CoreTokens",
       "label": "CoreTokens",
       "kind": "apiResource",
-      "definition": "Sage API service exposing DELETE /CoreTokens/Delete, with the token supplied as a query parameter. The public specification does not define further token lifecycle semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Core Tokens. Its documented operation surface is DELETE /CoreTokens/Delete. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "serviceId": "CoreTokens",
       "modelClass": null
@@ -16824,7 +16824,7 @@
       "definition": "Endpoint catalogue resource grouping DetailedLedgerTransaction. Source service description: The Detailed Ledger Service provides methods that allow for the retrieval of Detailed Ledger Transactions. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "DetailedLedgerTransaction",
-      "modelClass": null
+      "modelClass": "sage:model/DetailedLedgerTransaction"
     },
     {
       "id": "sage:resource/DeveloperData",
@@ -16860,7 +16860,7 @@
       "definition": "Endpoint catalogue resource grouping DocumentHistory. Source service description: The Document History controller returns the history for a transaction This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "DocumentHistory",
-      "modelClass": null
+      "modelClass": "sage:model/DocumentHistory"
     },
     {
       "id": "sage:resource/DocumentMessage",
@@ -16995,7 +16995,7 @@
       "definition": "Endpoint catalogue resource grouping ItemMovement. Source service description: The Item Movement Service provides methods that allow for the retrieval of Item Movement Transactions. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ItemMovement",
-      "modelClass": null
+      "modelClass": "sage:model/ItemMovement"
     },
     {
       "id": "sage:resource/ItemNote",
@@ -17082,7 +17082,7 @@
       "id": "sage:resource/Payroll",
       "label": "Payroll",
       "kind": "apiResource",
-      "definition": "Sage API service exposing POST /Payroll/ReceivePayrollWebhook. The endpoint is marked experimental and accepts an untyped request body; the public specification does not define the webhook payload or delivery semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Payroll. Its documented operation surface is POST /Payroll/ReceivePayrollWebhook. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "serviceId": "Payroll",
       "modelClass": null
@@ -17190,7 +17190,7 @@
       "id": "sage:resource/SageIdUser",
       "label": "SageIdUser",
       "kind": "apiResource",
-      "definition": "Sage API service exposing GET /SageIdUser/SageIdWithEmail. Its captured response contains the boolean field UserInSageId; the public specification does not define further identity or account-linking semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Sage Id User. Its documented operation surface is GET /SageIdUser/SageIdWithEmail. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "serviceId": "SageIdUser",
       "modelClass": null
@@ -17451,7 +17451,7 @@
       "id": "sage:resource/SupportLoginAudit",
       "label": "SupportLoginAudit",
       "kind": "apiResource",
-      "definition": "Sage API service exposing POST /SupportLoginAudit/Save. Its captured request records username, support-request UID, company and user identifiers, title, URL and creation date; the public specification does not define audit-retention semantics.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Support Login Audit. Its documented operation surface is POST /SupportLoginAudit/Save. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "serviceId": "SupportLoginAudit",
       "modelClass": null
@@ -17523,7 +17523,7 @@
       "id": "sage:resource/Test",
       "label": "Test",
       "kind": "apiResource",
-      "definition": "Sage API service exposing GET /Test/Get and GET /Test/Policy. The public specification provides no operation descriptions or typed response schemas sufficient to infer their purpose.",
+      "definition": "The public Sage One Accounting API v2.0.0 help index provides no service-level description for Test. Its documented operation surface is GET /Test/Get; GET /Test/Policy. The corresponding operation documentation also supplies no prose for at least one listed operation. This is a structural definition of the published routes only; no further behaviour is inferred.",
       "definitionStatus": "structurally-defined",
       "serviceId": "Test",
       "modelClass": null
@@ -17797,6 +17797,10 @@
       "modelClass": "sage:model/BankAccountOpeningBalance"
     },
     {
+      "resourceClass": "sage:resource/BankAccountTransactionListing",
+      "modelClass": "sage:model/BankAccountTransactionListing"
+    },
+    {
       "resourceClass": "sage:resource/BankImportMapping",
       "modelClass": "sage:model/BankImportMapping"
     },
@@ -17889,12 +17893,20 @@
       "modelClass": "sage:model/DateFormat"
     },
     {
+      "resourceClass": "sage:resource/DetailedLedgerTransaction",
+      "modelClass": "sage:model/DetailedLedgerTransaction"
+    },
+    {
       "resourceClass": "sage:resource/DeveloperData",
       "modelClass": "sage:model/DeveloperData"
     },
     {
       "resourceClass": "sage:resource/DocumentHeaderNote",
       "modelClass": "sage:model/DocumentHeaderNote"
+    },
+    {
+      "resourceClass": "sage:resource/DocumentHistory",
+      "modelClass": "sage:model/DocumentHistory"
     },
     {
       "resourceClass": "sage:resource/DocumentMessage",
@@ -17935,6 +17947,10 @@
     {
       "resourceClass": "sage:resource/ItemCategory",
       "modelClass": "sage:model/ItemCategory"
+    },
+    {
+      "resourceClass": "sage:resource/ItemMovement",
+      "modelClass": "sage:model/ItemMovement"
     },
     {
       "resourceClass": "sage:resource/ItemNote",
@@ -18720,6 +18736,16 @@
     },
     {
       "source": "sage:operation/POST-Allocation-GetCustomerAllocationsAndOutstandingDocuments",
+      "slot": "response.modelName",
+      "target": "sage:model/AllocatedCustomerDocument"
+    },
+    {
+      "source": "sage:operation/POST-Allocation-GetCustomerAllocationsAndOutstandingDocuments",
+      "slot": "response.itemModelName",
+      "target": "sage:model/AllocatedCustomerDocument"
+    },
+    {
+      "source": "sage:operation/POST-Allocation-GetCustomerAllocationsAndOutstandingDocuments",
       "slot": "response.field.Customer",
       "target": "sage:model/Customer"
     },
@@ -18737,6 +18763,16 @@
       "source": "sage:operation/POST-Allocation-GetSupplierAllocationsAndOutstandingDocuments",
       "slot": "request.modelName",
       "target": "sage:model/AllocationRequestModel"
+    },
+    {
+      "source": "sage:operation/POST-Allocation-GetSupplierAllocationsAndOutstandingDocuments",
+      "slot": "response.modelName",
+      "target": "sage:model/AllocatedSupplierDocument"
+    },
+    {
+      "source": "sage:operation/POST-Allocation-GetSupplierAllocationsAndOutstandingDocuments",
+      "slot": "response.itemModelName",
+      "target": "sage:model/AllocatedSupplierDocument"
     },
     {
       "source": "sage:operation/POST-Allocation-GetSupplierAllocationsAndOutstandingDocuments",
@@ -19019,6 +19055,21 @@
       "target": "sage:model/BalanceSheetRequestModel"
     },
     {
+      "source": "sage:operation/POST-BalanceSheet-Get",
+      "slot": "response.modelName",
+      "target": "sage:model/BalanceSheetReportingLevel"
+    },
+    {
+      "source": "sage:operation/POST-BalanceSheet-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/BalanceSheetReportingLevel"
+    },
+    {
+      "source": "sage:operation/POST-BalanceSheet-Get",
+      "slot": "response.field.Children",
+      "target": "sage:model/BalanceSheetReportingLevel"
+    },
+    {
       "source": "sage:operation/GET-BankAccount-Get",
       "slot": "response.itemModelName",
       "target": "sage:model/BankAccount"
@@ -19217,6 +19268,16 @@
       "source": "sage:operation/POST-BankAccountTransactionListing-GetBankAccountTransactionListingReportingDetail",
       "slot": "request.modelName",
       "target": "sage:model/BankAccountTransactionListingRequestModel"
+    },
+    {
+      "source": "sage:operation/POST-BankAccountTransactionListing-GetBankAccountTransactionListingReportingDetail",
+      "slot": "response.modelName",
+      "target": "sage:model/BankAccountTransactionListing"
+    },
+    {
+      "source": "sage:operation/POST-BankAccountTransactionListing-GetBankAccountTransactionListingReportingDetail",
+      "slot": "response.itemModelName",
+      "target": "sage:model/BankAccountTransactionListing"
     },
     {
       "source": "sage:operation/GET-BankImportMapping-Get",
@@ -20379,6 +20440,16 @@
       "target": "sage:model/CustomerTransactionListingRequestModel"
     },
     {
+      "source": "sage:operation/POST-CustomerTransactionListing-GetCustomerTransactionListingReportingDetail",
+      "slot": "response.modelName",
+      "target": "sage:model/TransactionListing"
+    },
+    {
+      "source": "sage:operation/POST-CustomerTransactionListing-GetCustomerTransactionListingReportingDetail",
+      "slot": "response.itemModelName",
+      "target": "sage:model/TransactionListing"
+    },
+    {
       "source": "sage:operation/GET-CustomerWriteOff-Get",
       "slot": "response.itemModelName",
       "target": "sage:model/CustomerWriteOff"
@@ -20437,6 +20508,16 @@
       "source": "sage:operation/POST-DetailedLedgerTransaction-Get",
       "slot": "request.modelName",
       "target": "sage:model/DetailedLedgerRequestModel"
+    },
+    {
+      "source": "sage:operation/POST-DetailedLedgerTransaction-Get",
+      "slot": "response.modelName",
+      "target": "sage:model/DetailedLedgerTransaction"
+    },
+    {
+      "source": "sage:operation/POST-DetailedLedgerTransaction-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/DetailedLedgerTransaction"
     },
     {
       "source": "sage:operation/POST-DeveloperData-SaveUserData",
@@ -21114,6 +21195,16 @@
       "target": "sage:model/ItemMovementRequestModel"
     },
     {
+      "source": "sage:operation/POST-ItemMovement-Get",
+      "slot": "response.modelName",
+      "target": "sage:model/ItemMovement"
+    },
+    {
+      "source": "sage:operation/POST-ItemMovement-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/ItemMovement"
+    },
+    {
       "source": "sage:operation/POST-ItemNote-Save",
       "slot": "request.modelName",
       "target": "sage:model/ItemNote"
@@ -21355,6 +21446,16 @@
     },
     {
       "source": "sage:operation/POST-PriceListingReport-Get",
+      "slot": "response.modelName",
+      "target": "sage:model/PriceListReportLine"
+    },
+    {
+      "source": "sage:operation/POST-PriceListingReport-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/PriceListReportLine"
+    },
+    {
+      "source": "sage:operation/POST-PriceListingReport-Get",
       "slot": "response.field.PriceListReportLineItems",
       "target": "sage:model/PriceListReportLineItem"
     },
@@ -21417,6 +21518,21 @@
       "source": "sage:operation/POST-ProfitAndLoss-Get",
       "slot": "request.modelName",
       "target": "sage:model/ProfitAndLossStatementRequestModel"
+    },
+    {
+      "source": "sage:operation/POST-ProfitAndLoss-Get",
+      "slot": "response.modelName",
+      "target": "sage:model/ProfitAndLossReportingLevel"
+    },
+    {
+      "source": "sage:operation/POST-ProfitAndLoss-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/ProfitAndLossReportingLevel"
+    },
+    {
+      "source": "sage:operation/POST-ProfitAndLoss-Get",
+      "slot": "response.field.Children",
+      "target": "sage:model/ProfitAndLossReportingLevel"
     },
     {
       "source": "sage:operation/GET-PurchaseOrder-Get_includeDetail_includeSupplierDetails",
@@ -23069,6 +23185,16 @@
       "target": "sage:model/SupplierTransactionListingRequestModel"
     },
     {
+      "source": "sage:operation/POST-SupplierTransactionListing-GetSupplierTransactionListingReportingDetail",
+      "slot": "response.modelName",
+      "target": "sage:model/TransactionListing"
+    },
+    {
+      "source": "sage:operation/POST-SupplierTransactionListing-GetSupplierTransactionListingReportingDetail",
+      "slot": "response.itemModelName",
+      "target": "sage:model/TransactionListing"
+    },
+    {
       "source": "sage:operation/POST-SupportLoginAudit-Save",
       "slot": "request.modelName",
       "target": "sage:model/SupportRequestUrlAuditTrail"
@@ -23514,6 +23640,16 @@
       "target": "sage:model/TimeTrackingProject"
     },
     {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectListingSummary",
+      "slot": "response.modelName",
+      "target": "sage:model/TimeTrackingProjectListingSummary"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectListingSummary",
+      "slot": "response.itemModelName",
+      "target": "sage:model/TimeTrackingProjectListingSummary"
+    },
+    {
       "source": "sage:operation/GET-TimeTrackingProject-GetActiveProjects",
       "slot": "response.itemModelName",
       "target": "sage:model/TimeTrackingProject"
@@ -23682,6 +23818,36 @@
       "source": "sage:operation/GET-TimeTrackingProject-GetProjectsExpenseLookupListing-id",
       "slot": "response.field.Tasks",
       "target": "sage:model/TimeTrackingTask"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectInvoices-id",
+      "slot": "response.modelName",
+      "target": "sage:model/TimeTrackingProjectInvoice"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectInvoices-id",
+      "slot": "response.itemModelName",
+      "target": "sage:model/TimeTrackingProjectInvoice"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectExpenses-id",
+      "slot": "response.modelName",
+      "target": "sage:model/TimeTrackingExpenseExtended"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectExpenses-id",
+      "slot": "response.itemModelName",
+      "target": "sage:model/TimeTrackingExpenseExtended"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectSummary-id_methodId",
+      "slot": "response.modelName",
+      "target": "sage:model/TimeTrackingProjectSummary"
+    },
+    {
+      "source": "sage:operation/GET-TimeTrackingProject-GetProjectSummary-id_methodId",
+      "slot": "response.itemModelName",
+      "target": "sage:model/TimeTrackingProjectSummary"
     },
     {
       "source": "sage:operation/GET-TimeTrackingTask-Get_includeProjectTasks",
@@ -24882,26 +25048,20 @@
     }
   ],
   "operationReferenceStatistics": {
-    "modelReferenceCount": 1220,
+    "modelReferenceCount": 1250,
     "enumReferenceCount": 124,
-    "schemaModelReferenceCount": 315,
+    "schemaModelReferenceCount": 285,
     "unresolvedReferenceCount": 3
   },
   "schemaModels": {
     "file": "schema-models.json",
-    "count": 138,
+    "count": 125,
     "ids": [
-      "sage:apiSchemaModel/AllocatedCustomerDocument",
-      "sage:apiSchemaModel/AllocatedSupplierDocument",
       "sage:apiSchemaModel/application/octet-stream",
-      "sage:apiSchemaModel/BalanceSheetReportingLevel",
-      "sage:apiSchemaModel/BankAccountTransactionListing",
       "sage:apiSchemaModel/boolean",
-      "sage:apiSchemaModel/DetailedLedgerTransaction",
       "sage:apiSchemaModel/HttpContent",
       "sage:apiSchemaModel/HttpResponseMessage",
       "sage:apiSchemaModel/IHttpActionResult",
-      "sage:apiSchemaModel/ItemMovement",
       "sage:apiSchemaModel/MetaDataResponseOfAccount",
       "sage:apiSchemaModel/MetaDataResponseOfAccountantEvent",
       "sage:apiSchemaModel/MetaDataResponseOfAccountantNote",
@@ -25021,14 +25181,7 @@
       "sage:apiSchemaModel/multipart/form-data",
       "sage:apiSchemaModel/number",
       "sage:apiSchemaModel/Object",
-      "sage:apiSchemaModel/PriceListReportLine",
-      "sage:apiSchemaModel/ProfitAndLossReportingLevel",
-      "sage:apiSchemaModel/string",
-      "sage:apiSchemaModel/TimeTrackingExpenseExtended",
-      "sage:apiSchemaModel/TimeTrackingProjectInvoice",
-      "sage:apiSchemaModel/TimeTrackingProjectListingSummary",
-      "sage:apiSchemaModel/TimeTrackingProjectSummary",
-      "sage:apiSchemaModel/TransactionListing"
+      "sage:apiSchemaModel/string"
     ]
   },
   "operationSchemaModelEdges": [
@@ -25213,26 +25366,6 @@
       "target": "sage:apiSchemaModel/MetaDataResponseOfAllocation"
     },
     {
-      "source": "sage:operation/POST-Allocation-GetCustomerAllocationsAndOutstandingDocuments",
-      "slot": "response.modelName",
-      "target": "sage:apiSchemaModel/AllocatedCustomerDocument"
-    },
-    {
-      "source": "sage:operation/POST-Allocation-GetCustomerAllocationsAndOutstandingDocuments",
-      "slot": "response.itemModelName",
-      "target": "sage:apiSchemaModel/AllocatedCustomerDocument"
-    },
-    {
-      "source": "sage:operation/POST-Allocation-GetSupplierAllocationsAndOutstandingDocuments",
-      "slot": "response.modelName",
-      "target": "sage:apiSchemaModel/AllocatedSupplierDocument"
-    },
-    {
-      "source": "sage:operation/POST-Allocation-GetSupplierAllocationsAndOutstandingDocuments",
-      "slot": "response.itemModelName",
-      "target": "sage:apiSchemaModel/AllocatedSupplierDocument"
-    },
-    {
       "source": "sage:operation/GET-AnalysisCategory-Get",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfAnalysisCategory"
@@ -25266,21 +25399,6 @@
       "source": "sage:operation/GET-AssetNote-Get",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfAssetNote"
-    },
-    {
-      "source": "sage:operation/POST-BalanceSheet-Get",
-      "slot": "response.modelName",
-      "target": "sage:apiSchemaModel/BalanceSheetReportingLevel"
-    },
-    {
-      "source": "sage:operation/POST-BalanceSheet-Get",
-      "slot": "response.itemModelName",
-      "target": "sage:apiSchemaModel/BalanceSheetReportingLevel"
-    },
-    {
-      "source": "sage:operation/POST-BalanceSheet-Get",
-      "slot": "response.field.Children",
-      "target": "sage:apiSchemaModel/BalanceSheetReportingLevel"
     },
     {
       "source": "sage:operation/GET-BankAccount-Get",
@@ -25336,16 +25454,6 @@
       "source": "sage:operation/GET-BankAccountOpeningBalance-Get",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfBankAccountOpeningBalance"
-    },
-    {
-      "source": "sage:operation/POST-BankAccountTransactionListing-GetBankAccountTransactionListingReportingDetail",
-      "slot": "response.modelName",
-      "target": "sage:apiSchemaModel/BankAccountTransactionListing"
-    },
-    {
-      "source": "sage:operation/POST-BankAccountTransactionListing-GetBankAccountTransactionListingReportingDetail",
-      "slot": "response.itemModelName",
-      "target": "sage:apiSchemaModel/BankAccountTransactionListing"
     },
     {
       "source": "sage:operation/GET-BankImportMapping-Get",
@@ -25588,16 +25696,6 @@
       "target": "sage:apiSchemaModel/HttpContent"
     },
     {
-      "source": "sage:operation/POST-CustomerTransactionListing-GetCustomerTransactionListingReportingDetail",
-      "slot": "response.modelName",
-      "target": "sage:apiSchemaModel/TransactionListing"
-    },
-    {
-      "source": "sage:operation/POST-CustomerTransactionListing-GetCustomerTransactionListingReportingDetail",
-      "slot": "response.itemModelName",
-      "target": "sage:apiSchemaModel/TransactionListing"
-    },
-    {
       "source": "sage:operation/GET-CustomerWriteOff-Get",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfCustomerWriteOff"
@@ -25631,16 +25729,6 @@
       "source": "sage:operation/GET-DateFormat-Get",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfDateFormat"
-    },
-    {
-      "source": "sage:operation/POST-DetailedLedgerTransaction-Get",
-      "slot": "response.modelName",
-      "target": "sage:apiSchemaModel/DetailedLedgerTransaction"
-    },
-    {
-      "source": "sage:operation/POST-DetailedLedgerTransaction-Get",
-      "slot": "response.itemModelName",
-      "target": "sage:apiSchemaModel/DetailedLedgerTransaction"
     },
     {
       "source": "sage:operation/DELETE-DocumentFileAttachment-Delete",
@@ -25778,16 +25866,6 @@
       "target": "sage:apiSchemaModel/MetaDataResponseOfItemCategory"
     },
     {
-      "source": "sage:operation/POST-ItemMovement-Get",
-      "slot": "response.modelName",
-      "target": "sage:apiSchemaModel/ItemMovement"
-    },
-    {
-      "source": "sage:operation/POST-ItemMovement-Get",
-      "slot": "response.itemModelName",
-      "target": "sage:apiSchemaModel/ItemMovement"
-    },
-    {
       "source": "sage:operation/GET-ItemNote-Get",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfItemNote"
@@ -25873,34 +25951,9 @@
       "target": "sage:apiSchemaModel/IHttpActionResult"
     },
     {
-      "source": "sage:operation/POST-PriceListingReport-Get",
-      "slot": "response.modelName",
-      "target": "sage:apiSchemaModel/PriceListReportLine"
-    },
-    {
-      "source": "sage:operation/POST-PriceListingReport-Get",
-      "slot": "response.itemModelName",
-      "target": "sage:apiSchemaModel/PriceListReportLine"
-    },
-    {
       "source": "sage:operation/GET-ProcessBankAndCreditCardMapping-Get",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfProcessBankAndCreditCardMapping"
-    },
-    {
-      "source": "sage:operation/POST-ProfitAndLoss-Get",
-      "slot": "response.modelName",
-      "target": "sage:apiSchemaModel/ProfitAndLossReportingLevel"
-    },
-    {
-      "source": "sage:operation/POST-ProfitAndLoss-Get",
-      "slot": "response.itemModelName",
-      "target": "sage:apiSchemaModel/ProfitAndLossReportingLevel"
-    },
-    {
-      "source": "sage:operation/POST-ProfitAndLoss-Get",
-      "slot": "response.field.Children",
-      "target": "sage:apiSchemaModel/ProfitAndLossReportingLevel"
     },
     {
       "source": "sage:operation/GET-PurchaseOrder-Get_includeDetail_includeSupplierDetails",
@@ -26268,16 +26321,6 @@
       "target": "sage:apiSchemaModel/MetaDataResponseOfSupplierStatement"
     },
     {
-      "source": "sage:operation/POST-SupplierTransactionListing-GetSupplierTransactionListingReportingDetail",
-      "slot": "response.modelName",
-      "target": "sage:apiSchemaModel/TransactionListing"
-    },
-    {
-      "source": "sage:operation/POST-SupplierTransactionListing-GetSupplierTransactionListingReportingDetail",
-      "slot": "response.itemModelName",
-      "target": "sage:apiSchemaModel/TransactionListing"
-    },
-    {
       "source": "sage:operation/POST-SupportLoginAudit-Save",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/HttpResponseMessage"
@@ -26413,16 +26456,6 @@
       "target": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingProject"
     },
     {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectListingSummary",
-      "slot": "response.modelName",
-      "target": "sage:apiSchemaModel/TimeTrackingProjectListingSummary"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectListingSummary",
-      "slot": "response.itemModelName",
-      "target": "sage:apiSchemaModel/TimeTrackingProjectListingSummary"
-    },
-    {
       "source": "sage:operation/GET-TimeTrackingProject-GetActiveProjects",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingProject"
@@ -26436,36 +26469,6 @@
       "source": "sage:operation/POST-TimeTrackingProject-Save",
       "slot": "response.field.Content",
       "target": "sage:apiSchemaModel/HttpContent"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectInvoices-id",
-      "slot": "response.modelName",
-      "target": "sage:apiSchemaModel/TimeTrackingProjectInvoice"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectInvoices-id",
-      "slot": "response.itemModelName",
-      "target": "sage:apiSchemaModel/TimeTrackingProjectInvoice"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectExpenses-id",
-      "slot": "response.modelName",
-      "target": "sage:apiSchemaModel/TimeTrackingExpenseExtended"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectExpenses-id",
-      "slot": "response.itemModelName",
-      "target": "sage:apiSchemaModel/TimeTrackingExpenseExtended"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectSummary-id_methodId",
-      "slot": "response.modelName",
-      "target": "sage:apiSchemaModel/TimeTrackingProjectSummary"
-    },
-    {
-      "source": "sage:operation/GET-TimeTrackingProject-GetProjectSummary-id_methodId",
-      "slot": "response.itemModelName",
-      "target": "sage:apiSchemaModel/TimeTrackingProjectSummary"
     },
     {
       "source": "sage:operation/GET-TimeTrackingTask-Get_includeProjectTasks",

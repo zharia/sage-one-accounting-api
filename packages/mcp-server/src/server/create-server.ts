@@ -14,7 +14,7 @@ export const MCP_SERVER_NAME = "sage-one-accounting-mcp";
  * MCP `serverInfo.version` advertised during the initialize handshake.
  * Keep in sync with `package.json` `version` (both are bumped together).
  */
-export const MCP_SERVER_VERSION = "0.1.0";
+export const MCP_SERVER_VERSION = "0.2.0-next.0";
 
 /** Construction options for {@link createSageMcpServer}. */
 export interface SageMcpServerOptions {

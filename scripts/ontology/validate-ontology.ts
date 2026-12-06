@@ -21,7 +21,13 @@ type OntologyClass = {
   definition: string;
   definitionStatus: string;
   sourceDescription?: string;
-  source?: { snapshot?: string; sourceUrl?: string; sourceKind?: string };
+  source?: {
+    snapshot?: string;
+    sourceUrl?: string;
+    sourceKind?: string;
+    operationId?: string;
+    direction?: string;
+  };
   properties?: Property[];
   values?: EnumValue[];
   requiresAuthentication?: boolean;
@@ -199,6 +205,10 @@ const resources = readJson<Record<string, SourceProperty[]>>(
 );
 const extensions = readJson<{
   models: Record<string, SourceProperty[]>;
+  modelSources?: Record<
+    string,
+    { url: string; sourceKind?: string; operationId?: string; direction?: string }
+  >;
   enums: Record<string, { values: EnumValue[] }>;
 }>("contracts/sage-api/snapshots/model-extensions.json");
 const catalogue = readJson<{
@@ -430,7 +440,7 @@ for (const model of modelClasses.filter(
 )) {
   assert.match(
     model.definition,
-    /Sage (One Accounting )?API (model|response item)/,
+    /Sage (One Accounting )?API (model|response item|response model)/,
     `Structural model definition must describe its captured API shape: ${model.id}`,
   );
 }
@@ -487,6 +497,33 @@ assert.equal(
   "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ExchangeRates-Get_date_currencyIds",
 );
 assert.equal(exchangeRateResponse?.source?.sourceKind, "endpoint-response-example");
+const endpointDerivedModelNames = [
+  "AllocatedCustomerDocument",
+  "AllocatedSupplierDocument",
+  "BalanceSheetReportingLevel",
+  "BankAccountTransactionListing",
+  "DetailedLedgerTransaction",
+  "ItemMovement",
+  "PriceListReportLine",
+  "ProfitAndLossReportingLevel",
+  "TimeTrackingExpenseExtended",
+  "TimeTrackingProjectInvoice",
+  "TimeTrackingProjectListingSummary",
+  "TimeTrackingProjectSummary",
+  "TransactionListing",
+];
+for (const name of endpointDerivedModelNames) {
+  const model = byId.get(`sage:model/${name}`);
+  const source = extensions.modelSources?.[name];
+  assert.ok(model, `Missing endpoint-derived Sage model: ${name}`);
+  assert.ok(source, `Missing endpoint-derived source metadata: ${name}`);
+  assert.equal(model.source?.sourceUrl, source.url);
+  assert.equal(model.source?.sourceKind, "endpoint-response-model-field-table");
+  assert.equal(model.source?.operationId, source.operationId);
+  assert.equal(model.source?.direction, "response");
+  assert.equal(model.definitionStatus, "structurally-defined");
+}
+
 assert.ok(
   exchangeRateResponse?.definition.includes("not a normative schema"),
   "Example-derived ExchangeRateResponse must not be represented as a normative schema",
