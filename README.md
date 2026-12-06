@@ -74,7 +74,7 @@ The M006 implementation and verification work covers the complete discovered API
 | Discovered services | 162 |
 | Discovered operations | 622 |
 | Implemented operations | **622 / 622** |
-| Fully typed operations | **622 / 622** |
+| Operation-level request/response schemas | **622 / 622** |
 | Zod-validated operations | **622 / 622** |
 | Contract-tested operations | **622 / 622** |
 
@@ -91,7 +91,7 @@ Coverage spans the principal accounting and business domains:
 - Time tracking
 - Supporting, document and reporting services
 
-The API documentation itself is not uniformly complete: the coverage catalogue records 552 fully documented, 56 partially documented, 8 experimental and 6 without model documentation. These distinctions are retained in the [coverage matrix](./docs/api/coverage-matrix.md), rather than being hidden behind the implementation-coverage figure.
+The 622/622 figure describes operation-level implementation and contract coverage; it does **not** assert that every nested model field is fully resolved. A small number of nested/framework references remain explicitly unresolved because the public Sage specification does not define them adequately. These are retained as conservative fallbacks rather than guessed structures. The API documentation itself is not uniformly complete: the coverage catalogue records 552 fully documented, 56 partially documented, 8 experimental and 6 without model documentation. See the [formal ontology](./docs/ontology/README.md), [coverage matrix](./docs/api/coverage-matrix.md) and [known limitations](./docs/api/known-limitations.md).
 
 **Explore:** [Formal ontology](./docs/ontology/README.md) · [Detailed API coverage matrix](./docs/api/coverage-matrix.md) · [Known API limitations](./docs/api/known-limitations.md)
 
@@ -219,8 +219,11 @@ CI runs the verification workflow on pushes and pull requests to `main`. It vali
 The project has completed its foundation, API discovery, core infrastructure, foundational accounting and commercial transaction milestones:
 
 - **M001–M006:** accepted; full discovered endpoint implementation completed.
-- **M008:** in progress — quality and production assurance (schema fidelity, scheduler, release automation, live verification, docs/governance).
-- **M007:** next after M008 — the 1.0 release.
+- **M008:** in progress — WP008.4 live Sage verification remains the critical blocker.
+- **M009:** all five MCP implementation sprints complete; package remains private/unpublished.
+- **M010:** planned — mandatory coverage enforcement, generator reproducibility, documentation truth and integrated assurance.
+- **M011:** accepted — formal ontology for the captured Sage API v2.0.0, with source gaps explicitly recorded.
+- **M007:** stable 1.0 release only after M008 and M010 acceptance.
 
 See the [milestone roadmap](./milestones/roadmap.md) for dependencies, scope and current status.
 

@@ -1,6 +1,6 @@
 # Architecture overview
 
-Status: M001 skeleton — decisions provisional until M002 (contract discovery) and M003 (core SDK) complete.
+**Status:** Established SDK architecture; M001–M006 accepted. M008 production assurance remains in progress (WP008.4 live Sage verification is outstanding). M009 MCP implementation is complete but private/unpublished. M010 quality hardening is planned. M011 formal ontology is accepted. This document describes the current architecture; accepted ADRs govern details and exceptions.
 
 ## Purpose
 
@@ -24,7 +24,7 @@ API Contract / Request Models    src/types, colocated wire types (PascalCase pre
 Runtime Validation               src/validation (Zod schemas, z.infer)
         |
         v
-HTTP Transport                   src/transport (fetch, timeouts, retries, correlation IDs)
+HTTP Transport + Scheduler       src/transport (fetch, per-company scheduling, timeouts, cancellation, retry policy, correlation IDs)
         |
         +------ Authentication    src/auth (SageAuthenticator interface)
         +------ Configuration     src/config (Zod-validated, injected)
@@ -43,7 +43,7 @@ Sage One Accounting API
 | Domain services | Typed operations per Sage resource, operation-specific names | HTTP clients, retries, logging |
 | API contracts | Wire request/response shapes, Sage field names, endpoint-specific differences | Normalized alternative data models |
 | Validation | Request/response schemas, boundary checks, structured validation errors | Business rules |
-| Transport | Request construction, headers, auth injection, serialization, timeouts, cancellation, retries, error conversion, logging | Domain semantics |
+| Transport + scheduler | Request construction, headers, auth injection, serialization, timeouts, cancellation, company-scoped scheduling, Retry-After handling, operation-aware retry policy, error conversion, logging | Domain semantics |
 | Auth | Credential application, renewal, concurrency-safe caching | Logging secrets, inventing OAuth |
 | Config | Validation, defaults, precedence | Reading env vars implicitly |
 | Logging | Interface, levels, redaction | Forcing pino on consumers |
@@ -53,9 +53,10 @@ Sage One Accounting API
 
 1. Domain services never issue HTTP directly (ADR-001, ADR-006).
 2. Wire fidelity: PascalCase names, no silent transformation of money, IDs, dates, enumerations (ADR-004).
-3. Retries: GET-only by default; financial mutations never auto-retried (spec §10.1).
+3. Retries are operation-aware and conservative: safe reads may retry eligible transient failures; financial mutations are not automatically retried when the outcome may be ambiguous. All normal API requests pass through the central per-company scheduler; the documented authentication preflight exception is governed by ADR-017.
 4. Secrets never appear in logs, errors or fixtures (spec §13, §25).
 5. Validation derives TypeScript types from Zod — one definition per structure (ADR-005).
+6. The formal ontology describes the captured public Sage API v2.0.0 contract and its evidence status; it does not invent undocumented business semantics (ADR-023).
 
 ## Related documents
 
