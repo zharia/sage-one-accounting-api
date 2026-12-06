@@ -290,12 +290,12 @@ const validateSchemaShape = (value: unknown, schema: JsonSchema, path: string): 
 
 validateSchemaShape(ontology, ontologySchema, "ontology");
 const operationIndexSchema = operationSchema.oneOf.find(
-  (item) => item.properties?.["kind"]?.const === operationIndex.kind,
+  (item) => item.properties?.["kind"]?.const === "operationCatalogue",
 );
 assert.ok(operationIndexSchema, "Missing operation catalogue schema branch");
 validateSchemaShape(operationIndex, operationIndexSchema, "operation index");
 const schemaModelsSchema = operationSchema.oneOf.find(
-  (item) => item.properties?.["kind"]?.const === "schemaModels",
+  (item) => item.properties?.["kind"]?.const === "operationSchemaModels",
 );
 assert.ok(schemaModelsSchema, "Missing schema-model catalogue schema branch");
 validateSchemaShape(schemaModelDocument, schemaModelsSchema, "schema models");
