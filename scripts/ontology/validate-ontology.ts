@@ -545,7 +545,7 @@ for (const endpoint of catalogue.endpoints) {
         item.variants.push({ signature, properties });
       item.sources.push({ operationId: endpoint.id, direction });
     }
-    for (const field of schema.fields || []) {
+    if (schema) for (const field of schema.fields || []) {
       const fieldName = field.modelRef;
       if (
         !fieldName ||
