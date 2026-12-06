@@ -33183,11 +33183,11 @@
     "modelReferenceCount": 103,
     "enumReferenceCount": 24,
     "operationCount": 622,
-    "schemaModelCount": 137,
+    "schemaModelCount": 138,
     "operationModelReferenceCount": 1185,
     "operationEnumReferenceCount": 123,
-    "operationSchemaModelReferenceCount": 263,
-    "unresolvedOperationReferenceCount": 91,
+    "operationSchemaModelReferenceCount": 315,
+    "unresolvedOperationReferenceCount": 39,
     "duplicatePropertyNameCount": 1
   },
   "modelReferenceEdges": [
@@ -33909,8 +33909,8 @@
     "operationReferenceStatistics": {
       "modelReferenceCount": 1185,
       "enumReferenceCount": 123,
-      "schemaModelReferenceCount": 263,
-      "unresolvedReferenceCount": 91
+      "schemaModelReferenceCount": 315,
+      "unresolvedReferenceCount": 39
     },
     "schemaModels": "operations/schema-models.json",
     "schemaModelCount": 137
