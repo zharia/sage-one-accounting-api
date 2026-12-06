@@ -489,7 +489,9 @@ for (const service of catalogue.services) {
 
 assert.equal(operationIndex.operations.length, catalogue.totalEndpoints);
 const operationTermsById = new Map<string, OperationSummary>(
-  operationIndex.operations.map((item): [string, OperationSummary] => [item.id, item]),
+  operationIndex.operations.map(
+    (item): [string, OperationSummary] => [item.id, item],
+  ),
 );
 for (const endpoint of catalogue.endpoints) {
   const item = operationTermsById.get(`sage:operation/${endpoint.id}`);
