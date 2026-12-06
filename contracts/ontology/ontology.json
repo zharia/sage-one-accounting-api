@@ -31959,8 +31959,8 @@
     },
     {
       "id": "AX-002",
-      "statement": "Every model property name is unique within its model.",
-      "verification": "unique-property-name-per-model"
+      "statement": "Property declarations are preserved in source order, including duplicate names; duplicate declarations are explicitly recorded rather than silently deduplicated.",
+      "verification": "duplicate-property-audit"
     },
     {
       "id": "AX-003",
@@ -32017,7 +32017,8 @@
     "operationModelReferenceCount": 1153,
     "operationEnumReferenceCount": 123,
     "operationSchemaModelReferenceCount": 263,
-    "unresolvedOperationReferenceCount": 123
+    "unresolvedOperationReferenceCount": 123,
+    "duplicatePropertyNameCount": 1
   },
   "modelReferenceEdges": [
     {
@@ -32678,5 +32679,17 @@
     },
     "schemaModels": "operations/schema-models.json",
     "schemaModelCount": 137
-  }
+  },
+  "duplicatePropertyNames": [
+    {
+      "model": "sage:model/AccountantNoteRequestModel",
+      "property": "Status",
+      "occurrences": [
+        3,
+        8
+      ],
+      "indexBase": 0,
+      "reason": "duplicate declaration in captured source model; preserved in source order"
+    }
+  ]
 }
