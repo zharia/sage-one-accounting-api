@@ -21260,6 +21260,11 @@
       "target": "sage:model/PriceListReportRequestModel"
     },
     {
+      "source": "sage:operation/POST-PriceListingReport-Get",
+      "slot": "response.field.PriceListReportLineItems",
+      "target": "sage:model/PriceListReportLineItem"
+    },
+    {
       "source": "sage:operation/GET-ProcessBankAndCreditCardMapping-Get",
       "slot": "response.itemModelName",
       "target": "sage:model/ProcessBankAndCreditCardMapping"
@@ -22183,6 +22188,16 @@
       "source": "sage:operation/GET-SecretarialShareholder-Get",
       "slot": "response.field.Results",
       "target": "sage:model/SecretarialShareholder"
+    },
+    {
+      "source": "sage:operation/GET-SecretarialStakeHolder-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/SecretarialStakeHolder"
+    },
+    {
+      "source": "sage:operation/GET-SecretarialStakeHolder-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/SecretarialStakeHolder"
     },
     {
       "source": "sage:operation/POST-Supplier-Save",
@@ -24075,9 +24090,49 @@
       "target": "sage:model/TrialBalanceRequestModel"
     },
     {
+      "source": "sage:operation/GET-TrialBalanceExportMapping-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/TrialBalanceExportMapping"
+    },
+    {
+      "source": "sage:operation/GET-TrialBalanceExportMapping-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/TrialBalanceExportMapping"
+    },
+    {
+      "source": "sage:operation/GET-UserDefinedField-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/UserDefinedField"
+    },
+    {
+      "source": "sage:operation/GET-UserDefinedField-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/UserDefinedField"
+    },
+    {
+      "source": "sage:operation/GET-UserDefinedField-Get-id",
+      "slot": "response.itemModelName",
+      "target": "sage:model/UserDefinedField"
+    },
+    {
+      "source": "sage:operation/GET-UserDefinedField-Get-id",
+      "slot": "response.field.Results",
+      "target": "sage:model/UserDefinedField"
+    },
+    {
       "source": "sage:operation/GET-VAT201Report-Get",
       "slot": "request.modelName",
       "target": "sage:model/VAT201ReportRequestModel"
+    },
+    {
+      "source": "sage:operation/GET-VAT201Report-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/VAT201Data"
+    },
+    {
+      "source": "sage:operation/GET-VAT201Report-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/VAT201Data"
     }
   ],
   "operationEnumReferenceEdges": [
@@ -24753,24 +24808,6 @@
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/POST-PriceListingReport-Get",
-      "slot": "response.field.PriceListReportLineItems",
-      "name": "PriceListReportLineItem",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SecretarialStakeHolder-Get",
-      "slot": "response.itemModelName",
-      "name": "SecretarialStakeHolder",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SecretarialStakeHolder-Get",
-      "slot": "response.field.Results",
-      "name": "SecretarialStakeHolder",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-SupplierTransactionListing-GetSupplierTransactionListingReportingDetail",
       "slot": "response.field.Transactions",
       "name": "TransactionListingDetail",
@@ -24787,61 +24824,13 @@
       "slot": "response.field.Results",
       "name": "TimeTrackingSummaryEntry",
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TrialBalanceExportMapping-Get",
-      "slot": "response.itemModelName",
-      "name": "TrialBalanceExportMapping",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TrialBalanceExportMapping-Get",
-      "slot": "response.field.Results",
-      "name": "TrialBalanceExportMapping",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-UserDefinedField-Get",
-      "slot": "response.itemModelName",
-      "name": "UserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-UserDefinedField-Get",
-      "slot": "response.field.Results",
-      "name": "UserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-UserDefinedField-Get-id",
-      "slot": "response.itemModelName",
-      "name": "UserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-UserDefinedField-Get-id",
-      "slot": "response.field.Results",
-      "name": "UserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-VAT201Report-Get",
-      "slot": "response.itemModelName",
-      "name": "VAT201Data",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-VAT201Report-Get",
-      "slot": "response.field.Results",
-      "name": "VAT201Data",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     }
   ],
   "operationReferenceStatistics": {
-    "modelReferenceCount": 1201,
+    "modelReferenceCount": 1212,
     "enumReferenceCount": 123,
     "schemaModelReferenceCount": 315,
-    "unresolvedReferenceCount": 23
+    "unresolvedReferenceCount": 12
   },
   "schemaModels": {
     "file": "schema-models.json",
