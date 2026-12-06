@@ -48,7 +48,7 @@ The original ontology baseline passed full verification, Node 24 and Node 26 CI 
 - 25 curated accounting concepts
 - 162 services
 - 162 endpoint resource groupings
-- 213 resource model definitions
+- 226 resource model definitions
 - 23 enumerations
 - 2,711 ResourceModel properties
 - 622 API operations
