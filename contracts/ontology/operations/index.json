@@ -24619,111 +24619,15 @@
   ],
   "unresolvedOperationReferences": [
     {
-      "source": "sage:operation/POST-AccountantNoteAttachment-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountantNoteAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-AccountNoteAttachment-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-AccountNoteAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-BankAccountCategory-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-BankAccountNoteAttachment-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-BankAccountNoteAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-BankAccountTransactionListing-GetBankAccountTransactionListingReportingDetail",
       "slot": "response.field.Transactions",
       "name": "BankAccountTransactionListingDetail",
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/POST-BankTransactionAttachment-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-BankTransactionAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-BASReport-Get",
       "slot": "response.field.TaxReportingType",
       "name": "TaxReportingType",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerNoteAttachment-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerNoteAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerReceipt-Export-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerReturn-Export-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerReturnAttachment-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-CustomerReturnAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerStatement-Export",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
@@ -24769,48 +24673,6 @@
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/POST-FinancialYear-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-FinancialYear-AddNextFinancialYear",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ItemAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-ItemAttachment-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ItemNoteAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-ItemReportGroup-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-Localization-Get",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-OutstandingCustomerDocument-Get",
       "slot": "response.itemModelName",
       "name": "OutstandingCustomerDocument",
@@ -24829,66 +24691,6 @@
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/GET-PurchaseOrder-Export-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-PurchaseOrderAttachment-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-PurchaseOrderAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Quote-Export-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-QuoteAttachment-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-QuoteAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/DELETE-RecurringJournal-Delete-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SalesOrder-Export-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SalesOrderAttachment-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SalesOrderAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/GET-ScheduleFrequency-Get",
       "slot": "response.itemModelName",
       "name": "ScheduleFrequency",
@@ -24913,42 +24715,6 @@
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/GET-SupplierInvoice-Export-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierInvoiceAttachment-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierInvoiceAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierNoteAttachment-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierNoteAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierPayment-Export-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-SupplierPurchaseHistory-Get",
       "slot": "response.itemModelName",
       "name": "SupplierPurchaseHistory",
@@ -24958,24 +24724,6 @@
       "source": "sage:operation/POST-SupplierPurchaseHistory-Get",
       "slot": "response.field.Results",
       "name": "SupplierPurchaseHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierReturn-Export-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupplierReturnAttachment-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-SupplierReturnAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
@@ -24994,66 +24742,6 @@
       "source": "sage:operation/POST-SupplierTransactionListing-GetSupplierTransactionListingReportingDetail",
       "slot": "response.field.Transactions",
       "name": "TransactionListingDetail",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-SupportLoginAudit-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/DELETE-TaxAdjustment-Delete-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TaxInvoice-Export-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TaxInvoiceAttachment-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-TaxInvoiceAttachment-Download-id",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingExpense-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingProject-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingTask-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingTask-SaveAndUpdateProjectTaskRate",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-TimeTrackingTimesheet-Save",
-      "slot": "response.field.Content",
-      "name": "HttpContent",
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
@@ -25168,12 +24856,12 @@
   "operationReferenceStatistics": {
     "modelReferenceCount": 1185,
     "enumReferenceCount": 123,
-    "schemaModelReferenceCount": 263,
-    "unresolvedReferenceCount": 91
+    "schemaModelReferenceCount": 315,
+    "unresolvedReferenceCount": 39
   },
   "schemaModels": {
     "file": "schema-models.json",
-    "count": 137,
+    "count": 138,
     "ids": [
       "sage:apiSchemaModel/AllocatedCustomerDocument",
       "sage:apiSchemaModel/AllocatedSupplierDocument",
@@ -25182,6 +24870,7 @@
       "sage:apiSchemaModel/BankAccountTransactionListing",
       "sage:apiSchemaModel/boolean",
       "sage:apiSchemaModel/DetailedLedgerTransaction",
+      "sage:apiSchemaModel/HttpContent",
       "sage:apiSchemaModel/HttpResponseMessage",
       "sage:apiSchemaModel/IHttpActionResult",
       "sage:apiSchemaModel/ItemMovement",
@@ -25371,9 +25060,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-AccountantNoteAttachment-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-AccountantNoteAttachment-Download-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-AccountantNoteAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/GET-AccountantTask-Get",
@@ -25431,9 +25130,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-AccountNoteAttachment-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-AccountNoteAttachment-Download-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-AccountNoteAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/GET-AccountOpeningBalance-Get",
@@ -25556,6 +25265,11 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-BankAccountCategory-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-BankAccountCategory-Get",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfBankAccountCategory"
@@ -25576,9 +25290,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-BankAccountNoteAttachment-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-BankAccountNoteAttachment-Download-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-BankAccountNoteAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/GET-BankAccountOpeningBalance-Get",
@@ -25621,9 +25345,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-BankTransactionAttachment-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-BankTransactionAttachment-Download-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-BankTransactionAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/GET-Budget-Get_includeDetail",
@@ -25736,9 +25470,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-CustomerNoteAttachment-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-CustomerNoteAttachment-Download-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-CustomerNoteAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/GET-CustomerOpeningBalance-Get",
@@ -25756,6 +25500,11 @@
       "target": "sage:apiSchemaModel/application/octet-stream"
     },
     {
+      "source": "sage:operation/GET-CustomerReceipt-Export-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-CustomerReturn-Get_includeDetail_includeCustomerDetails",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfCustomerReturn"
@@ -25764,6 +25513,11 @@
       "source": "sage:operation/GET-CustomerReturn-Export-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-CustomerReturn-Export-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/POST-CustomerReturnAttachment-Save",
@@ -25776,9 +25530,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-CustomerReturnAttachment-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-CustomerReturnAttachment-Download-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-CustomerReturnAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/POST-CustomerSalesHistory-Get",
@@ -25789,6 +25553,11 @@
       "source": "sage:operation/POST-CustomerStatement-Export",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/POST-CustomerStatement-Export",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/POST-CustomerTransactionListing-GetCustomerTransactionListingReportingDetail",
@@ -25921,9 +25690,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-FinancialYear-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/POST-FinancialYear-AddNextFinancialYear",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/POST-FinancialYear-AddNextFinancialYear",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/GET-Item-Get_includeAdditionalItemPrices_includeAttachments",
@@ -25941,6 +25720,11 @@
       "target": "sage:apiSchemaModel/application/octet-stream"
     },
     {
+      "source": "sage:operation/GET-ItemAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/POST-ItemAttachment-Save",
       "slot": "request.modelName",
       "target": "sage:apiSchemaModel/multipart/form-data"
@@ -25949,6 +25733,11 @@
       "source": "sage:operation/POST-ItemAttachment-Save",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/POST-ItemAttachment-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/GET-ItemBundle-Get_includeDetail",
@@ -25986,6 +25775,11 @@
       "target": "sage:apiSchemaModel/application/octet-stream"
     },
     {
+      "source": "sage:operation/GET-ItemNoteAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-ItemOpeningBalance-Get",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfItemOpeningBalance"
@@ -26001,6 +25795,11 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-ItemReportGroup-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-JournalEntry-Get",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfJournalEntry"
@@ -26014,6 +25813,11 @@
       "source": "sage:operation/POST-Localization-Get",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/POST-Localization-Get",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/POST-Login-Validate",
@@ -26081,6 +25885,11 @@
       "target": "sage:apiSchemaModel/application/octet-stream"
     },
     {
+      "source": "sage:operation/GET-PurchaseOrder-Export-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/POST-PurchaseOrderAttachment-Save",
       "slot": "request.modelName",
       "target": "sage:apiSchemaModel/multipart/form-data"
@@ -26091,9 +25900,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-PurchaseOrderAttachment-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-PurchaseOrderAttachment-Download-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-PurchaseOrderAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/POST-PurchasesByItem-Get",
@@ -26111,6 +25930,11 @@
       "target": "sage:apiSchemaModel/application/octet-stream"
     },
     {
+      "source": "sage:operation/GET-Quote-Export-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/POST-QuoteAttachment-Save",
       "slot": "request.modelName",
       "target": "sage:apiSchemaModel/multipart/form-data"
@@ -26121,9 +25945,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-QuoteAttachment-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-QuoteAttachment-Download-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-QuoteAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/GET-RecurringJournal-Get_includeDetail",
@@ -26134,6 +25968,11 @@
       "source": "sage:operation/DELETE-RecurringJournal-Delete-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/DELETE-RecurringJournal-Delete-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/GET-ReportingGroup-Get",
@@ -26161,6 +26000,11 @@
       "target": "sage:apiSchemaModel/application/octet-stream"
     },
     {
+      "source": "sage:operation/GET-SalesOrder-Export-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/POST-SalesOrderAttachment-Save",
       "slot": "request.modelName",
       "target": "sage:apiSchemaModel/multipart/form-data"
@@ -26171,9 +26015,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-SalesOrderAttachment-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-SalesOrderAttachment-Download-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-SalesOrderAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/GET-SalesRepresentative-Get",
@@ -26256,6 +26110,11 @@
       "target": "sage:apiSchemaModel/application/octet-stream"
     },
     {
+      "source": "sage:operation/GET-SupplierInvoice-Export-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/POST-SupplierInvoiceAttachment-Save",
       "slot": "request.modelName",
       "target": "sage:apiSchemaModel/multipart/form-data"
@@ -26266,9 +26125,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-SupplierInvoiceAttachment-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-SupplierInvoiceAttachment-Download-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-SupplierInvoiceAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/GET-SupplierNote-Get",
@@ -26286,9 +26155,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-SupplierNoteAttachment-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-SupplierNoteAttachment-Download-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-SupplierNoteAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/GET-SupplierOpeningBalance-Get",
@@ -26306,6 +26185,11 @@
       "target": "sage:apiSchemaModel/application/octet-stream"
     },
     {
+      "source": "sage:operation/GET-SupplierPayment-Export-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/POST-SupplierPurchaseHistory-Get",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfSupplierPurchaseHistory"
@@ -26321,6 +26205,11 @@
       "target": "sage:apiSchemaModel/application/octet-stream"
     },
     {
+      "source": "sage:operation/GET-SupplierReturn-Export-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/POST-SupplierReturnAttachment-Save",
       "slot": "request.modelName",
       "target": "sage:apiSchemaModel/multipart/form-data"
@@ -26331,9 +26220,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-SupplierReturnAttachment-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-SupplierReturnAttachment-Download-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-SupplierReturnAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/POST-SupplierStatement-Get",
@@ -26356,6 +26255,11 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-SupportLoginAudit-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/POST-TakeOnBalance-Get",
       "slot": "request.modelName",
       "target": "sage:apiSchemaModel/string"
@@ -26371,6 +26275,11 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/DELETE-TaxAdjustment-Delete-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-TaxInvoice-Get_includeDetail_includeCustomerDetails",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfTaxInvoice"
@@ -26379,6 +26288,11 @@
       "source": "sage:operation/GET-TaxInvoice-Export-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-TaxInvoice-Export-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/POST-TaxInvoiceAttachment-Save",
@@ -26391,9 +26305,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-TaxInvoiceAttachment-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-TaxInvoiceAttachment-Download-id",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/application/octet-stream"
+    },
+    {
+      "source": "sage:operation/GET-TaxInvoiceAttachment-Download-id",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/POST-TaxPeriod-HasUnreportedTransactions",
@@ -26446,6 +26370,11 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-TimeTrackingExpense-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/GET-TimeTrackingProject-Get_includeDetail",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/MetaDataResponseOfTimeTrackingProject"
@@ -26474,6 +26403,11 @@
       "source": "sage:operation/POST-TimeTrackingProject-Save",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingProject-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/GET-TimeTrackingProject-GetProjectInvoices-id",
@@ -26516,9 +26450,19 @@
       "target": "sage:apiSchemaModel/HttpResponseMessage"
     },
     {
+      "source": "sage:operation/POST-TimeTrackingTask-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
+    },
+    {
       "source": "sage:operation/POST-TimeTrackingTask-SaveAndUpdateProjectTaskRate",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingTask-SaveAndUpdateProjectTaskRate",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/GET-TimeTrackingTask-CheckForRecurringInvoices-id",
@@ -26539,6 +26483,11 @@
       "source": "sage:operation/POST-TimeTrackingTimesheet-Save",
       "slot": "response.modelName",
       "target": "sage:apiSchemaModel/HttpResponseMessage"
+    },
+    {
+      "source": "sage:operation/POST-TimeTrackingTimesheet-Save",
+      "slot": "response.field.Content",
+      "target": "sage:apiSchemaModel/HttpContent"
     },
     {
       "source": "sage:operation/POST-TimeTrackingTimesheet-GetWeeklyByDateAndUser",
