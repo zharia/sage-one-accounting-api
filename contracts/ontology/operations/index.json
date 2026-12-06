@@ -16236,7 +16236,7 @@
       "id": "sage:resource/Account",
       "label": "Account",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Account. Source service description: The Account Service provides methods that allow for the retrieval, creation and deletion of Accounts. This service requires authentication.",
+      "definition": "The Account Service provides methods that allow for the retrieval, creation and deletion of Accounts. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "Account",
       "modelClass": "sage:model/Account"
@@ -16245,7 +16245,7 @@
       "id": "sage:resource/AccountBalance",
       "label": "AccountBalance",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AccountBalance. Source service description: This service requires authentication.",
+      "definition": "This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AccountBalance",
       "modelClass": "sage:model/AccountBalance"
@@ -16254,7 +16254,7 @@
       "id": "sage:resource/AccountCategory",
       "label": "AccountCategory",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AccountCategory. Source service description: The Account Category Service provides methods that allow for the retrieval of Account Categories. This service requires authentication.",
+      "definition": "The Account Category Service provides methods that allow for the retrieval of Account Categories. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AccountCategory",
       "modelClass": "sage:model/AccountCategory"
@@ -16263,7 +16263,7 @@
       "id": "sage:resource/AccountNote",
       "label": "AccountNote",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AccountNote. Source service description: The Account Note service provides methods that allow for the retrieval, creation and deletion of Account Notes. This service requires authentication.",
+      "definition": "The Account Note service provides methods that allow for the retrieval, creation and deletion of Account Notes. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AccountNote",
       "modelClass": "sage:model/AccountNote"
@@ -16272,7 +16272,7 @@
       "id": "sage:resource/AccountNoteAttachment",
       "label": "AccountNoteAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AccountNoteAttachment. Source service description: The Account Note Attachment provides methods that allow for the creation of Account Note Attachment. This service requires authentication.",
+      "definition": "The Account Note Attachment provides methods that allow for the creation of Account Note Attachment. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AccountNoteAttachment",
       "modelClass": null
@@ -16281,7 +16281,7 @@
       "id": "sage:resource/AccountOpeningBalance",
       "label": "AccountOpeningBalance",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AccountOpeningBalance. Source service description: The Account Opening Balance Service provides methods that allow for the retrieval and creation of Account Opening Balance. This service requires authentication.",
+      "definition": "The Account Opening Balance Service provides methods that allow for the retrieval and creation of Account Opening Balance. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AccountOpeningBalance",
       "modelClass": "sage:model/AccountOpeningBalance"
@@ -16290,7 +16290,7 @@
       "id": "sage:resource/AccountPayment",
       "label": "AccountPayment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AccountPayment. Source service description: The Account Payment Service provides methods that allow for the retrieval and creation of Account Payments This service requires authentication.",
+      "definition": "The Account Payment Service provides methods that allow for the retrieval and creation of Account Payments This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AccountPayment",
       "modelClass": "sage:model/AccountPayment"
@@ -16299,7 +16299,7 @@
       "id": "sage:resource/AccountReceipt",
       "label": "AccountReceipt",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AccountReceipt. Source service description: The Account Receipt Service provides methods that allow for the retrieval and creation of Account Receipts. This service requires authentication.",
+      "definition": "The Account Receipt Service provides methods that allow for the retrieval and creation of Account Receipts. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AccountReceipt",
       "modelClass": "sage:model/AccountReceipt"
@@ -16308,7 +16308,7 @@
       "id": "sage:resource/AccountantEvent",
       "label": "AccountantEvent",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AccountantEvent. Source service description: The Account Event Service provides methods that allow for the retrieval Accountant Events This service requires authentication.",
+      "definition": "The Account Event Service provides methods that allow for the retrieval Accountant Events This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AccountantEvent",
       "modelClass": null
@@ -16317,7 +16317,7 @@
       "id": "sage:resource/AccountantNote",
       "label": "AccountantNote",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AccountantNote. Source service description: This service requires authentication.",
+      "definition": "This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AccountantNote",
       "modelClass": "sage:model/AccountantNote"
@@ -16326,7 +16326,7 @@
       "id": "sage:resource/AccountantNoteAttachment",
       "label": "AccountantNoteAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AccountantNoteAttachment. Source service description: The Accountant Note Attachment provides methods that allow for the creation of Accountant Note Attachment. This service requires authentication.",
+      "definition": "The Accountant Note Attachment provides methods that allow for the creation of Accountant Note Attachment. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AccountantNoteAttachment",
       "modelClass": null
@@ -16335,7 +16335,7 @@
       "id": "sage:resource/AccountantTask",
       "label": "AccountantTask",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AccountantTask. Source service description: The Account Task Service provides methods that allow for the retrieval and deletion of Accountant Tasks. This service requires authentication.",
+      "definition": "The Account Task Service provides methods that allow for the retrieval and deletion of Accountant Tasks. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AccountantTask",
       "modelClass": "sage:model/AccountantTask"
@@ -16344,7 +16344,7 @@
       "id": "sage:resource/AccountantTaskRecurrence",
       "label": "AccountantTaskRecurrence",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AccountantTaskRecurrence. Source service description: The Account Task Recurrence Service provides methods that allow for the retrieval and deletion of Accountant Task Recurrences. This service requires authentication.",
+      "definition": "The Account Task Recurrence Service provides methods that allow for the retrieval and deletion of Accountant Task Recurrences. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AccountantTaskRecurrence",
       "modelClass": "sage:model/AccountantTaskRecurrence"
@@ -16353,7 +16353,7 @@
       "id": "sage:resource/AdditionalItemPrice",
       "label": "AdditionalItemPrice",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AdditionalItemPrice. Source service description: The Additional Item Price Service provides methods that allow for the retrieval, creation and deletion of Additional Item Prices. This service requires authentication.",
+      "definition": "The Additional Item Price Service provides methods that allow for the retrieval, creation and deletion of Additional Item Prices. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AdditionalItemPrice",
       "modelClass": "sage:model/AdditionalItemPrice"
@@ -16362,7 +16362,7 @@
       "id": "sage:resource/AdditionalPriceList",
       "label": "AdditionalPriceList",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AdditionalPriceList. Source service description: The Additional Price List Service provides methods that allow for the retrieval, creation and deletion of Additional Price Lists. This service requires authentication.",
+      "definition": "The Additional Price List Service provides methods that allow for the retrieval, creation and deletion of Additional Price Lists. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AdditionalPriceList",
       "modelClass": "sage:model/AdditionalPriceList"
@@ -16371,7 +16371,7 @@
       "id": "sage:resource/Allocation",
       "label": "Allocation",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Allocation. Source service description: The Allocation Service provides methods that allow for the retrieval, creation and deletion of Allocations. This service requires authentication.",
+      "definition": "The Allocation Service provides methods that allow for the retrieval, creation and deletion of Allocations. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "Allocation",
       "modelClass": "sage:model/Allocation"
@@ -16380,7 +16380,7 @@
       "id": "sage:resource/AnalysisCategory",
       "label": "AnalysisCategory",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AnalysisCategory. Source service description: The Analysis Category Service provides methods that allow for the retrieval, creation and deletion of Analysis Categories. This service requires authentication.",
+      "definition": "The Analysis Category Service provides methods that allow for the retrieval, creation and deletion of Analysis Categories. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AnalysisCategory",
       "modelClass": "sage:model/AnalysisCategory"
@@ -16389,7 +16389,7 @@
       "id": "sage:resource/AnalysisType",
       "label": "AnalysisType",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AnalysisType. Source service description: The Analysis Type Service provides methods that allow for the retrieval, creation and deletion of Analysis Types. This service requires authentication.",
+      "definition": "The Analysis Type Service provides methods that allow for the retrieval, creation and deletion of Analysis Types. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AnalysisType",
       "modelClass": "sage:model/AnalysisType"
@@ -16398,7 +16398,7 @@
       "id": "sage:resource/Asset",
       "label": "Asset",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Asset. Source service description: The Asset Service provides methods that allow for the retrieval, creation and deletion of Assets. This service requires authentication.",
+      "definition": "The Asset Service provides methods that allow for the retrieval, creation and deletion of Assets. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "Asset",
       "modelClass": "sage:model/Asset"
@@ -16407,7 +16407,7 @@
       "id": "sage:resource/AssetCategory",
       "label": "AssetCategory",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AssetCategory. Source service description: The Asset Category Service provides methods that allow for the retrieval, creation and deletion of Asset Category. This service requires authentication.",
+      "definition": "The Asset Category Service provides methods that allow for the retrieval, creation and deletion of Asset Category. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AssetCategory",
       "modelClass": "sage:model/AssetCategory"
@@ -16416,7 +16416,7 @@
       "id": "sage:resource/AssetLocation",
       "label": "AssetLocation",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AssetLocation. Source service description: The Asset Location Service provides methods that allow for the retrieval, creation and deletion of Asset Locations. This service requires authentication.",
+      "definition": "The Asset Location Service provides methods that allow for the retrieval, creation and deletion of Asset Locations. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AssetLocation",
       "modelClass": "sage:model/AssetLocation"
@@ -16425,7 +16425,7 @@
       "id": "sage:resource/AssetNote",
       "label": "AssetNote",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping AssetNote. Source service description: The Asset Note Service provides methods that allow for the creation, retrieval and deletion of Asset Notes. This service requires authentication.",
+      "definition": "The Asset Note Service provides methods that allow for the creation, retrieval and deletion of Asset Notes. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "AssetNote",
       "modelClass": "sage:model/AssetNote"
@@ -16434,7 +16434,7 @@
       "id": "sage:resource/Attachment",
       "label": "Attachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Attachment. Source service description: The Attachment Service provides methods that allow for the retrieval of the Company Storage Information This service requires authentication.",
+      "definition": "The Attachment Service provides methods that allow for the retrieval of the Company Storage Information This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "Attachment",
       "modelClass": "sage:model/Attachment"
@@ -16443,7 +16443,7 @@
       "id": "sage:resource/BASReport",
       "label": "BASReport",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping BASReport. Source service description: The BAS Report Service provides a method that allows for the retrieval of the BAS Report. This service requires authentication.",
+      "definition": "The BAS Report Service provides a method that allows for the retrieval of the BAS Report. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "BASReport",
       "modelClass": "sage:model/BASReport"
@@ -16452,7 +16452,7 @@
       "id": "sage:resource/BalanceSheet",
       "label": "BalanceSheet",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping BalanceSheet. Source service description: The Balance Sheet returns the financial position of your company This service requires authentication.",
+      "definition": "The Balance Sheet returns the financial position of your company This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "BalanceSheet",
       "modelClass": null
@@ -16461,7 +16461,7 @@
       "id": "sage:resource/BankAccount",
       "label": "BankAccount",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping BankAccount. Source service description: The Bank Account Service provides methods that allow for the retrieval, creation and deletion of Bank Accounts. This service requires authentication.",
+      "definition": "The Bank Account Service provides methods that allow for the retrieval, creation and deletion of Bank Accounts. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "BankAccount",
       "modelClass": "sage:model/BankAccount"
@@ -16470,7 +16470,7 @@
       "id": "sage:resource/BankAccountCategory",
       "label": "BankAccountCategory",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping BankAccountCategory. Source service description: The Bank Account Category Service provides methods that allow for the retrieval, creation and deletion of Bank Account Categories. This service requires authentication.",
+      "definition": "The Bank Account Category Service provides methods that allow for the retrieval, creation and deletion of Bank Account Categories. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "BankAccountCategory",
       "modelClass": "sage:model/BankAccountCategory"
@@ -16479,7 +16479,7 @@
       "id": "sage:resource/BankAccountNote",
       "label": "BankAccountNote",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping BankAccountNote. Source service description: The Bank Account Note service provides methods that allow for the retrieval, creation and deletion of Bank Account Notes. This service requires authentication.",
+      "definition": "The Bank Account Note service provides methods that allow for the retrieval, creation and deletion of Bank Account Notes. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "BankAccountNote",
       "modelClass": "sage:model/BankAccountNote"
@@ -16488,7 +16488,7 @@
       "id": "sage:resource/BankAccountNoteAttachment",
       "label": "BankAccountNoteAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping BankAccountNoteAttachment. Source service description: The Bank Account Note Attachment Service provides a method that allows for the creation of Bank Account Note Attachments. This service requires authentication.",
+      "definition": "The Bank Account Note Attachment Service provides a method that allows for the creation of Bank Account Note Attachments. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "BankAccountNoteAttachment",
       "modelClass": null
@@ -16497,7 +16497,7 @@
       "id": "sage:resource/BankAccountOpeningBalance",
       "label": "BankAccountOpeningBalance",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping BankAccountOpeningBalance. Source service description: The Bank Account Opening Balance Service provides methods that allow for the retrieval and creation of Bank Account Opening Balances. This service requires authentication.",
+      "definition": "The Bank Account Opening Balance Service provides methods that allow for the retrieval and creation of Bank Account Opening Balances. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "BankAccountOpeningBalance",
       "modelClass": "sage:model/BankAccountOpeningBalance"
@@ -16506,7 +16506,7 @@
       "id": "sage:resource/BankAccountTransactionListing",
       "label": "BankAccountTransactionListing",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping BankAccountTransactionListing. Source service description: The Bank Account Transaction Listing Service provides methods to get a list of Bank Account Transactions. This service requires authentication.",
+      "definition": "The Bank Account Transaction Listing Service provides methods to get a list of Bank Account Transactions. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "BankAccountTransactionListing",
       "modelClass": null
@@ -16515,7 +16515,7 @@
       "id": "sage:resource/BankImportMapping",
       "label": "BankImportMapping",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping BankImportMapping. Source service description: The Bank Import Mapping Service provides methods that allow for the retrieval, creation and deletion of Bank Import Mappings. This service requires authentication.",
+      "definition": "The Bank Import Mapping Service provides methods that allow for the retrieval, creation and deletion of Bank Import Mappings. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "BankImportMapping",
       "modelClass": "sage:model/BankImportMapping"
@@ -16524,7 +16524,7 @@
       "id": "sage:resource/BankStatementTransaction",
       "label": "BankStatementTransaction",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping BankStatementTransaction. Source service description: The Bank Statement Transaction Service provides methods that allow for the retrieval of Bank Statement Transactions. This service requires authentication.",
+      "definition": "The Bank Statement Transaction Service provides methods that allow for the retrieval of Bank Statement Transactions. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "BankStatementTransaction",
       "modelClass": null
@@ -16533,7 +16533,7 @@
       "id": "sage:resource/BankTransaction",
       "label": "BankTransaction",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping BankTransaction. Source service description: The Bank Transaction Service provides methods that allow for the retrieval, creation, and deletion of Bank Transactions This service requires authentication.",
+      "definition": "The Bank Transaction Service provides methods that allow for the retrieval, creation, and deletion of Bank Transactions This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "BankTransaction",
       "modelClass": null
@@ -16542,7 +16542,7 @@
       "id": "sage:resource/BankTransactionAttachment",
       "label": "BankTransactionAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping BankTransactionAttachment. Source service description: The Bank Transaction Attachment provides methods that allow for the creation of Bank Transaction Attachment. This service requires authentication.",
+      "definition": "The Bank Transaction Attachment provides methods that allow for the creation of Bank Transaction Attachment. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "BankTransactionAttachment",
       "modelClass": null
@@ -16551,7 +16551,7 @@
       "id": "sage:resource/Budget",
       "label": "Budget",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Budget. Source service description: The Budget Service provides methods that allow for the retrieval, creation, deletion and validation of Budgets. This service requires authentication.",
+      "definition": "The Budget Service provides methods that allow for the retrieval, creation, deletion and validation of Budgets. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "Budget",
       "modelClass": "sage:model/Budget"
@@ -16560,7 +16560,7 @@
       "id": "sage:resource/CRMActivity",
       "label": "CRMActivity",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CRMActivity. Source service description: The CRMActivity Service provides methods that allow for the retrieval, creation and deletion of CRMActivitys. This service requires authentication.",
+      "definition": "The CRMActivity Service provides methods that allow for the retrieval, creation and deletion of CRMActivitys. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CRMActivity",
       "modelClass": "sage:model/CRMActivity"
@@ -16569,7 +16569,7 @@
       "id": "sage:resource/CRMActivityCategory",
       "label": "CRMActivityCategory",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CRMActivityCategory. Source service description: The CRMActivity Category Service provides methods that allow for the retrieval, creation and deletion of CRMActivity Categories. This service requires authentication.",
+      "definition": "The CRMActivity Category Service provides methods that allow for the retrieval, creation and deletion of CRMActivity Categories. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CRMActivityCategory",
       "modelClass": "sage:model/CRMActivityCategory"
@@ -16578,7 +16578,7 @@
       "id": "sage:resource/CashMovement",
       "label": "CashMovement",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CashMovement. Source service description: The Cash Movement Service provides methods that allow for the retrieval of Cash Movements. This service requires authentication.",
+      "definition": "The Cash Movement Service provides methods that allow for the retrieval of Cash Movements. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CashMovement",
       "modelClass": null
@@ -16587,7 +16587,7 @@
       "id": "sage:resource/City",
       "label": "City",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping City. Source service description: The City Service provides methods that allow for the retrieval, creation, deletion and validation of Cities. This service requires authentication.",
+      "definition": "The City Service provides methods that allow for the retrieval, creation, deletion and validation of Cities. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "City",
       "modelClass": "sage:model/City"
@@ -16596,7 +16596,7 @@
       "id": "sage:resource/Company",
       "label": "Company",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Company. Source service description: The Company Service provides methods that allow for the retrieval of Companies. This service requires authentication.",
+      "definition": "The Company Service provides methods that allow for the retrieval of Companies. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "Company",
       "modelClass": "sage:model/Company"
@@ -16605,7 +16605,7 @@
       "id": "sage:resource/CompanyEntityType",
       "label": "CompanyEntityType",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CompanyEntityType. Source service description: The Company Entity Type Service provides methods that allow for the retrieval Company Entity Types This service requires authentication.",
+      "definition": "The Company Entity Type Service provides methods that allow for the retrieval Company Entity Types This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CompanyEntityType",
       "modelClass": "sage:model/CompanyEntityType"
@@ -16614,7 +16614,7 @@
       "id": "sage:resource/CompanyNote",
       "label": "CompanyNote",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CompanyNote. Source service description: The Company Note Service provides methods that allow for the retrieval, creation and deletion of Company Notes. This service requires authentication.",
+      "definition": "The Company Note Service provides methods that allow for the retrieval, creation and deletion of Company Notes. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CompanyNote",
       "modelClass": "sage:model/CompanyNote"
@@ -16623,7 +16623,7 @@
       "id": "sage:resource/CoreEvents",
       "label": "CoreEvents",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CoreEvents; no further definition is supplied.",
+      "definition": "Sage API service CoreEvents; no further service definition was present in the endpoint catalogue.",
       "definitionStatus": "name-only",
       "serviceId": "CoreEvents",
       "modelClass": null
@@ -16632,7 +16632,7 @@
       "id": "sage:resource/CoreTokens",
       "label": "CoreTokens",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CoreTokens; no further definition is supplied.",
+      "definition": "Sage API service CoreTokens; no further service definition was present in the endpoint catalogue.",
       "definitionStatus": "name-only",
       "serviceId": "CoreTokens",
       "modelClass": null
@@ -16641,7 +16641,7 @@
       "id": "sage:resource/Currency",
       "label": "Currency",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Currency. Source service description: This service requires authentication.",
+      "definition": "This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "Currency",
       "modelClass": null
@@ -16650,7 +16650,7 @@
       "id": "sage:resource/Customer",
       "label": "Customer",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Customer. Source service description: The Customer Service provides methods that allow for the retrieval, creation and deletion of Customers. This service requires authentication.",
+      "definition": "The Customer Service provides methods that allow for the retrieval, creation and deletion of Customers. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "Customer",
       "modelClass": "sage:model/Customer"
@@ -16659,7 +16659,7 @@
       "id": "sage:resource/CustomerAdditionalContactDetail",
       "label": "CustomerAdditionalContactDetail",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerAdditionalContactDetail. Source service description: The Customer Additional Contact Detail Service provides methods that allow for the retrieval, creation and deletion of Customer Additional Contact Detail. This service requires authentication.",
+      "definition": "The Customer Additional Contact Detail Service provides methods that allow for the retrieval, creation and deletion of Customer Additional Contact Detail. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerAdditionalContactDetail",
       "modelClass": "sage:model/CustomerAdditionalContactDetail"
@@ -16668,7 +16668,7 @@
       "id": "sage:resource/CustomerAdditionalContactOptions",
       "label": "CustomerAdditionalContactOptions",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerAdditionalContactOptions. Source service description: This service requires authentication.",
+      "definition": "This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerAdditionalContactOptions",
       "modelClass": null
@@ -16677,7 +16677,7 @@
       "id": "sage:resource/CustomerAdjustment",
       "label": "CustomerAdjustment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerAdjustment. Source service description: The Customer Adjustment Service provides methods that allow for the retrieval and creation of Customer Adjustments. This service requires authentication.",
+      "definition": "The Customer Adjustment Service provides methods that allow for the retrieval and creation of Customer Adjustments. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerAdjustment",
       "modelClass": "sage:model/CustomerAdjustment"
@@ -16686,7 +16686,7 @@
       "id": "sage:resource/CustomerAgeing",
       "label": "CustomerAgeing",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerAgeing. Source service description: The Customer Ageing Service provides methods that allow for the retrieval of Customer Ageing statements. This service requires authentication.",
+      "definition": "The Customer Ageing Service provides methods that allow for the retrieval of Customer Ageing statements. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerAgeing",
       "modelClass": "sage:model/CustomerAgeing"
@@ -16695,7 +16695,7 @@
       "id": "sage:resource/CustomerCategory",
       "label": "CustomerCategory",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerCategory. Source service description: The Customer Category Service provides methods that allow for the retrieval, creation and deletion of Customer Categories. This service requires authentication.",
+      "definition": "The Customer Category Service provides methods that allow for the retrieval, creation and deletion of Customer Categories. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerCategory",
       "modelClass": "sage:model/CustomerCategory"
@@ -16704,7 +16704,7 @@
       "id": "sage:resource/CustomerNote",
       "label": "CustomerNote",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerNote. Source service description: The Customer Note Service provides methods that allow for the retrieval, creation and deletion of Customer Notes. This service requires authentication.",
+      "definition": "The Customer Note Service provides methods that allow for the retrieval, creation and deletion of Customer Notes. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerNote",
       "modelClass": "sage:model/CustomerNote"
@@ -16713,7 +16713,7 @@
       "id": "sage:resource/CustomerNoteAttachment",
       "label": "CustomerNoteAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerNoteAttachment. Source service description: The Customer Note Attachment Service provides methods that allow for the retrieval of Customer Note Attachments. This service requires authentication.",
+      "definition": "The Customer Note Attachment Service provides methods that allow for the retrieval of Customer Note Attachments. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerNoteAttachment",
       "modelClass": null
@@ -16722,7 +16722,7 @@
       "id": "sage:resource/CustomerOpeningBalance",
       "label": "CustomerOpeningBalance",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerOpeningBalance. Source service description: The Customer Opening Balance Service provides methods that allow for the retrieval and creation of Customer Opening Balance. This service requires authentication.",
+      "definition": "The Customer Opening Balance Service provides methods that allow for the retrieval and creation of Customer Opening Balance. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerOpeningBalance",
       "modelClass": "sage:model/CustomerOpeningBalance"
@@ -16731,7 +16731,7 @@
       "id": "sage:resource/CustomerReceipt",
       "label": "CustomerReceipt",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerReceipt. Source service description: The Customer Receipt Service provides methods that allow for the retrieval and saving of Customer Receipts This service requires authentication.",
+      "definition": "The Customer Receipt Service provides methods that allow for the retrieval and saving of Customer Receipts This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerReceipt",
       "modelClass": "sage:model/CustomerReceipt"
@@ -16740,7 +16740,7 @@
       "id": "sage:resource/CustomerReturn",
       "label": "CustomerReturn",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerReturn. Source service description: The Customer Return Service provides methods that allow for the retrieval, creation, and deletion of Customer Returns. This service requires authentication.",
+      "definition": "The Customer Return Service provides methods that allow for the retrieval, creation, and deletion of Customer Returns. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerReturn",
       "modelClass": "sage:model/CustomerReturn"
@@ -16749,7 +16749,7 @@
       "id": "sage:resource/CustomerReturnAttachment",
       "label": "CustomerReturnAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerReturnAttachment. Source service description: The Customer Return Attachment provides methods that allow attachments for customer returns. This service requires authentication.",
+      "definition": "The Customer Return Attachment provides methods that allow attachments for customer returns. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerReturnAttachment",
       "modelClass": null
@@ -16758,7 +16758,7 @@
       "id": "sage:resource/CustomerSalesHistory",
       "label": "CustomerSalesHistory",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerSalesHistory. Source service description: The Customer Sales History service returns the sales history for customers. This service requires authentication.",
+      "definition": "The Customer Sales History service returns the sales history for customers. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerSalesHistory",
       "modelClass": null
@@ -16767,7 +16767,7 @@
       "id": "sage:resource/CustomerStatement",
       "label": "CustomerStatement",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerStatement. Source service description: The Customer Statement Service provides a method that allows for the retrieval of a Customer Statement. This service requires authentication.",
+      "definition": "The Customer Statement Service provides a method that allows for the retrieval of a Customer Statement. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerStatement",
       "modelClass": "sage:model/CustomerStatement"
@@ -16776,7 +16776,7 @@
       "id": "sage:resource/CustomerTransactionListing",
       "label": "CustomerTransactionListing",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerTransactionListing. Source service description: The Customer Transaction Listing Service provides methods to get a list of Customer Transactions. This service requires authentication.",
+      "definition": "The Customer Transaction Listing Service provides methods to get a list of Customer Transactions. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerTransactionListing",
       "modelClass": null
@@ -16785,7 +16785,7 @@
       "id": "sage:resource/CustomerWriteOff",
       "label": "CustomerWriteOff",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerWriteOff. Source service description: The Customer Write Off Service provides methods that allow for the retrieval and creation of Customer Write Offs. This service requires authentication.",
+      "definition": "The Customer Write Off Service provides methods that allow for the retrieval and creation of Customer Write Offs. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerWriteOff",
       "modelClass": "sage:model/CustomerWriteOff"
@@ -16794,7 +16794,7 @@
       "id": "sage:resource/CustomerZone",
       "label": "CustomerZone",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping CustomerZone. Source service description: This service requires authentication.",
+      "definition": "This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "CustomerZone",
       "modelClass": null
@@ -16803,7 +16803,7 @@
       "id": "sage:resource/DashboardDebtorsManager",
       "label": "DashboardDebtorsManager",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping DashboardDebtorsManager. Source service description: This service requires authentication.",
+      "definition": "This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "DashboardDebtorsManager",
       "modelClass": null
@@ -16812,7 +16812,7 @@
       "id": "sage:resource/DateFormat",
       "label": "DateFormat",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping DateFormat. Source service description: The Date Format Service provides methods that allow for the retrieval of the different Date Formats This service requires authentication.",
+      "definition": "The Date Format Service provides methods that allow for the retrieval of the different Date Formats This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "DateFormat",
       "modelClass": "sage:model/DateFormat"
@@ -16821,7 +16821,7 @@
       "id": "sage:resource/DetailedLedgerTransaction",
       "label": "DetailedLedgerTransaction",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping DetailedLedgerTransaction. Source service description: The Detailed Ledger Service provides methods that allow for the retrieval of Detailed Ledger Transactions. This service requires authentication.",
+      "definition": "The Detailed Ledger Service provides methods that allow for the retrieval of Detailed Ledger Transactions. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "DetailedLedgerTransaction",
       "modelClass": null
@@ -16830,7 +16830,7 @@
       "id": "sage:resource/DeveloperData",
       "label": "DeveloperData",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping DeveloperData. Source service description: This service requires authentication.",
+      "definition": "This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "DeveloperData",
       "modelClass": "sage:model/DeveloperData"
@@ -16839,7 +16839,7 @@
       "id": "sage:resource/DocumentFileAttachment",
       "label": "DocumentFileAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping DocumentFileAttachment. Source service description: This service requires authentication.",
+      "definition": "This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "DocumentFileAttachment",
       "modelClass": null
@@ -16848,7 +16848,7 @@
       "id": "sage:resource/DocumentHeaderNote",
       "label": "DocumentHeaderNote",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping DocumentHeaderNote. Source service description: The Document Header Note Service provides methods that allow for the retrieval and creation of Document Header Notes. This service requires authentication.",
+      "definition": "The Document Header Note Service provides methods that allow for the retrieval and creation of Document Header Notes. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "DocumentHeaderNote",
       "modelClass": "sage:model/DocumentHeaderNote"
@@ -16857,7 +16857,7 @@
       "id": "sage:resource/DocumentHistory",
       "label": "DocumentHistory",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping DocumentHistory. Source service description: The Document History controller returns the history for a transaction This service requires authentication.",
+      "definition": "The Document History controller returns the history for a transaction This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "DocumentHistory",
       "modelClass": null
@@ -16866,7 +16866,7 @@
       "id": "sage:resource/DocumentMessage",
       "label": "DocumentMessage",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping DocumentMessage. Source service description: The Document Message Service provides methods that allow for the retrieval of Document Messages. This service requires authentication.",
+      "definition": "The Document Message Service provides methods that allow for the retrieval of Document Messages. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "DocumentMessage",
       "modelClass": "sage:model/DocumentMessage"
@@ -16875,7 +16875,7 @@
       "id": "sage:resource/DocumentNumber",
       "label": "DocumentNumber",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping DocumentNumber. Source service description: The Document Number Service provides methods that allow for the retrieval and updating of Document Number. This service requires authentication.",
+      "definition": "The Document Number Service provides methods that allow for the retrieval and updating of Document Number. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "DocumentNumber",
       "modelClass": "sage:model/DocumentNumber"
@@ -16884,7 +16884,7 @@
       "id": "sage:resource/DocumentUserDefinedFields",
       "label": "DocumentUserDefinedFields",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping DocumentUserDefinedFields. Source service description: The Document User Defined Field Service provides methods that allow for the retrieval of Document User Defined Fields. This service requires authentication.",
+      "definition": "The Document User Defined Field Service provides methods that allow for the retrieval of Document User Defined Fields. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "DocumentUserDefinedFields",
       "modelClass": null
@@ -16893,7 +16893,7 @@
       "id": "sage:resource/EmailSignatureTemplate",
       "label": "EmailSignatureTemplate",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping EmailSignatureTemplate. Source service description: The Email Signature Template Service provides methods that allow for the retrieval, deletion, saving of Email Signature Templates. Additional methods assist in confirming if Email Templates are in use. This service requires authentication.",
+      "definition": "The Email Signature Template Service provides methods that allow for the retrieval, deletion, saving of Email Signature Templates. Additional methods assist in confirming if Email Templates are in use. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "EmailSignatureTemplate",
       "modelClass": "sage:model/EmailSignatureTemplate"
@@ -16902,7 +16902,7 @@
       "id": "sage:resource/EmailTemplatePlaceHolder",
       "label": "EmailTemplatePlaceHolder",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping EmailTemplatePlaceHolder. Source service description: The Email Template Place Holder Service provides a method that allows for the retrieval of the Email Template Place Holders. This service requires authentication.",
+      "definition": "The Email Template Place Holder Service provides a method that allows for the retrieval of the Email Template Place Holders. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "EmailTemplatePlaceHolder",
       "modelClass": null
@@ -16911,7 +16911,7 @@
       "id": "sage:resource/ExchangeRates",
       "label": "ExchangeRates",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ExchangeRates. Source service description: This service requires authentication.",
+      "definition": "This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ExchangeRates",
       "modelClass": null
@@ -16920,7 +16920,7 @@
       "id": "sage:resource/FinalAccounts",
       "label": "FinalAccounts",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping FinalAccounts. Source service description: This service requires authentication.",
+      "definition": "This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "FinalAccounts",
       "modelClass": null
@@ -16929,7 +16929,7 @@
       "id": "sage:resource/FinancialYear",
       "label": "FinancialYear",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping FinancialYear. Source service description: The Financial Year Service provides methods that allow for the retrieval and updating of Financial Years. This service requires authentication.",
+      "definition": "The Financial Year Service provides methods that allow for the retrieval and updating of Financial Years. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "FinancialYear",
       "modelClass": "sage:model/FinancialYear"
@@ -16938,7 +16938,7 @@
       "id": "sage:resource/IncomeVsExpense",
       "label": "IncomeVsExpense",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping IncomeVsExpense. Source service description: The Income Vs Expense service provides methods that allow for the retrieval of Income Vs Expense models. This service requires authentication.",
+      "definition": "The Income Vs Expense service provides methods that allow for the retrieval of Income Vs Expense models. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "IncomeVsExpense",
       "modelClass": "sage:model/IncomeVsExpense"
@@ -16947,7 +16947,7 @@
       "id": "sage:resource/Item",
       "label": "Item",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Item. Source service description: The Item Service provides methods that allow for the retrieval, creation and deletion of Items. This service requires authentication.",
+      "definition": "The Item Service provides methods that allow for the retrieval, creation and deletion of Items. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "Item",
       "modelClass": "sage:model/Item"
@@ -16956,7 +16956,7 @@
       "id": "sage:resource/ItemAdjustment",
       "label": "ItemAdjustment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ItemAdjustment. Source service description: The Item Adjustment Service provides methods to get a list of Item Adjustments, get a specific Item Adjustment and to Save an Item Adjustment. This service requires authentication.",
+      "definition": "The Item Adjustment Service provides methods to get a list of Item Adjustments, get a specific Item Adjustment and to Save an Item Adjustment. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ItemAdjustment",
       "modelClass": "sage:model/ItemAdjustment"
@@ -16965,7 +16965,7 @@
       "id": "sage:resource/ItemAttachment",
       "label": "ItemAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ItemAttachment. Source service description: The Item Attachment Service provides methods that allow for the retrieval, creation, download and deletion of Item Attachments. This service requires authentication.",
+      "definition": "The Item Attachment Service provides methods that allow for the retrieval, creation, download and deletion of Item Attachments. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ItemAttachment",
       "modelClass": null
@@ -16974,7 +16974,7 @@
       "id": "sage:resource/ItemBundle",
       "label": "ItemBundle",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ItemBundle. Source service description: The Item Bundle Service provides methods to get a list of Item Bundles, a specific Item Bundle, saving of a specific Item Bundle, deletion of a specific Item Bundle. This service requires authentication.",
+      "definition": "The Item Bundle Service provides methods to get a list of Item Bundles, a specific Item Bundle, saving of a specific Item Bundle, deletion of a specific Item Bundle. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ItemBundle",
       "modelClass": "sage:model/ItemBundle"
@@ -16983,7 +16983,7 @@
       "id": "sage:resource/ItemCategory",
       "label": "ItemCategory",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ItemCategory. Source service description: The Item Category Service provides methods that allow for the retrieval, creation and deletion of Item Categories. This service requires authentication.",
+      "definition": "The Item Category Service provides methods that allow for the retrieval, creation and deletion of Item Categories. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ItemCategory",
       "modelClass": "sage:model/ItemCategory"
@@ -16992,7 +16992,7 @@
       "id": "sage:resource/ItemMovement",
       "label": "ItemMovement",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ItemMovement. Source service description: The Item Movement Service provides methods that allow for the retrieval of Item Movement Transactions. This service requires authentication.",
+      "definition": "The Item Movement Service provides methods that allow for the retrieval of Item Movement Transactions. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ItemMovement",
       "modelClass": null
@@ -17001,7 +17001,7 @@
       "id": "sage:resource/ItemNote",
       "label": "ItemNote",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ItemNote. Source service description: The Item Note Service provides methods that allow for the retrieval, deletion, saving of Item Notes This service requires authentication.",
+      "definition": "The Item Note Service provides methods that allow for the retrieval, deletion, saving of Item Notes This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ItemNote",
       "modelClass": "sage:model/ItemNote"
@@ -17010,7 +17010,7 @@
       "id": "sage:resource/ItemNoteAttachment",
       "label": "ItemNoteAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ItemNoteAttachment. Source service description: The Item Note Attachment Service provides a method that allows for the creation of Item Note Attachments. This service requires authentication.",
+      "definition": "The Item Note Attachment Service provides a method that allows for the creation of Item Note Attachments. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ItemNoteAttachment",
       "modelClass": null
@@ -17019,7 +17019,7 @@
       "id": "sage:resource/ItemOpeningBalance",
       "label": "ItemOpeningBalance",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ItemOpeningBalance. Source service description: The Item Opening Balance Service provides methods that allow for the retrieval and creation of Item Opening Balance. This service requires authentication.",
+      "definition": "The Item Opening Balance Service provides methods that allow for the retrieval and creation of Item Opening Balance. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ItemOpeningBalance",
       "modelClass": "sage:model/ItemOpeningBalance"
@@ -17028,7 +17028,7 @@
       "id": "sage:resource/ItemReportGroup",
       "label": "ItemReportGroup",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ItemReportGroup. Source service description: The Item Report Group Service provides methods that allow for the retrieval and deletion of Item Report Groups. This service requires authentication.",
+      "definition": "The Item Report Group Service provides methods that allow for the retrieval and deletion of Item Report Groups. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ItemReportGroup",
       "modelClass": "sage:model/ItemReportGroup"
@@ -17037,7 +17037,7 @@
       "id": "sage:resource/JournalEntry",
       "label": "JournalEntry",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping JournalEntry. Source service description: The Journal Entry Service provides methods to get a list of Journal Entries, a specific Journal Entry, saving of a specific Journal Entry, saving of a batch of Journal Entries and a method to calculate the totals of the Journal Entry. This service requires authentication.",
+      "definition": "The Journal Entry Service provides methods to get a list of Journal Entries, a specific Journal Entry, saving of a specific Journal Entry, saving of a batch of Journal Entries and a method to calculate the totals of the Journal Entry. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "JournalEntry",
       "modelClass": "sage:model/JournalEntry"
@@ -17046,7 +17046,7 @@
       "id": "sage:resource/Localization",
       "label": "Localization",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Localization. Source service description: This service requires authentication.",
+      "definition": "This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "Localization",
       "modelClass": null
@@ -17055,7 +17055,7 @@
       "id": "sage:resource/Login",
       "label": "Login",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Login. Source service description: The Login Service provides a method that allows for the validation of user login credentials.",
+      "definition": "The Login Service provides a method that allows for the validation of user login credentials.",
       "definitionStatus": "source-defined",
       "serviceId": "Login",
       "modelClass": null
@@ -17064,7 +17064,7 @@
       "id": "sage:resource/OutstandingCustomerDocument",
       "label": "OutstandingCustomerDocument",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping OutstandingCustomerDocument. Source service description: The Outstanding Customer Document Service provides methods that allow for the retrieval of Outstanding Customer Documents. This service requires authentication.",
+      "definition": "The Outstanding Customer Document Service provides methods that allow for the retrieval of Outstanding Customer Documents. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "OutstandingCustomerDocument",
       "modelClass": null
@@ -17073,7 +17073,7 @@
       "id": "sage:resource/OutstandingSupplierDocument",
       "label": "OutstandingSupplierDocument",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping OutstandingSupplierDocument. Source service description: The Outstanding Supplier Document Service provides a method that allows for the retrieval of Outstanding Supplier Documents. This service requires authentication.",
+      "definition": "The Outstanding Supplier Document Service provides a method that allows for the retrieval of Outstanding Supplier Documents. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "OutstandingSupplierDocument",
       "modelClass": "sage:model/OutstandingSupplierDocument"
@@ -17082,8 +17082,8 @@
       "id": "sage:resource/Payroll",
       "label": "Payroll",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Payroll; no further definition is supplied.",
-      "definitionStatus": "name-only",
+      "definition": "Sage API service exposing POST /Payroll/ReceivePayrollWebhook. The operation is marked experimental and its request body is untyped in the captured contract; the webhook payload semantics are therefore not defined here.",
+      "definitionStatus": "structurally-defined",
       "serviceId": "Payroll",
       "modelClass": null
     },
@@ -17091,7 +17091,7 @@
       "id": "sage:resource/PriceListingReport",
       "label": "PriceListingReport",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping PriceListingReport. Source service description: This service requires authentication.",
+      "definition": "This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "PriceListingReport",
       "modelClass": null
@@ -17100,7 +17100,7 @@
       "id": "sage:resource/ProcessBankAndCreditCardMapping",
       "label": "ProcessBankAndCreditCardMapping",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ProcessBankAndCreditCardMapping. Source service description: The Process Bank and Credit Card Mapping Service provides methods that allow for the retrieval, creation and deletion of Process Bank And Credit Card Mappings. This service requires authentication.",
+      "definition": "The Process Bank and Credit Card Mapping Service provides methods that allow for the retrieval, creation and deletion of Process Bank And Credit Card Mappings. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ProcessBankAndCreditCardMapping",
       "modelClass": "sage:model/ProcessBankAndCreditCardMapping"
@@ -17109,7 +17109,7 @@
       "id": "sage:resource/ProfitAndLoss",
       "label": "ProfitAndLoss",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ProfitAndLoss. Source service description: The Profit And Loss Statement service provides methods that allow for the retrieval of Profit And Loss Reports. This service requires authentication.",
+      "definition": "The Profit And Loss Statement service provides methods that allow for the retrieval of Profit And Loss Reports. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ProfitAndLoss",
       "modelClass": null
@@ -17118,7 +17118,7 @@
       "id": "sage:resource/PurchaseOrder",
       "label": "PurchaseOrder",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping PurchaseOrder. Source service description: The Purchase Order Service provides methods that allow for the retrieval and creation of Purchase Orders. Additional methods assist in calculating the total values of a Purchase Order and emailing Purchase Orders. This service requires authentication.",
+      "definition": "The Purchase Order Service provides methods that allow for the retrieval and creation of Purchase Orders. Additional methods assist in calculating the total values of a Purchase Order and emailing Purchase Orders. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "PurchaseOrder",
       "modelClass": "sage:model/PurchaseOrder"
@@ -17127,7 +17127,7 @@
       "id": "sage:resource/PurchaseOrderAttachment",
       "label": "PurchaseOrderAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping PurchaseOrderAttachment. Source service description: The Purchase Order Attachment provides methods that allow attachments for purchase orders. This service requires authentication.",
+      "definition": "The Purchase Order Attachment provides methods that allow attachments for purchase orders. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "PurchaseOrderAttachment",
       "modelClass": null
@@ -17136,7 +17136,7 @@
       "id": "sage:resource/PurchasesByItem",
       "label": "PurchasesByItem",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping PurchasesByItem. Source service description: The Purchases By Item Service provides methods that allow for the retrieval of Purchases by Item. This service requires authentication.",
+      "definition": "The Purchases By Item Service provides methods that allow for the retrieval of Purchases by Item. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "PurchasesByItem",
       "modelClass": "sage:model/PurchasesByItem"
@@ -17145,7 +17145,7 @@
       "id": "sage:resource/Quote",
       "label": "Quote",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Quote. Source service description: The Quote Service provides methods that allow for the creation, retrieval and deletion of Quotes. Additional methods assist in calculating the total values of a Quote, emailing Quotes and summary views of Quotes. This service requires authentication.",
+      "definition": "The Quote Service provides methods that allow for the creation, retrieval and deletion of Quotes. Additional methods assist in calculating the total values of a Quote, emailing Quotes and summary views of Quotes. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "Quote",
       "modelClass": "sage:model/Quote"
@@ -17154,7 +17154,7 @@
       "id": "sage:resource/QuoteAttachment",
       "label": "QuoteAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping QuoteAttachment. Source service description: The Quote Attachment provides methods that allow attachments for quotes. This service requires authentication.",
+      "definition": "The Quote Attachment provides methods that allow attachments for quotes. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "QuoteAttachment",
       "modelClass": null
@@ -17163,7 +17163,7 @@
       "id": "sage:resource/RecurringInvoice",
       "label": "RecurringInvoice",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping RecurringInvoice. Source service description: This service requires authentication.",
+      "definition": "This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "RecurringInvoice",
       "modelClass": "sage:model/RecurringInvoice"
@@ -17172,7 +17172,7 @@
       "id": "sage:resource/RecurringJournal",
       "label": "RecurringJournal",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping RecurringJournal. Source service description: The Recurring Journal Service provides methods to get a list of Recurring Journals, a specific Recurring Journal, saving of a specific Recurring Journal, deletion of a specific Recurring Journal. This service requires authentication.",
+      "definition": "The Recurring Journal Service provides methods to get a list of Recurring Journals, a specific Recurring Journal, saving of a specific Recurring Journal, deletion of a specific Recurring Journal. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "RecurringJournal",
       "modelClass": "sage:model/RecurringJournal"
@@ -17181,7 +17181,7 @@
       "id": "sage:resource/ReportingGroup",
       "label": "ReportingGroup",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ReportingGroup. Source service description: The Reporting Group Service provides a method that allows for the retrieval of Reporting Groups. This service requires authentication.",
+      "definition": "The Reporting Group Service provides a method that allows for the retrieval of Reporting Groups. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ReportingGroup",
       "modelClass": null
@@ -17190,7 +17190,7 @@
       "id": "sage:resource/SageIdUser",
       "label": "SageIdUser",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SageIdUser; no further definition is supplied.",
+      "definition": "Sage API service SageIdUser; no further service definition was present in the endpoint catalogue.",
       "definitionStatus": "name-only",
       "serviceId": "SageIdUser",
       "modelClass": null
@@ -17199,7 +17199,7 @@
       "id": "sage:resource/SalesByItem",
       "label": "SalesByItem",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SalesByItem. Source service description: The Sales By Item Service provides methods that allow for the retrieval of Sales by Item. This service requires authentication.",
+      "definition": "The Sales By Item Service provides methods that allow for the retrieval of Sales by Item. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SalesByItem",
       "modelClass": null
@@ -17208,7 +17208,7 @@
       "id": "sage:resource/SalesBySalesRepresentative",
       "label": "SalesBySalesRepresentative",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SalesBySalesRepresentative. Source service description: The Sales by Sales Representative Service provides methods that allow for the retrieval of Sales by Sales Representatives. This service requires authentication.",
+      "definition": "The Sales by Sales Representative Service provides methods that allow for the retrieval of Sales by Sales Representatives. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SalesBySalesRepresentative",
       "modelClass": "sage:model/SalesBySalesRepresentative"
@@ -17217,7 +17217,7 @@
       "id": "sage:resource/SalesOrder",
       "label": "SalesOrder",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SalesOrder. Source service description: The Sales Order Service provides methods that allow for the creation, retrieval and deletion of Sales Orders. Additional methods assist in calculating the total values of a Sales Order, emailing Sales Orders and summary views of Sales Orders. This service requires authentication.",
+      "definition": "The Sales Order Service provides methods that allow for the creation, retrieval and deletion of Sales Orders. Additional methods assist in calculating the total values of a Sales Order, emailing Sales Orders and summary views of Sales Orders. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SalesOrder",
       "modelClass": "sage:model/SalesOrder"
@@ -17226,7 +17226,7 @@
       "id": "sage:resource/SalesOrderAttachment",
       "label": "SalesOrderAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SalesOrderAttachment. Source service description: The Sales Order Attachment provides methods that allow attachments for sales orders. This service requires authentication.",
+      "definition": "The Sales Order Attachment provides methods that allow attachments for sales orders. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SalesOrderAttachment",
       "modelClass": null
@@ -17235,7 +17235,7 @@
       "id": "sage:resource/SalesRepresentative",
       "label": "SalesRepresentative",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SalesRepresentative. Source service description: The Sales Representative Service provides methods that allow for the retrieval, deletion, saving, activity check of Sales Representatives. This service requires authentication.",
+      "definition": "The Sales Representative Service provides methods that allow for the retrieval, deletion, saving, activity check of Sales Representatives. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SalesRepresentative",
       "modelClass": "sage:model/SalesRepresentative"
@@ -17244,7 +17244,7 @@
       "id": "sage:resource/SalesRepresentativeNote",
       "label": "SalesRepresentativeNote",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SalesRepresentativeNote. Source service description: The Sales Representative Note Service provides methods that allow for the retrieval, creation and deletion of Sales Representative Notes. This service requires authentication.",
+      "definition": "The Sales Representative Note Service provides methods that allow for the retrieval, creation and deletion of Sales Representative Notes. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SalesRepresentativeNote",
       "modelClass": "sage:model/SalesRepresentativeNote"
@@ -17253,7 +17253,7 @@
       "id": "sage:resource/ScheduleFrequency",
       "label": "ScheduleFrequency",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ScheduleFrequency. Source service description: The Schedule Frequency Service provides methods that allow for the retrieval of Schedule Frequencies. This service requires authentication.",
+      "definition": "The Schedule Frequency Service provides methods that allow for the retrieval of Schedule Frequencies. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ScheduleFrequency",
       "modelClass": null
@@ -17262,7 +17262,7 @@
       "id": "sage:resource/SecretarialCompanyRole",
       "label": "SecretarialCompanyRole",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SecretarialCompanyRole. Source service description: The Secretarial Company Role Service provides methods that allow for the retrieval and deletion of Secretarial Company Roles This service requires authentication.",
+      "definition": "The Secretarial Company Role Service provides methods that allow for the retrieval and deletion of Secretarial Company Roles This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SecretarialCompanyRole",
       "modelClass": "sage:model/SecretarialCompanyRole"
@@ -17271,7 +17271,7 @@
       "id": "sage:resource/SecretarialShareClass",
       "label": "SecretarialShareClass",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SecretarialShareClass. Source service description: The Secretarial Share Class Service provides methods that allow for the retrieval and deletion of Secretarial Share Classes. This service requires authentication.",
+      "definition": "The Secretarial Share Class Service provides methods that allow for the retrieval and deletion of Secretarial Share Classes. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SecretarialShareClass",
       "modelClass": "sage:model/SecretarialShareClass"
@@ -17280,7 +17280,7 @@
       "id": "sage:resource/SecretarialShareholder",
       "label": "SecretarialShareholder",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SecretarialShareholder. Source service description: The Secretarial Shareholder Service provides methods that allow for the retrieval of Secretarial Shareholders. This service requires authentication.",
+      "definition": "The Secretarial Shareholder Service provides methods that allow for the retrieval of Secretarial Shareholders. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SecretarialShareholder",
       "modelClass": "sage:model/SecretarialShareholder"
@@ -17289,7 +17289,7 @@
       "id": "sage:resource/SecretarialStakeHolder",
       "label": "SecretarialStakeHolder",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SecretarialStakeHolder. Source service description: The Secretarial Stake Holder Service provides methods that allow for the retrieval and deletion of Secretarial Stake Holders. This service requires authentication.",
+      "definition": "The Secretarial Stake Holder Service provides methods that allow for the retrieval and deletion of Secretarial Stake Holders. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SecretarialStakeHolder",
       "modelClass": null
@@ -17298,7 +17298,7 @@
       "id": "sage:resource/Supplier",
       "label": "Supplier",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Supplier. Source service description: The Supplier Service provides methods that allow for the retrieval, creation and deletion of Suppliers. This service requires authentication.",
+      "definition": "The Supplier Service provides methods that allow for the retrieval, creation and deletion of Suppliers. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "Supplier",
       "modelClass": "sage:model/Supplier"
@@ -17307,7 +17307,7 @@
       "id": "sage:resource/SupplierAdditionalContactDetail",
       "label": "SupplierAdditionalContactDetail",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierAdditionalContactDetail. Source service description: The Supplier Additional Contact Detail Service provides methods that allow for the retrieval, creation and deletion of Supplier Additional Contact Detail. This service requires authentication.",
+      "definition": "The Supplier Additional Contact Detail Service provides methods that allow for the retrieval, creation and deletion of Supplier Additional Contact Detail. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierAdditionalContactDetail",
       "modelClass": "sage:model/SupplierAdditionalContactDetail"
@@ -17316,7 +17316,7 @@
       "id": "sage:resource/SupplierAdjustment",
       "label": "SupplierAdjustment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierAdjustment. Source service description: The Supplier Adjustment Service provides methods that allow for the retrieval and creation of Supplier Adjustment. Additional methods assist in calculating the total values of a Supplier Adjustment. This service requires authentication.",
+      "definition": "The Supplier Adjustment Service provides methods that allow for the retrieval and creation of Supplier Adjustment. Additional methods assist in calculating the total values of a Supplier Adjustment. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierAdjustment",
       "modelClass": "sage:model/SupplierAdjustment"
@@ -17325,7 +17325,7 @@
       "id": "sage:resource/SupplierAgeing",
       "label": "SupplierAgeing",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierAgeing. Source service description: The Supplier Ageing Service provides methods that allow for the retrieval of Supplier Ageing statements. This service requires authentication.",
+      "definition": "The Supplier Ageing Service provides methods that allow for the retrieval of Supplier Ageing statements. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierAgeing",
       "modelClass": "sage:model/SupplierAgeing"
@@ -17334,7 +17334,7 @@
       "id": "sage:resource/SupplierBankDetail",
       "label": "SupplierBankDetail",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierBankDetail. Source service description: The Supplier Bank Detail Service provides methods that allow for the retrieval, creation and deletion of Supplier Bank Details. This service requires authentication.",
+      "definition": "The Supplier Bank Detail Service provides methods that allow for the retrieval, creation and deletion of Supplier Bank Details. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierBankDetail",
       "modelClass": "sage:model/SupplierBankDetail"
@@ -17343,7 +17343,7 @@
       "id": "sage:resource/SupplierCategory",
       "label": "SupplierCategory",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierCategory. Source service description: The Supplier Category Service provides methods that allow for the retrieval, creation and deletion of Supplier Categories. This service requires authentication.",
+      "definition": "The Supplier Category Service provides methods that allow for the retrieval, creation and deletion of Supplier Categories. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierCategory",
       "modelClass": "sage:model/SupplierCategory"
@@ -17352,7 +17352,7 @@
       "id": "sage:resource/SupplierInvoice",
       "label": "SupplierInvoice",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierInvoice. Source service description: The Supplier Invoice Service provides methods that allow for the retrieval, creation, calculation and email of Supplier Invoices. This service requires authentication.",
+      "definition": "The Supplier Invoice Service provides methods that allow for the retrieval, creation, calculation and email of Supplier Invoices. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierInvoice",
       "modelClass": "sage:model/SupplierInvoice"
@@ -17361,7 +17361,7 @@
       "id": "sage:resource/SupplierInvoiceAttachment",
       "label": "SupplierInvoiceAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierInvoiceAttachment. Source service description: The Supplier Invoice Attachment provides methods that allow attachments for supplier invoices. This service requires authentication.",
+      "definition": "The Supplier Invoice Attachment provides methods that allow attachments for supplier invoices. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierInvoiceAttachment",
       "modelClass": null
@@ -17370,7 +17370,7 @@
       "id": "sage:resource/SupplierNote",
       "label": "SupplierNote",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierNote. Source service description: The Supplier Note service provides methods that allow for the retrieval, creation and deletion of Supplier Notes. This service requires authentication.",
+      "definition": "The Supplier Note service provides methods that allow for the retrieval, creation and deletion of Supplier Notes. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierNote",
       "modelClass": "sage:model/SupplierNote"
@@ -17379,7 +17379,7 @@
       "id": "sage:resource/SupplierNoteAttachment",
       "label": "SupplierNoteAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierNoteAttachment. Source service description: The Supplier Note Attachment Service provides a method that allows for the creation of Supplier Note Attachments. This service requires authentication.",
+      "definition": "The Supplier Note Attachment Service provides a method that allows for the creation of Supplier Note Attachments. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierNoteAttachment",
       "modelClass": null
@@ -17388,7 +17388,7 @@
       "id": "sage:resource/SupplierOpeningBalance",
       "label": "SupplierOpeningBalance",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierOpeningBalance. Source service description: The Supplier Opening Balance Service provides methods that allow for the retrieval and creation of Supplier Opening Balances. This service requires authentication.",
+      "definition": "The Supplier Opening Balance Service provides methods that allow for the retrieval and creation of Supplier Opening Balances. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierOpeningBalance",
       "modelClass": "sage:model/SupplierOpeningBalance"
@@ -17397,7 +17397,7 @@
       "id": "sage:resource/SupplierPayment",
       "label": "SupplierPayment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierPayment. Source service description: The Supplier Payment Service provides methods that allow for the retrieval and creation of Supplier Payments. This service requires authentication.",
+      "definition": "The Supplier Payment Service provides methods that allow for the retrieval and creation of Supplier Payments. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierPayment",
       "modelClass": "sage:model/SupplierPayment"
@@ -17406,7 +17406,7 @@
       "id": "sage:resource/SupplierPurchaseHistory",
       "label": "SupplierPurchaseHistory",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierPurchaseHistory. Source service description: The Supplier Purchase History Service provides methods that allow for the retrieval of Supplier Purchase History. This service requires authentication.",
+      "definition": "The Supplier Purchase History Service provides methods that allow for the retrieval of Supplier Purchase History. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierPurchaseHistory",
       "modelClass": null
@@ -17415,7 +17415,7 @@
       "id": "sage:resource/SupplierReturn",
       "label": "SupplierReturn",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierReturn. Source service description: The Supplier Return Service provides methods that allow for the retrieval and creation of Supplier Returns. Additional methods assist in calculating the total values of a Supplier Return and emailing Supplier Return. This service requires authentication.",
+      "definition": "The Supplier Return Service provides methods that allow for the retrieval and creation of Supplier Returns. Additional methods assist in calculating the total values of a Supplier Return and emailing Supplier Return. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierReturn",
       "modelClass": "sage:model/SupplierReturn"
@@ -17424,7 +17424,7 @@
       "id": "sage:resource/SupplierReturnAttachment",
       "label": "SupplierReturnAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierReturnAttachment. Source service description: The Supplier Return Attachment provides methods that allow attachments for supplier returns. This service requires authentication.",
+      "definition": "The Supplier Return Attachment provides methods that allow attachments for supplier returns. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierReturnAttachment",
       "modelClass": null
@@ -17433,7 +17433,7 @@
       "id": "sage:resource/SupplierStatement",
       "label": "SupplierStatement",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierStatement. Source service description: The Supplier Statement Controller provides a Get method to return the specified Supplier Statement based on the request model sent through. This service requires authentication.",
+      "definition": "The Supplier Statement Controller provides a Get method to return the specified Supplier Statement based on the request model sent through. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierStatement",
       "modelClass": null
@@ -17442,7 +17442,7 @@
       "id": "sage:resource/SupplierTransactionListing",
       "label": "SupplierTransactionListing",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupplierTransactionListing. Source service description: The Supplier Transaction Listing Service provides methods to get a list of Supplier Transactions. This service requires authentication.",
+      "definition": "The Supplier Transaction Listing Service provides methods to get a list of Supplier Transactions. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "SupplierTransactionListing",
       "modelClass": null
@@ -17451,7 +17451,7 @@
       "id": "sage:resource/SupportLoginAudit",
       "label": "SupportLoginAudit",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping SupportLoginAudit; no further definition is supplied.",
+      "definition": "Sage API service SupportLoginAudit; no further service definition was present in the endpoint catalogue.",
       "definitionStatus": "name-only",
       "serviceId": "SupportLoginAudit",
       "modelClass": null
@@ -17460,7 +17460,7 @@
       "id": "sage:resource/TakeOnBalance",
       "label": "TakeOnBalance",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TakeOnBalance. Source service description: The Take On Balance Service provides methods that allow for the retrieval and creation of Take On Account Details. This service requires authentication.",
+      "definition": "The Take On Balance Service provides methods that allow for the retrieval and creation of Take On Account Details. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TakeOnBalance",
       "modelClass": null
@@ -17469,7 +17469,7 @@
       "id": "sage:resource/TaxAdjustment",
       "label": "TaxAdjustment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TaxAdjustment. Source service description: The Tax Adjustment Service provides methods to get a list of Tax Adjustments, a specific Tax Adjustment, saving of a specific Tax Adjustment, saving of a batch of Tax Adjustments. This service requires authentication.",
+      "definition": "The Tax Adjustment Service provides methods to get a list of Tax Adjustments, a specific Tax Adjustment, saving of a specific Tax Adjustment, saving of a batch of Tax Adjustments. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TaxAdjustment",
       "modelClass": "sage:model/TaxAdjustment"
@@ -17478,7 +17478,7 @@
       "id": "sage:resource/TaxInvoice",
       "label": "TaxInvoice",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TaxInvoice. Source service description: The Tax Invoice Service provides methods that allow for the retrieval and creation of Tax Invoices. This service requires authentication.",
+      "definition": "The Tax Invoice Service provides methods that allow for the retrieval and creation of Tax Invoices. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TaxInvoice",
       "modelClass": "sage:model/TaxInvoice"
@@ -17487,7 +17487,7 @@
       "id": "sage:resource/TaxInvoiceAttachment",
       "label": "TaxInvoiceAttachment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TaxInvoiceAttachment. Source service description: The Tax Invoice Attachment provides methods that allow attachments for tax invoices. This service requires authentication.",
+      "definition": "The Tax Invoice Attachment provides methods that allow attachments for tax invoices. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TaxInvoiceAttachment",
       "modelClass": null
@@ -17496,7 +17496,7 @@
       "id": "sage:resource/TaxPeriod",
       "label": "TaxPeriod",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TaxPeriod. Source service description: The Tax Period Service provides methods that allow for the retrieval of Tax Periods. Additional methods assist in deleting, opening and closing Tax Periods and several helper methods. This service requires authentication.",
+      "definition": "The Tax Period Service provides methods that allow for the retrieval of Tax Periods. Additional methods assist in deleting, opening and closing Tax Periods and several helper methods. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TaxPeriod",
       "modelClass": "sage:model/TaxPeriod"
@@ -17505,7 +17505,7 @@
       "id": "sage:resource/TaxRateAdjustment",
       "label": "TaxRateAdjustment",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TaxRateAdjustment. Source service description: The Tax Rate Adjustment Service provides methods to get a Tax Rate Adjustment. This service requires authentication.",
+      "definition": "The Tax Rate Adjustment Service provides methods to get a Tax Rate Adjustment. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TaxRateAdjustment",
       "modelClass": "sage:model/TaxRateAdjustment"
@@ -17514,7 +17514,7 @@
       "id": "sage:resource/TaxType",
       "label": "TaxType",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TaxType. Source service description: The Tax Type Service provides methods to get a list of Tax Types, get a specific Tax Type, save a Tax Type, and delete a specific Tax Type. This service requires authentication.",
+      "definition": "The Tax Type Service provides methods to get a list of Tax Types, get a specific Tax Type, save a Tax Type, and delete a specific Tax Type. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TaxType",
       "modelClass": "sage:model/TaxType"
@@ -17523,8 +17523,8 @@
       "id": "sage:resource/Test",
       "label": "Test",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping Test; no further definition is supplied.",
-      "definitionStatus": "name-only",
+      "definition": "Sage API service exposing GET /Test/Get and GET /Test/Policy. The public API catalogue provides no operation descriptions or response schemas sufficient to infer their purpose.",
+      "definitionStatus": "structurally-defined",
       "serviceId": "Test",
       "modelClass": null
     },
@@ -17532,7 +17532,7 @@
       "id": "sage:resource/TimeTrackingCustomer",
       "label": "TimeTrackingCustomer",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TimeTrackingCustomer. Source service description: The Time Tracking Customer Service provides methods that allow for the retrieval of Time Tracking Customers. This service requires authentication.",
+      "definition": "The Time Tracking Customer Service provides methods that allow for the retrieval of Time Tracking Customers. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TimeTrackingCustomer",
       "modelClass": null
@@ -17541,7 +17541,7 @@
       "id": "sage:resource/TimeTrackingExpense",
       "label": "TimeTrackingExpense",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TimeTrackingExpense. Source service description: The Time Tracking Expense Service provides methods that allow for the retrieval, creation and deletion of Time Tracking Expenses. This service requires authentication.",
+      "definition": "The Time Tracking Expense Service provides methods that allow for the retrieval, creation and deletion of Time Tracking Expenses. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TimeTrackingExpense",
       "modelClass": "sage:model/TimeTrackingExpense"
@@ -17550,7 +17550,7 @@
       "id": "sage:resource/TimeTrackingProject",
       "label": "TimeTrackingProject",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TimeTrackingProject. Source service description: The Time Tracking Project Service provides methods that allow for the retrieval, creation and deletion of Time Tracking Projects. This service requires authentication.",
+      "definition": "The Time Tracking Project Service provides methods that allow for the retrieval, creation and deletion of Time Tracking Projects. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TimeTrackingProject",
       "modelClass": "sage:model/TimeTrackingProject"
@@ -17559,7 +17559,7 @@
       "id": "sage:resource/TimeTrackingTask",
       "label": "TimeTrackingTask",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TimeTrackingTask. Source service description: The Time Tracking Task Service provides methods that allow for the retrieval, creation and deletion of Time Tracking Tasks. This service requires authentication.",
+      "definition": "The Time Tracking Task Service provides methods that allow for the retrieval, creation and deletion of Time Tracking Tasks. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TimeTrackingTask",
       "modelClass": "sage:model/TimeTrackingTask"
@@ -17568,7 +17568,7 @@
       "id": "sage:resource/TimeTrackingTimesheet",
       "label": "TimeTrackingTimesheet",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TimeTrackingTimesheet. Source service description: The Time Tracking Timesheet Service provides methods that allow for the retrieval, creation and deletion of Time Tracking Timesheets. This service requires authentication.",
+      "definition": "The Time Tracking Timesheet Service provides methods that allow for the retrieval, creation and deletion of Time Tracking Timesheets. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TimeTrackingTimesheet",
       "modelClass": "sage:model/TimeTrackingTimesheet"
@@ -17577,7 +17577,7 @@
       "id": "sage:resource/TimeTrackingUser",
       "label": "TimeTrackingUser",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TimeTrackingUser. Source service description: The Time Tracking User Service provides methods that allow for the retrieval, creation and deletion of Time Tracking Users. This service requires authentication.",
+      "definition": "The Time Tracking User Service provides methods that allow for the retrieval, creation and deletion of Time Tracking Users. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TimeTrackingUser",
       "modelClass": "sage:model/TimeTrackingUser"
@@ -17586,7 +17586,7 @@
       "id": "sage:resource/ToDoList",
       "label": "ToDoList",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping ToDoList. Source service description: The To Do List Service provides methods that allow for the retrieval of To Do list items. This service requires authentication.",
+      "definition": "The To Do List Service provides methods that allow for the retrieval of To Do list items. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "ToDoList",
       "modelClass": null
@@ -17595,7 +17595,7 @@
       "id": "sage:resource/TopCustomersByOutstandingBalance",
       "label": "TopCustomersByOutstandingBalance",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TopCustomersByOutstandingBalance. Source service description: The Top Customers By Outstanding Balance Service provides a method that allows for the retrieval of Top Customers By Outstanding Balance. This service requires authentication.",
+      "definition": "The Top Customers By Outstanding Balance Service provides a method that allows for the retrieval of Top Customers By Outstanding Balance. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TopCustomersByOutstandingBalance",
       "modelClass": null
@@ -17604,7 +17604,7 @@
       "id": "sage:resource/TopCustomersBySales",
       "label": "TopCustomersBySales",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TopCustomersBySales. Source service description: Gets the Top Customers by Sales. Used by the dashboard charts. This service requires authentication.",
+      "definition": "Gets the Top Customers by Sales. Used by the dashboard charts. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TopCustomersBySales",
       "modelClass": null
@@ -17613,7 +17613,7 @@
       "id": "sage:resource/TopPurchasedItems",
       "label": "TopPurchasedItems",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TopPurchasedItems. Source service description: The Top Purchased Items Service provides methods that allow for the retrieval of Top Purchased Items. This service requires authentication.",
+      "definition": "The Top Purchased Items Service provides methods that allow for the retrieval of Top Purchased Items. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TopPurchasedItems",
       "modelClass": null
@@ -17622,7 +17622,7 @@
       "id": "sage:resource/TopSellingItems",
       "label": "TopSellingItems",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TopSellingItems. Source service description: The Top Selling Item Service provides methods that allow for the retrieval of the Top Selling Item. This service requires authentication.",
+      "definition": "The Top Selling Item Service provides methods that allow for the retrieval of the Top Selling Item. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TopSellingItems",
       "modelClass": null
@@ -17631,7 +17631,7 @@
       "id": "sage:resource/TopSellingItemsByValueOnHand",
       "label": "TopSellingItemsByValueOnHand",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TopSellingItemsByValueOnHand. Source service description: The Top Selling Items by Value on Hand Controller return the list of the top items by the value on hand. This service requires authentication.",
+      "definition": "The Top Selling Items by Value on Hand Controller return the list of the top items by the value on hand. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TopSellingItemsByValueOnHand",
       "modelClass": null
@@ -17640,7 +17640,7 @@
       "id": "sage:resource/TopSuppliersByOutstandingBalance",
       "label": "TopSuppliersByOutstandingBalance",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TopSuppliersByOutstandingBalance. Source service description: The Top Suppliers By Outstanding Balance Service provides a method that allows for the retrieval of Top Suppliers By Outstanding Balance. This service requires authentication.",
+      "definition": "The Top Suppliers By Outstanding Balance Service provides a method that allows for the retrieval of Top Suppliers By Outstanding Balance. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TopSuppliersByOutstandingBalance",
       "modelClass": null
@@ -17649,7 +17649,7 @@
       "id": "sage:resource/TopSuppliersByPurchases",
       "label": "TopSuppliersByPurchases",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TopSuppliersByPurchases. Source service description: Gets the Top Suppliers by Purchases. Used by the dashboard charts. This service requires authentication.",
+      "definition": "Gets the Top Suppliers by Purchases. Used by the dashboard charts. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TopSuppliersByPurchases",
       "modelClass": null
@@ -17658,7 +17658,7 @@
       "id": "sage:resource/TrialBalance",
       "label": "TrialBalance",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TrialBalance. Source service description: The Trial Balance service provides a method to Export the Trial Balance. This service requires authentication.",
+      "definition": "The Trial Balance service provides a method to Export the Trial Balance. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TrialBalance",
       "modelClass": null
@@ -17667,7 +17667,7 @@
       "id": "sage:resource/TrialBalanceExportMapping",
       "label": "TrialBalanceExportMapping",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping TrialBalanceExportMapping. Source service description: The Trial Balance Export Mapping Service provides methods that allow for the retrieval of Trial Balance Export Mappings. This service requires authentication.",
+      "definition": "The Trial Balance Export Mapping Service provides methods that allow for the retrieval of Trial Balance Export Mappings. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "TrialBalanceExportMapping",
       "modelClass": null
@@ -17676,7 +17676,7 @@
       "id": "sage:resource/UserDefinedField",
       "label": "UserDefinedField",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping UserDefinedField. Source service description: This service requires authentication.",
+      "definition": "This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "UserDefinedField",
       "modelClass": null
@@ -17685,7 +17685,7 @@
       "id": "sage:resource/VAT201Report",
       "label": "VAT201Report",
       "kind": "apiResource",
-      "definition": "Endpoint catalogue resource grouping VAT201Report. Source service description: The VAT201 Controller returns the List of values that is used to populate the VAT201 Report based on the codes. This service requires authentication.",
+      "definition": "The VAT201 Controller returns the List of values that is used to populate the VAT201 Report based on the codes. This service requires authentication.",
       "definitionStatus": "source-defined",
       "serviceId": "VAT201Report",
       "modelClass": null
