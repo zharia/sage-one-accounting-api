@@ -4236,6 +4236,368 @@
         "annotations": [],
         "description": ""
       }
+    ],
+    "AccountantEvent": [
+      {
+        "name": "CompanyId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TotalTasks",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TotalNotes",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "EventDate",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "BudgetAccountBalance": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "AccountBalances",
+        "type": "Account Balance",
+        "modelRef": "AccountBalance",
+        "isCollection": true,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "ReportingGroup": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ParentReportingGroupId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "AccountCategory",
+        "type": "Account Category",
+        "modelRef": "AccountCategory",
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "SalesByItem": [
+      {
+        "name": "ID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TransactionID",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DocumentTypeId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "DocumentNumber",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "CustomerName",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ItemCode",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ItemDescription",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "ItemCodeAndDescription",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "UnitPriceExclusive",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Quantity",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TotalCost",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "TotalSelling",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Date",
+        "type": "date",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "LastCost",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "PriceExclusive",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "GPAmount",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "GPPercentage",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
+    ],
+    "TopCustomersBySales": [
+      {
+        "name": "CustomerId",
+        "type": "integer",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Exclusive",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      },
+      {
+        "name": "Total",
+        "type": "decimal",
+        "modelRef": null,
+        "isCollection": false,
+        "required": false,
+        "readOnly": false,
+        "nullable": false,
+        "annotations": [],
+        "description": ""
+      }
     ]
   },
   "modelSources": {
@@ -4421,6 +4783,31 @@
     },
     "IncomeVsExpensesPeriodGrouping": {
       "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-IncomeVsExpense-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-model-field-table-and-example"
+    },
+    "AccountantEvent": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-AccountantEvent-GetEventsInDateRange",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-model-field-table-and-example"
+    },
+    "BudgetAccountBalance": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-AccountBalance-GetAccountBudgets",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-model-field-table-and-example"
+    },
+    "ReportingGroup": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ReportingGroup-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-model-field-table-and-example"
+    },
+    "SalesByItem": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-SalesByItem-Get",
+      "retrievedAt": "2026-12-06T00:00:00Z",
+      "sourceKind": "endpoint-response-model-field-table-and-example"
+    },
+    "TopCustomersBySales": {
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/POST-TopCustomersBySales-Get",
       "retrievedAt": "2026-12-06T00:00:00Z",
       "sourceKind": "endpoint-response-model-field-table-and-example"
     }
@@ -5315,13 +5702,11 @@
     }
   },
   "unresolved": {
-    "AccountantEvent": "help site returned error/offline pages after retries (rate limited)",
     "AllocatedCustomerDocument": "help site returned error/offline pages after retries (rate limited)",
     "AllocatedSupplierDocument": "help site returned error/offline pages after retries (rate limited)",
     "BalanceSheetReportingLevel": "help site returned error/offline pages after retries (rate limited)",
     "BankAccountTransactionListing": "fetch failed: fetch failed",
     "BankAccountTransactionListingDetail": "help site returned error/offline pages after retries (rate limited)",
-    "BudgetAccountBalance": "help site returned error/offline pages after retries (rate limited)",
     "DetailedLedgerTransaction": "help site returned error/offline pages after retries (rate limited)",
     "DocumentHistory": "help site returned error/offline pages after retries (rate limited)",
     "DocumentUserDefinedField": "help site returned error/offline pages after retries (rate limited)",
@@ -5333,8 +5718,6 @@
     "PriceListReportLine": "help site returned error/offline pages after retries (rate limited)",
     "PriceListReportLineItem": "help site returned error/offline pages after retries (rate limited)",
     "ProfitAndLossReportingLevel": "help site returned error/offline pages after retries (rate limited)",
-    "ReportingGroup": "help site returned error/offline pages after retries (rate limited)",
-    "SalesByItem": "help site returned error/offline pages after retries (rate limited)",
     "ScheduleFrequency": "help site returned error/offline pages after retries (rate limited)",
     "SecretarialStakeHolder": "help site returned error/offline pages after retries (rate limited)",
     "SupplierPurchaseHistory": "help site returned error/offline pages after retries (rate limited)",
@@ -5345,7 +5728,6 @@
     "TimeTrackingProjectListingSummary": "help site returned error/offline pages after retries (rate limited)",
     "TimeTrackingProjectSummary": "help site returned error/offline pages after retries (rate limited)",
     "TimeTrackingSummaryEntry": "help site returned error/offline pages after retries (rate limited)",
-    "TopCustomersBySales": "help site returned error/offline pages after retries (rate limited)",
     "TopPurchasedItem": "help site returned error/offline pages after retries (rate limited)",
     "TopSellingItem": "help site returned error/offline pages after retries (rate limited)",
     "TopSellingItemByValueOnHand": "help site returned error/offline pages after retries (rate limited)",
