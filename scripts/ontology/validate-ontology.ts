@@ -20,6 +20,7 @@ type OntologyClass = {
   kind: string;
   definition: string;
   definitionStatus: string;
+  source?: { snapshot?: string; sourceUrl?: string };
   properties?: Property[];
   values?: EnumValue[];
   requiresAuthentication?: boolean;
@@ -461,6 +462,30 @@ for (const [name, rawEnum] of Object.entries(extensions.enums)) {
     `Source enum drift: ${name}`,
   );
 }
+const taxReportingType = byId.get("sage:enum/TaxReportingType");
+assert.ok(taxReportingType, "Missing Sage TaxReportingType enumeration");
+assert.deepEqual(taxReportingType.values, [
+  { name: "None", value: 0, description: "" },
+  { name: "SimpleBAS", value: 1, description: "" },
+  { name: "SST", value: 2, description: "" },
+]);
+assert.equal(
+  taxReportingType.source?.sourceUrl,
+  "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=TaxReportingType",
+);
+const documentHistory = byId.get("sage:model/DocumentHistory");
+assert.equal(documentHistory?.properties?.length, 8);
+assert.equal(
+  documentHistory?.source?.sourceUrl,
+  "https://accounting.sageone.co.za/api/2.0.0/Help/ResourceModel?modelName=DocumentHistory",
+);
+const exchangeRateResponse = byId.get("sage:model/ExchangeRateResponse");
+assert.equal(exchangeRateResponse?.properties?.length, 17);
+assert.equal(
+  exchangeRateResponse?.source?.sourceUrl,
+  "https://accounting.sageone.co.za/api/2.0.0/Help/Api/GET-ExchangeRates-Get_date_currencyIds",
+);
+
 for (const service of catalogue.services) {
   const item = byId.get(`sage:service/${service.serviceId}`);
   assert.ok(item, `Missing source service: ${service.serviceId}`);
