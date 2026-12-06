@@ -19190,6 +19190,16 @@
       "target": "sage:model/BankImportMappingSettings"
     },
     {
+      "source": "sage:operation/GET-BankStatementTransaction-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/BankStatementTransaction"
+    },
+    {
+      "source": "sage:operation/GET-BankStatementTransaction-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/BankStatementTransaction"
+    },
+    {
       "source": "sage:operation/GET-BankTransaction-Get",
       "slot": "response.itemModelName",
       "target": "sage:model/BaseBankTransaction"
@@ -19385,6 +19395,16 @@
       "target": "sage:model/CashMovementRequestModel"
     },
     {
+      "source": "sage:operation/POST-CashMovement-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/CashMovement"
+    },
+    {
+      "source": "sage:operation/POST-CashMovement-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/CashMovement"
+    },
+    {
       "source": "sage:operation/GET-City-Get",
       "slot": "response.itemModelName",
       "target": "sage:model/City"
@@ -19543,6 +19563,26 @@
       "source": "sage:operation/GET-CRMActivityCategory-Get-id",
       "slot": "response.modelName",
       "target": "sage:model/CRMActivityCategory"
+    },
+    {
+      "source": "sage:operation/GET-Currency-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/CurrencyResponse"
+    },
+    {
+      "source": "sage:operation/GET-Currency-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/CurrencyResponse"
+    },
+    {
+      "source": "sage:operation/GET-Currency-Get-id",
+      "slot": "response.itemModelName",
+      "target": "sage:model/CurrencyResponse"
+    },
+    {
+      "source": "sage:operation/GET-Currency-Get-id",
+      "slot": "response.field.Results",
+      "target": "sage:model/CurrencyResponse"
     },
     {
       "source": "sage:operation/POST-Customer-Save",
@@ -20170,6 +20210,16 @@
       "target": "sage:model/CustomerSalesHistoryRequestModel"
     },
     {
+      "source": "sage:operation/POST-CustomerSalesHistory-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/CustomerSalesHistory"
+    },
+    {
+      "source": "sage:operation/POST-CustomerSalesHistory-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/CustomerSalesHistory"
+    },
+    {
       "source": "sage:operation/POST-CustomerStatement-Get",
       "slot": "request.modelName",
       "target": "sage:model/CustomerStatementRequestModel"
@@ -20483,6 +20533,16 @@
       "source": "sage:operation/GET-EmailSignatureTemplate-GetPopulatedSignatureByDocumentId-id",
       "slot": "response.modelName",
       "target": "sage:model/EmailSignatureTemplate"
+    },
+    {
+      "source": "sage:operation/GET-EmailTemplatePlaceHolder-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/EmailTemplatePlaceHolder"
+    },
+    {
+      "source": "sage:operation/GET-EmailTemplatePlaceHolder-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/EmailTemplatePlaceHolder"
     },
     {
       "source": "sage:operation/GET-FinancialYear-Get",
@@ -23775,6 +23835,16 @@
       "target": "sage:model/TimeTrackingProjectStaff"
     },
     {
+      "source": "sage:operation/GET-ToDoList-Get",
+      "slot": "response.itemModelName",
+      "target": "sage:model/ToDoListItem"
+    },
+    {
+      "source": "sage:operation/GET-ToDoList-Get",
+      "slot": "response.field.Results",
+      "target": "sage:model/ToDoListItem"
+    },
+    {
       "source": "sage:operation/POST-TopCustomersByOutstandingBalance-Get",
       "slot": "request.modelName",
       "target": "sage:model/TopCustomersByOutstandingBalanceRequestModel"
@@ -24531,18 +24601,6 @@
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/GET-BankStatementTransaction-Get",
-      "slot": "response.itemModelName",
-      "name": "BankStatementTransaction",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-BankStatementTransaction-Get",
-      "slot": "response.field.Results",
-      "name": "BankStatementTransaction",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-BankTransactionAttachment-Save",
       "slot": "response.field.Content",
       "name": "HttpContent",
@@ -24591,42 +24649,6 @@
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/POST-CashMovement-Get",
-      "slot": "response.itemModelName",
-      "name": "CashMovement",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CashMovement-Get",
-      "slot": "response.field.Results",
-      "name": "CashMovement",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Currency-Get",
-      "slot": "response.itemModelName",
-      "name": "CurrencyResponse",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Currency-Get",
-      "slot": "response.field.Results",
-      "name": "CurrencyResponse",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Currency-Get-id",
-      "slot": "response.itemModelName",
-      "name": "CurrencyResponse",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-Currency-Get-id",
-      "slot": "response.field.Results",
-      "name": "CurrencyResponse",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-CustomerAgeing-GetSummary",
       "slot": "response.field.AgeingTransactions",
       "name": "AgeingTransaction",
@@ -24669,18 +24691,6 @@
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/POST-CustomerSalesHistory-Get",
-      "slot": "response.itemModelName",
-      "name": "CustomerSalesHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/POST-CustomerSalesHistory-Get",
-      "slot": "response.field.Results",
-      "name": "CustomerSalesHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-CustomerStatement-Export",
       "slot": "response.field.Content",
       "name": "HttpContent",
@@ -24714,18 +24724,6 @@
       "source": "sage:operation/GET-DocumentUserDefinedFields-Get",
       "slot": "response.field.Results",
       "name": "DocumentUserDefinedField",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-EmailTemplatePlaceHolder-Get",
-      "slot": "response.itemModelName",
-      "name": "EmailTemplatePlaceHolder",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-EmailTemplatePlaceHolder-Get",
-      "slot": "response.field.Results",
-      "name": "EmailTemplatePlaceHolder",
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
@@ -25077,18 +25075,6 @@
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/GET-ToDoList-Get",
-      "slot": "response.itemModelName",
-      "name": "ToDoListItem",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ToDoList-Get",
-      "slot": "response.field.Results",
-      "name": "ToDoListItem",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-TopCustomersBySales-Get",
       "slot": "response.itemModelName",
       "name": "TopCustomersBySales",
@@ -25198,10 +25184,10 @@
     }
   ],
   "operationReferenceStatistics": {
-    "modelReferenceCount": 1153,
+    "modelReferenceCount": 1167,
     "enumReferenceCount": 123,
     "schemaModelReferenceCount": 263,
-    "unresolvedReferenceCount": 123
+    "unresolvedReferenceCount": 109
   },
   "schemaModels": {
     "file": "schema-models.json",
