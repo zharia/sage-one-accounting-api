@@ -48,6 +48,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:mcp": "pnpm --filter @bytemoney/sage-one-accounting-mcp run test",
+    "verify:mcp": "pnpm --filter @bytemoney/sage-one-accounting-mcp run verify",
     "test:live": "vitest run --config vitest.live.config.ts",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint .",

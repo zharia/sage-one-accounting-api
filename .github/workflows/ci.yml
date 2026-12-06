@@ -65,3 +65,6 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Verify MCP package (M009-S05 / TD-012)
+        run: pnpm verify:mcp
