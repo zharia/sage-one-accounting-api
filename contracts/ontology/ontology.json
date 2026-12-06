@@ -4,7 +4,7 @@
   "ontologyVersion": "0.1.0",
   "title": "Sage One Accounting SDK Ontology",
   "purpose": "A source-grounded semantic and structural model of the Sage One Accounting SDK's supported Sage One Accounting API surface (API v2.0.0), including its services, operations, resource models, enumerations, request/response contracts, relationships and evidence status. It is not a universal accounting ontology.",
-  "sourcePolicy": "The captured public Sage One Accounting API v2.0.0 specification and its ResourceModel/enum pages are authoritative for documented wire structure and behaviour. Definitions derived from endpoint names, summaries or model fields are explicitly marked structurally-defined. Sage documentation is not extended by assumptions; unavailable or undocumented semantics remain unresolved.",
+  "sourcePolicy": "The captured public Sage One Accounting API v2.0.0 specification, endpoint method pages, ResourceModel pages and enumeration tables are authoritative for documented wire structure and behaviour. Definitions derived from endpoint names, summaries, field tables or examples are explicitly marked structurally-defined. Sage documentation is not extended by assumptions; unavailable or undocumented semantics remain unresolved.",
   "sources": [
     {
       "id": "sage-api-help",
@@ -24,7 +24,7 @@
     {
       "id": "sage-model-extensions",
       "name": "Additive Sage model/enum discovery",
-      "accessedAt": "2026-11-23",
+      "accessedAt": "2026-12-06",
       "artifact": "contracts/sage-api/snapshots/model-extensions.json",
       "method": "Only parsed property tables and enumeration tables are admitted; unresolved pages are not guessed."
     },
@@ -33,6 +33,15 @@
       "name": "Sage endpoint catalogue",
       "accessedAt": "2026-11-21",
       "artifact": "contracts/sage-api/endpoint-catalogue.json"
+    },
+    {
+      "id": "sage-endpoint-model-docs",
+      "name": "Sage One Accounting API endpoint method documentation",
+      "url": "https://accounting.sageone.co.za/api/2.0.0/Help/Api/",
+      "apiVersion": "2.0.0",
+      "accessedAt": "2026-12-06",
+      "artifact": "contracts/sage-api/snapshots/model-extensions.json",
+      "method": "Response resource field tables and response examples are used only to define structural response models where a separate ResourceModel page is unavailable."
     }
   ],
   "definitionStatus": [
