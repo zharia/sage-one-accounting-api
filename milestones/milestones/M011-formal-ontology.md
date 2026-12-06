@@ -34,7 +34,11 @@ Make domain definitions, Sage API representations and semantic relationships exp
 - [x] Validator is part of mandatory `pnpm verify`.
 - [ ] Full `pnpm verify` passes on the final PR head.
 
-## Verification evidence\n\nFull verification, Node 24 and Node 26 CI jobs, Security and Documentation workflows passed on commit [96a846a](https://github.com/zharia/sage-one-accounting-api/commit/96a846a059fc1dd7f1711a126b37aa81809cc9ff). The full verification job includes ontology source-parity and graph checks.\n\n## Current inventory
+## Verification evidence
+
+Full verification, Node 24 and Node 26 CI jobs, Security and Documentation workflows passed on commit [96a846a](https://github.com/zharia/sage-one-accounting-api/commit/96a846a059fc1dd7f1711a126b37aa81809cc9ff). The full verification job includes ontology source-parity and graph checks.
+
+## Current inventory
 
 - 25 curated accounting concepts
 - 162 services
