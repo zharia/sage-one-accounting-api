@@ -10,7 +10,7 @@ The machine-readable authority is [`contracts/ontology/ontology.json`](../../con
 - all 162 services and all 622 operations in the captured endpoint catalogue;
 - all 180 resource models assembled from the base and additive model snapshots;
 - all 22 captured enumerations and their literal values;
-- all 162 endpoint resource groupings and 137 schema-wrapper/projection models discovered from operation contracts;
+- all 162 endpoint resource groupings and 137 distinct non-ResourceModel schema-name records discovered from operation contracts, classified as 129 object schemas, 3 primitive types, 2 media types and 3 framework types;
 - every captured resource-model property (2,200 in the current snapshot), plus operation request/response fields;
 - typed model and enum reference edges, plus unresolved references;
 - source metadata, evidence status and ontology axioms.
@@ -63,13 +63,13 @@ These are contract facts, not universal business rules. In particular, `required
 - `conceptRelations` records curated conceptual relations and carries its evidence status.
 - `unresolvedModelReferences` records references whose target was not captured.
 
-The validator confirms that every resource-model edge has an existing source and target and agrees with the property's declared `modelRef`. Operation terms are maintained in the [operation catalogue](../../contracts/ontology/operations/index.json), with full contracts in chunked files and schema models in `operations/schema-models.json`. All 622 operations are linked to a service and resource grouping. Operation schema references are classified as resource-model, enum, discovered schema-model or explicitly unresolved. It does not claim that structural references are semantically complete.
+The validator confirms that every resource-model edge has an existing source and target and agrees with the property's declared `modelRef`. Operation terms are maintained in the [operation catalogue](../../contracts/ontology/operations/index.json), with full contracts in chunked files and schema-name records in `operations/schema-models.json`. All 622 operations are linked to a service and resource grouping. Operation schema references are classified as resource-model, enum, discovered schema-model or explicitly unresolved. It does not claim that structural references are semantically complete.
 
 ## Operation ontology
 
 Each endpoint is a first-class term (`sage:operation/{endpointId}`) with method, route, service, resource, summary, authentication requirement, paging, OData, file handling, documentation and implementation/verification status. Request and response schema fields retain their declared names, types, references and flags.
 
-The operation catalogue is split into deterministic contract bundles to keep each file reviewable. Illustrative `sampleJson` payloads are excluded: they are examples, not normative schema. The captured endpoint catalogue currently contains 622 operations. Schema wrapper/projection models are retained separately when they are described by endpoint schemas but absent from the ResourceModel snapshots. 123 operation-schema references remain explicitly unresolved rather than being guessed.
+The operation catalogue is split into deterministic contract bundles to keep each file reviewable. Illustrative `sampleJson` payloads are excluded: they are examples, not normative schema. The captured endpoint catalogue currently contains 622 operations. Schema-name records are retained separately when they are described by endpoint schemas but absent from the ResourceModel snapshots. 123 operation-schema references remain explicitly unresolved rather than being guessed.
 
 ## Core accounting definitions
 
