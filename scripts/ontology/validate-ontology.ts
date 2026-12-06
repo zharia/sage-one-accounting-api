@@ -271,6 +271,7 @@ for (const relation of ontology.relations) {
         "resourceModel",
         "enumeration",
         "property",
+        "sage:apiService",
         "sage:resourceModel",
         "sage:enum",
         "apiOperation",
