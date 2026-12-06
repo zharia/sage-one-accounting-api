@@ -20544,6 +20544,16 @@
       "target": "sage:model/DocumentHeaderNote"
     },
     {
+      "source": "sage:operation/GET-DocumentHistory-Get_documentHeaderId_documentTypeId",
+      "slot": "response.itemModelName",
+      "target": "sage:model/DocumentHistory"
+    },
+    {
+      "source": "sage:operation/GET-DocumentHistory-Get_documentHeaderId_documentTypeId",
+      "slot": "response.field.Results",
+      "target": "sage:model/DocumentHistory"
+    },
+    {
       "source": "sage:operation/GET-DocumentMessage-Get",
       "slot": "response.itemModelName",
       "target": "sage:model/DocumentMessage"
@@ -20667,6 +20677,16 @@
       "source": "sage:operation/GET-EmailTemplatePlaceHolder-Get",
       "slot": "response.field.Results",
       "target": "sage:model/EmailTemplatePlaceHolder"
+    },
+    {
+      "source": "sage:operation/GET-ExchangeRates-Get_date_currencyIds",
+      "slot": "response.itemModelName",
+      "target": "sage:model/ExchangeRateResponse"
+    },
+    {
+      "source": "sage:operation/GET-ExchangeRates-Get_date_currencyIds",
+      "slot": "response.field.Results",
+      "target": "sage:model/ExchangeRateResponse"
     },
     {
       "source": "sage:operation/GET-FinancialYear-Get",
@@ -24326,6 +24346,11 @@
       "target": "sage:enum/HttpStatusCode"
     },
     {
+      "source": "sage:operation/POST-BASReport-Get",
+      "slot": "response.field.TaxReportingType",
+      "target": "sage:enum/TaxReportingType"
+    },
+    {
       "source": "sage:operation/GET-Company-Get-id",
       "slot": "response.field.TaxSystem",
       "target": "sage:enum/TaxSystem"
@@ -24844,39 +24869,9 @@
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
-      "source": "sage:operation/POST-BASReport-Get",
-      "slot": "response.field.TaxReportingType",
-      "name": "TaxReportingType",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
       "source": "sage:operation/POST-CustomerTransactionListing-GetCustomerTransactionListingReportingDetail",
       "slot": "response.field.Transactions",
       "name": "TransactionListingDetail",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-DocumentHistory-Get_documentHeaderId_documentTypeId",
-      "slot": "response.itemModelName",
-      "name": "DocumentHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-DocumentHistory-Get_documentHeaderId_documentTypeId",
-      "slot": "response.field.Results",
-      "name": "DocumentHistory",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ExchangeRates-Get_date_currencyIds",
-      "slot": "response.itemModelName",
-      "name": "ExchangeRateResponse",
-      "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
-    },
-    {
-      "source": "sage:operation/GET-ExchangeRates-Get_date_currencyIds",
-      "slot": "response.field.Results",
-      "name": "ExchangeRateResponse",
       "reason": "operation schema reference does not resolve to a captured resource model, enum or discovered operation schema model; no target definition is invented"
     },
     {
@@ -24887,10 +24882,10 @@
     }
   ],
   "operationReferenceStatistics": {
-    "modelReferenceCount": 1216,
-    "enumReferenceCount": 123,
+    "modelReferenceCount": 1220,
+    "enumReferenceCount": 124,
     "schemaModelReferenceCount": 315,
-    "unresolvedReferenceCount": 8
+    "unresolvedReferenceCount": 3
   },
   "schemaModels": {
     "file": "schema-models.json",
