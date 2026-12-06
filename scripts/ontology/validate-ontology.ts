@@ -145,7 +145,7 @@ type OntologyDocument = {
   serviceModelAssociations: { serviceClass: string; modelClass: string }[];
   modelReferenceEdges: { source: string; property: string; target: string }[];
   enumReferenceEdges: { source: string; property: string; target: string }[];
-  unresolvedModelReferences: { source: string; property: string; name: string; reason: string }[];
+  unresolvedModelReferences: { source: string; property: string; name: string; reason: string }[];\n  duplicatePropertyNames: { model: string; property: string; occurrences: number[]; indexBase: number; reason: string }[];
   operationCatalog: {
     index: string;
     count: number;
@@ -159,7 +159,7 @@ type OntologyDocument = {
     enumCount: number;
     propertyCount: number;
     conceptCount: number;
-    unresolvedModelReferenceCount: number;
+    unresolvedModelReferenceCount: number;\n    duplicatePropertyNameCount: number;
     operationCount: number;
     schemaModelCount: number;
     operationModelReferenceCount: number;
@@ -410,6 +410,26 @@ for (const association of ontology.serviceModelAssociations) {
   assert.ok(classIds.has(association.modelClass));
 }
 assert.equal(ontology.statistics.unresolvedModelReferenceCount, observedUnresolvedRefs);
+const duplicatePropertyAudit = modelClasses.flatMap((model) => {
+  const positions = new Map<string, number[]>();
+  model.properties?.forEach((property, index) => {
+    const indices = positions.get(property.name) ?? [];
+    indices.push(index);
+    positions.set(property.name, indices);
+  });
+  return [...positions.entries()]
+    .filter(([, indices]) => indices.length > 1)
+    .map(([property, occurrences]) => ({
+      model: model.id,
+      property,
+      occurrences,
+      indexBase: 0,
+      reason: "duplicate declaration in captured source model; preserved in source order",
+    }));
+});
+assert.deepEqual(ontology.duplicatePropertyNames, duplicatePropertyAudit);
+assert.equal(ontology.statistics.duplicatePropertyNameCount, duplicatePropertyAudit.length);
+
 
 const expectedSchemaModels = new Map<string, SchemaModel>();
 for (const endpoint of catalogue.endpoints) {
