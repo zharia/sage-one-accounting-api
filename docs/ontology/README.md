@@ -8,11 +8,11 @@ The machine-readable authority is [`contracts/ontology/ontology.json`](../../con
 
 - 25 supporting accounting concepts used only to interpret concepts and fields exposed by the Sage API (not an exhaustive accounting vocabulary);
 - all 162 services and all 622 operations in the captured endpoint catalogue, including explicit structural definitions for operations whose public documentation supplies no prose;
-- all 195 resource models assembled from the base and additive snapshots, including six response models defined from public Sage endpoint response documentation;
+- all 195 resource models assembled from the base and additive snapshots, including 15 response models defined from public Sage endpoint response documentation;
 - all 22 captured enumerations and their literal values;
 - all 162 endpoint resource groupings and 138 API schema records discovered from operation contracts, classified as 129 object schemas, 3 primitive types, 2 media types and 4 framework types;
-- every captured resource-model property (2,233 in the current snapshot), plus operation request/response fields;
-- typed model and enum reference edges, plus unresolved references (including 11 resource-model references and 39 operation-schema references that remain undocumented or unresolvable);
+- every captured resource-model property (2,293 in the current snapshot), plus operation request/response fields;
+- typed model and enum reference edges, plus unresolved references (including 3 resource-model references and 39 operation-schema references that remain undocumented or unresolvable);
 - source metadata, evidence status and ontology axioms.
 
 Counts are descriptive of the committed source snapshots and are checked by the validator; they are not hard-coded as universal Sage API facts.
